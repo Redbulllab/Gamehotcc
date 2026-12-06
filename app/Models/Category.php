@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Spatie\Translatable\HasTranslations;
+
+class Category extends Model
+{
+    use HasTranslations;
+
+    public array $translatable = ['name', 'description'];
+
+    protected $fillable = ['slug', 'name', 'description', 'icon', 'sort_order', 'is_active'];
+
+    protected function casts(): array
+    {
+        return ['is_active' => 'boolean'];
+    }
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => \App\Support\CatalogCache::flush());
+        static::deleted(fn () => \App\Support\CatalogCache::flush());
+    }
+
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
+    public function games(): BelongsToMany
+    {
+        return $this->belongsToMany(Game::class)->withPivot('is_primary');
+    }
+
+    public function scopeActive(Builder $q): Builder
+    {
+        return $q->where('is_active', true)->orderBy('sort_order');
+    }
+}

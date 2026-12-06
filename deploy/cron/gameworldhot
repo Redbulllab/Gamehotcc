@@ -1,0 +1,9 @@
+# /etc/cron.d/gameworldhot  (chmod 644, chủ root)
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# Laravel scheduler: thống kê 00:20, huy hiệu tuần, dọn token... (xem routes/console.php)
+* * * * * deploy cd /var/www/gameworldhot/current && php artisan schedule:run >> /dev/null 2>&1
+
+# Sao lưu CSDL mỗi đêm 03:30 (giờ server, UTC => 10:30 giờ VN), file game + ảnh vào Chủ nhật
+30 3 * * * deploy /var/www/gameworldhot/current/deploy/backup.sh >> /var/www/gameworldhot/shared/storage/logs/backup.log 2>&1

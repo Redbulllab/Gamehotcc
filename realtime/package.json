@@ -1,0 +1,18 @@
+{
+  "name": "gameworldhot-realtime",
+  "private": true,
+  "description": "Server chuyển tiếp lệnh (lockstep) cho chế độ online 1v1 / 3–4 người của các game trên GameWorldHot",
+  "type": "module",
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "dev": "node src/server.mjs --dev",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

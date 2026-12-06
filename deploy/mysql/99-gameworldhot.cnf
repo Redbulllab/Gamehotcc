@@ -1,0 +1,24 @@
+# /etc/mysql/mysql.conf.d/99-gameworldhot.cnf – tối ưu cho VPS 4 GB RAM (MySQL dùng ~1.3 GB)
+[mysqld]
+# Không đặt bind-address / skip-name-resolve ở đây: VPS dùng chung với website khác
+# (user '...'@'localhost' kết nối qua 127.0.0.1 sẽ bị từ chối nếu bật skip-name-resolve).
+# Cổng 3306 đã được UFW chặn từ bên ngoài.
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+
+innodb_buffer_pool_size = 1G
+innodb_redo_log_capacity = 256M
+innodb_flush_log_at_trx_commit = 2
+innodb_flush_method = O_DIRECT
+
+max_connections = 100
+table_open_cache = 2000
+tmp_table_size = 32M
+max_heap_table_size = 32M
+
+# Tiết kiệm ~300-400 MB RAM trên máy nhỏ
+performance_schema = OFF
+
+slow_query_log = 1
+slow_query_log_file = /var/log/mysql/slow.log
+long_query_time = 1

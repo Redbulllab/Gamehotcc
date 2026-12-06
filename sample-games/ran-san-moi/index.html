@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Rắn săn mồi</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <!-- WG SDK: đường dẫn tương đối gốc => chạy được trên mọi môi trường (dev/production) -->
+    <script src="/sdk/wg-sdk.v1.js"></script>
+</head>
+<body>
+    <div id="hud"><span id="score">0</span><span id="best"></span><span id="user"></span><span id="ver"></span></div>
+    <canvas id="board"></canvas>
+    <div id="overlay">
+        <h1>Rắn săn mồi</h1>
+        <p>Phím mũi tên / WASD hoặc vuốt màn hình</p>
+        <button id="start">Chơi</button>
+        <button id="revive" class="hidden secondary">📺 Xem quảng cáo để hồi sinh</button>
+    </div>
+    <script src="assets/game.js"></script>
+</body>
+</html>

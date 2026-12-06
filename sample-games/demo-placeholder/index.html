@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <title>Demo</title>
+    <style>
+        * { margin: 0; box-sizing: border-box; }
+        html, body { height: 100%; overflow: hidden; background: #0b1020; color: #e2e8f0; font-family: system-ui, sans-serif; touch-action: none; }
+        canvas { display: block; }
+        #msg { position: fixed; inset: auto 0 16px; text-align: center; font-weight: 700; pointer-events: none; }
+    </style>
+</head>
+<body>
+    <canvas id="c"></canvas>
+    <div id="msg">Game demo tạm – chạm hoặc bấm để bắn bóng · <span id="score">0</span></div>
+    <script>
+        // Game demo tạm cho các game mẫu chưa có bản build thật. Bấm vào bóng để ghi điểm.
+        const c = document.getElementById('c'), ctx = c.getContext('2d'), scoreEl = document.getElementById('score');
+        let balls = [], score = 0;
+        const resize = () => { c.width = innerWidth; c.height = innerHeight; };
+        addEventListener('resize', resize); resize();
+        const spawn = () => balls.push({ x: Math.random() * c.width, y: c.height + 30, r: 18 + Math.random() * 22, v: 1 + Math.random() * 2.5, h: Math.random() * 360 });
+        setInterval(spawn, 600);
+        addEventListener('pointerdown', (e) => {
+            balls = balls.filter((b) => {
+                const hit = Math.hypot(b.x - e.clientX, b.y - e.clientY) < b.r;
+                if (hit) scoreEl.textContent = (score += 10);
+                return !hit;
+            });
+        });
+        (function loop() {
+            ctx.fillStyle = '#0b1020'; ctx.fillRect(0, 0, c.width, c.height);
+            balls.forEach((b) => { b.y -= b.v; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.fillStyle = `hsl(${b.h} 80% 60%)`; ctx.fill(); });
+            balls = balls.filter((b) => b.y > -50);
+            requestAnimationFrame(loop);
+        })();
+    </script>
+</body>
+</html>

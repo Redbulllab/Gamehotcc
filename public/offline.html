@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0f1222">
+    <meta name="robots" content="noindex">
+    <title>Mất kết nối · GameWorldHot</title>
+    <style>
+        html, body { margin: 0; height: 100%; background: #0f1222; color: #e2e8f0; font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+        main { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; box-sizing: border-box; }
+        img { width: 96px; height: 96px; }
+        h1 { margin: 0; font-size: 22px; }
+        p { margin: 0; color: #94a3b8; max-width: 340px; }
+        .en { font-size: 14px; color: #64748b; }
+        button { margin-top: 6px; border: 0; border-radius: 999px; background: #4f6bf6; color: #fff; font: 600 16px system-ui, sans-serif; padding: 12px 28px; cursor: pointer; }
+    </style>
+</head>
+<body>
+<main>
+    <img src="/icons/icon-192.png" alt="">
+    <h1>Bạn đang mất kết nối mạng</h1>
+    <p>Kiểm tra Wi-Fi hoặc dữ liệu di động rồi thử lại nhé.</p>
+    <p class="en">You're offline. Check your connection and try again.</p>
+    <button type="button" onclick="location.reload()">↻ Thử lại / Retry</button>
+</main>
+<script>
+    // Có mạng trở lại => tự tải lại
+    addEventListener('online', function () { location.reload(); });
+</script>
+</body>
+</html>
