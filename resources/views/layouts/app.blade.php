@@ -87,8 +87,7 @@
     <header class="sticky top-0 z-40 border-b border-white/10 bg-ink-800/95 backdrop-blur">
         <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2.5">
             <a href="{{ lroute('home') }}" class="flex shrink-0 items-center" aria-label="{{ config('app.name') }}">
-                {{-- Điện thoại: chỉ linh vật; từ sm: linh vật + chữ --}}
-                <x-logo class="[&_.wordmark]:hidden sm:[&_.wordmark]:inline" />
+                <x-brand-image class="h-8 w-auto max-w-[28vw] sm:h-11 sm:max-w-48" />
             </a>
 
             {{-- Tìm kiếm có gợi ý --}}
