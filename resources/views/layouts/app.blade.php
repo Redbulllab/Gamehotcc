@@ -1,12 +1,16 @@
 @php
     use App\Support\Localization;
     $locale = app()->getLocale();
+    $settings = \App\Support\SiteSettings::current();
     $alternates = Localization::alternates();
     $pageTitle = trim($__env->yieldContent('title'));
     $fullTitle = $pageTitle ? $pageTitle.' · '.config('app.name') : config('app.name').' – '.__('Chơi game miễn phí trên trình duyệt');
-    $metaDescription = Str::limit(strip_tags(trim($__env->yieldContent('description')) ?: __('Hàng trăm game HTML5 miễn phí, chơi ngay không cần cài đặt, trên máy tính và điện thoại.')), 160);
+    if (request()->routeIs('home', '*.home') && !empty($settings['title_'.$locale])) {
+        $pageTitle = $fullTitle = $settings['title_'.$locale];
+    }
+    $metaDescription = Str::limit(strip_tags(trim($__env->yieldContent('description')) ?: ($settings['description_'.$locale] ?? null) ?: __('Hàng trăm game HTML5 miễn phí, chơi ngay không cần cài đặt, trên máy tính và điện thoại.')), 160);
     $canonical = Localization::isLocalizedRoute() ? $alternates[$locale] : url()->current();
-    $ogImage = trim($__env->yieldContent('og_image')) ?: asset('images/og-default.png');
+    $ogImage = trim($__env->yieldContent('og_image')) ?: (!empty($settings['share_image']) ? asset('storage/'.$settings['share_image']) : asset('images/og-default.png'));
     $adsMeta = \App\Support\Ads::client() ? [
         'client' => \App\Support\Ads::client(),
         'consent' => \App\Support\Ads::consent(),
@@ -41,8 +45,12 @@
     {{-- Xác minh website với AdSense (mã quảng cáo chỉ tải SAU khi người dùng đồng ý cookie nên Google cần thẻ này) --}}
     @if ($v = config('worldgame.ads.adsense_client'))<meta name="google-adsense-account" content="{{ $v }}">@endif
     @if ($adsMeta)<meta name="wg-ads" content="{{ json_encode($adsMeta) }}">@endif
+    @if (!empty($settings['favicon']))
+    <link rel="icon" href="{{ asset('storage/'.$settings['favicon']) }}">
+    @else
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('icons/favicon-32.png') }}">
+    @endif
     {{-- Ứng dụng (PWA): "Thêm vào Màn hình chính" – mở không có thanh trình duyệt --}}
     <link rel="manifest" href="{{ route('manifest', ['lang' => $locale]) }}">
     <link rel="apple-touch-icon" href="{{ asset('icons/apple-touch-icon.png') }}">
@@ -78,6 +86,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fredoka:wght@700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
+    {!! $settings['header'] ?? '' !!}
 </head>
 <body class="flex min-h-screen flex-col bg-ink-900 font-sans text-slate-100 antialiased">
     <header class="sticky top-0 z-40 border-b border-white/10 bg-ink-800/95 backdrop-blur">
@@ -224,5 +233,6 @@
     <x-install-app :auto-show="! request()->routeIs('games.show', '*.games.show')" />
     @stack('jsonld')
     @stack('scripts')
+    {!! $settings['footer'] ?? '' !!}
 </body>
 </html>

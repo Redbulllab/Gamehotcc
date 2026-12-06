@@ -7,6 +7,7 @@
     ];
     $nav = [
         ['admin.dashboard', 'Tổng quan', null, 'admin.dashboard'],
+        ['admin.settings.edit', 'Cấu hình website', null, 'admin.settings.*'],
         ['admin.stats', 'Thống kê', null, 'admin.stats'],
         ['admin.games.index', 'Game', null, 'admin.games.*|admin.versions.*'],
         ['admin.catalog.index', 'Danh mục & tag', null, 'admin.catalog.*'],

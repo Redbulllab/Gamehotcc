@@ -12,7 +12,7 @@
 @endphp
 
 <span {{ $attributes->class('inline-flex items-center gap-1.5') }}>
-    <img src="{{ asset('images/logo-mark.svg') }}" alt="" width="36" height="36" class="{{ $img }} shrink-0 drop-shadow-sm">
+    <img src="{{ ($logo = \App\Support\SiteSettings::current()['logo'] ?? null) ? asset('storage/'.$logo) : asset('images/logo-mark.svg') }}" alt="" width="36" height="36" class="{{ $img }} shrink-0 drop-shadow-sm">
     <span class="wordmark {{ $text }} leading-none font-bold tracking-tight">
         @if ($parts)
             <span class="wm-a">{{ $parts[0] }}</span><span class="wm-b">{{ $parts[1] }}</span><span class="wm-c">{{ $parts[2] }}</span>

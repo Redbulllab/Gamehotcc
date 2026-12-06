@@ -151,6 +151,8 @@ Route::middleware('auth')->group(function () {
 // ---- Quản trị ----
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
+    Route::get('settings', [Admin\SiteSettingsController::class, 'edit'])->name('settings.edit');
+    Route::post('settings', [Admin\SiteSettingsController::class, 'update'])->name('settings.update');
     Route::get('stats', [Admin\DashboardController::class, 'stats'])->name('stats');
 
     // Game

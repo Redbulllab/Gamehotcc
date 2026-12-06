@@ -23,7 +23,7 @@
 @section('content')
     <div class="mx-auto max-w-3xl">
         <div class="flex flex-col items-center text-center">
-            <img src="{{ asset('images/logo-mark.svg') }}" alt="" width="96" height="96" class="size-24 drop-shadow-lg">
+            <img src="{{ ($logo = \App\Support\SiteSettings::current()['logo'] ?? null) ? asset('storage/'.$logo) : asset('images/logo-mark.svg') }}" alt="" width="96" height="96" class="size-24 drop-shadow-lg">
             <h1 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">{{ $page->title() }}</h1>
             @if ($lead = $page->get('lead'))
                 <p class="mt-3 max-w-2xl text-lg text-slate-400">{{ $lead }}</p>
