@@ -25,6 +25,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="noindex, nofollow">
+    <x-favicon />
     <title>@yield('title', 'Quản trị') · {{ config('app.name') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +36,7 @@
     <header class="sticky top-0 z-40 flex h-16 items-center gap-3 border-b border-white/10 bg-ink-800 px-4 lg:px-7">
         <button type="button" class="rounded-lg border border-white/10 px-2 py-1 lg:hidden" @click="menu = !menu" :aria-expanded="menu" aria-controls="admin-nav" aria-label="Mở hoặc đóng menu">☰</button>
         <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2 font-bold">
-            <img src="{{ asset('images/logo-mark.svg') }}" alt="" width="32" height="32">
+            <x-brand-image class="h-8 w-auto max-w-28" />
             <span>GameHot<span class="ml-2 hidden border-l border-white/10 pl-2 text-sm font-medium text-slate-400 sm:inline">Quản trị</span></span>
         </a>
         <div class="ml-auto flex items-center gap-3 text-xs font-medium sm:gap-5 sm:text-sm">

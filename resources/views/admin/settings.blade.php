@@ -27,11 +27,17 @@
                 <h2 class="font-semibold">Hình ảnh</h2>
                 <p class="text-sm text-slate-400">PNG, JPG hoặc WebP, tối đa 2 MB mỗi ảnh.</p>
                 @foreach (['logo' => 'Logo', 'favicon' => 'Favicon', 'share_image' => 'Ảnh chia sẻ mặc định'] as $field => $label)
-                    <x-field :name="$field" :label="$label" type="file" accept="image/png,image/jpeg,image/webp" />
-                    @if (!empty($settings[$field]))
-                        <img class="h-12" src="{{ asset('storage/'.$settings[$field]) }}" alt="{{ $label }}">
-                        <label class="text-sm"><input type="checkbox" name="remove_{{ $field }}" value="1"> Dùng lại ảnh mặc định</label>
-                    @endif
+                    @php($saved = empty($settings[$field]) ? null : asset('storage/'.$settings[$field]))
+                    <div class="space-y-2" x-data="{ preview: null, remove: false }">
+                        <x-field :name="$field" :label="$label" type="file" accept="image/png,image/jpeg,image/webp"
+                                 x-ref="upload" x-on:change="if (preview) URL.revokeObjectURL(preview); preview = $el.files[0] ? URL.createObjectURL($el.files[0]) : null; remove = false" />
+                        <img alt="{{ $label }}" class="h-12 max-w-full object-contain"
+                             x-cloak x-show="!remove && (preview || @js($saved))" :src="preview || @js($saved)">
+                        @if ($saved)
+                            <label class="text-sm"><input type="checkbox" name="remove_{{ $field }}" value="1" x-model="remove"
+                                @change="if (remove) { $refs.upload.value = ''; if (preview) URL.revokeObjectURL(preview); preview = null }"> Xóa {{ $label }}</label>
+                        @endif
+                    </div>
                 @endforeach
             </section>
             <section class="space-y-4 rounded-xl bg-ink-800 p-5">

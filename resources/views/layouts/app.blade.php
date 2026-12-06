@@ -45,12 +45,7 @@
     {{-- Xác minh website với AdSense (mã quảng cáo chỉ tải SAU khi người dùng đồng ý cookie nên Google cần thẻ này) --}}
     @if ($v = config('worldgame.ads.adsense_client'))<meta name="google-adsense-account" content="{{ $v }}">@endif
     @if ($adsMeta)<meta name="wg-ads" content="{{ json_encode($adsMeta) }}">@endif
-    @if (!empty($settings['favicon']))
-    <link rel="icon" href="{{ asset('storage/'.$settings['favicon']) }}">
-    @else
-    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('icons/favicon-32.png') }}">
-    @endif
+    <x-favicon />
     {{-- Ứng dụng (PWA): "Thêm vào Màn hình chính" – mở không có thanh trình duyệt --}}
     <link rel="manifest" href="{{ route('manifest', ['lang' => $locale]) }}">
     <link rel="apple-touch-icon" href="{{ asset('icons/apple-touch-icon.png') }}">
