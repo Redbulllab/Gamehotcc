@@ -45,7 +45,7 @@ class PlayController extends Controller
         $game = Game::findOrFail($data['game_id']);
         $user = $request->user();
 
-        $allowed = $game->isPlayable() || ($user?->isAdmin() && $game->current_version_id);
+        $allowed = ! $game->embed_url && ($game->isPlayable() || ($user?->isAdmin() && $game->current_version_id));
         abort_unless($allowed, 404);
         if ($user?->isBanned()) {
             $user = null; // tài khoản bị khóa: chơi như khách, không ghi nhận gì

@@ -34,7 +34,7 @@ class GameRequest extends FormRequest
             'slug' => Str::slug($this->input('slug') ?: $this->input('name_vi')),
             'is_mobile_friendly' => $this->boolean('is_mobile_friendly'),
             'is_featured' => $this->boolean('is_featured'),
-            'leaderboard_enabled' => $this->boolean('leaderboard_enabled'),
+            'leaderboard_enabled' => ! $this->filled('embed_url') && $this->boolean('leaderboard_enabled'),
         ]);
     }
 

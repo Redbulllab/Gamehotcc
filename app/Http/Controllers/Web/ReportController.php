@@ -17,7 +17,7 @@ class ReportController extends Controller
 {
     public function store(Request $request, Game $game): JsonResponse
     {
-        abort_unless($game->current_version_id, 404);
+        abort_unless($game->current_version_id || $game->embed_url, 404);
 
         $data = $request->validate([
             'type' => ['required', Rule::enum(ReportType::class)],
