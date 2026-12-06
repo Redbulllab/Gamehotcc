@@ -9,7 +9,7 @@ categories: action, shooting, arcade
 ---
 Bạn nghĩ mình phản xạ nhanh? Với đa số người trưởng thành khoẻ mạnh, thời gian phản xạ với một tín hiệu nhìn đơn giản, kiểu đèn vừa bật sáng, rơi vào khoảng 200 đến 300 mili-giây, tức chừng một phần tư giây. Nghe thì nhanh, nhưng thực tế chậm hơn nhiều người tưởng, và còn chậm hẳn đi khi bạn mệt, mất tập trung hoặc phải chọn giữa nhiều phương án. Tin vui là phản xạ nhanh hoàn toàn có thể luyện được ở những việc bạn tập thường xuyên, và vài thói quen hằng ngày tạo khác biệt rõ rệt.
 
-Bài này giải thích phản xạ thực chất là gì, những yếu tố làm bạn nhanh hay chậm, cách tăng phản xạ thực tế, kèm các game luyện phản xạ miễn phí trên GameWorldHot, mở màn là một trận đấu súng miền Tây đo tới từng mili-giây.
+Bài này giải thích phản xạ thực chất là gì, những yếu tố làm bạn nhanh hay chậm, cách tăng phản xạ thực tế, kèm các game luyện phản xạ miễn phí trên gamehotcc, mở màn là một trận đấu súng miền Tây đo tới từng mili-giây.
 
 ## Thời gian phản xạ là gì?
 

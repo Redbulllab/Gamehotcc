@@ -24,7 +24,7 @@ If your computer is on the older side, also read our guide to [games for low-end
 
 ## Best browser games 2026: our picks by mood
 
-We make every game on GameWorldHot in-house, so we know them inside out. Here are 16 favourites, grouped by what you are in the mood for.
+We make every game on gamehotcc in-house, so we know them inside out. Here are 16 favourites, grouped by what you are in the mood for.
 
 ### Action: when you want adrenaline
 

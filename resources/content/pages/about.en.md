@@ -1,13 +1,13 @@
 ---
-title: About GameWorldHot
-description: GameWorldHot is a free browser game studio and portal: original HTML5 games you can play instantly on PC and mobile, no download, no install.
+title: About gamehotcc
+description: gamehotcc is a free browser game studio and portal: original HTML5 games you can play instantly on PC and mobile, no download, no install.
 lead: We make original games that start in one click: no downloads, no installs, no waiting. Just open your browser and play.
 ---
 ## Who we are
 
-GameWorldHot is a small independent studio and game portal. Every game on this site is **designed and built by our own team**: we don't copy games from other websites or embed third-party catalogues. That lets us control what matters: fast loading, fair difficulty, controls that work on both keyboard and touch screens, and no nasty surprises.
+gamehotcc is a small independent studio and game portal. Every game on this site is **designed and built by our own team**: we don't copy games from other websites or embed third-party catalogues. That lets us control what matters: fast loading, fair difficulty, controls that work on both keyboard and touch screens, and no nasty surprises.
 
-We started GameWorldHot because we love the feeling of "just one more round". Good games shouldn't need a 5 GB download or an expensive graphics card, so we build everything with modern web technology (HTML5, WebGL and JavaScript) that runs right inside Chrome, Edge, Safari or Firefox.
+We started gamehotcc because we love the feeling of "just one more round". Good games shouldn't need a 5 GB download or an expensive graphics card, so we build everything with modern web technology (HTML5, WebGL and JavaScript) that runs right inside Chrome, Edge, Safari or Firefox.
 
 ## What you can play
 
@@ -22,7 +22,7 @@ Our catalogue covers [action](category:action), [shooting](category:shooting), [
 - **Save your progress.** With a free account your progress, XP, levels and badges follow you from device to device.
 - **Compete fairly.** Many games have online [leaderboards](page:leaderboard) with anti-cheat checks so scores mean something.
 - **Two languages.** The whole site and our games are available in English and Vietnamese.
-- **Install as an app.** Add GameWorldHot to your home screen and launch it like a native app.
+- **Install as an app.** Add gamehotcc to your home screen and launch it like a native app.
 
 ## How we make games
 

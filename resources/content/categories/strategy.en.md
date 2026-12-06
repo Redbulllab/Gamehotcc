@@ -3,7 +3,7 @@ intro: Free strategy games online you can play in your browser, no download: rea
 ---
 ## Free strategy games online: play in your browser, no download
 
-Strategy games reward the player who thinks one step ahead. Instead of fast fingers, you win with good decisions: which troop to send, when to spend gold, where to place your heroes. Every strategy game on GameWorldHot is free, runs right in your browser on PC and mobile, and needs no download or install.
+Strategy games reward the player who thinks one step ahead. Instead of fast fingers, you win with good decisions: which troop to send, when to spend gold, where to place your heroes. Every strategy game on gamehotcc is free, runs right in your browser on PC and mobile, and needs no download or install.
 
 Each game is designed to fit a short session. A card battle lasts three minutes, an auto battler run takes about 10 to 15 minutes, and a real-time strategy level can be finished on a lunch break. Create a free account to keep your progress and compare scores on the [leaderboards](page:leaderboard).
 

@@ -9,7 +9,7 @@ categories: casual, arcade, puzzle, board, racing, sports, shooting, strategy
 ---
 "Bộ nhớ sắp đầy." Nếu điện thoại của bạn hiện thông báo này thường xuyên hơn mức chịu đựng, đây là tin vui: bạn hoàn toàn có thể chơi game trên điện thoại không cần tải app nào. Mở trình duyệt, chạm vào game, và game chạy ngay trong trang web. Không cài đặt, không phải cấp quyền truy cập, chơi xong cũng chẳng để lại gì trên máy.
 
-Bài này giải thích vì sao game online trên điện thoại chạy bằng trình duyệt là lựa chọn thông minh, vài cài đặt đơn giản giúp game mượt hơn, cách đưa GameWorldHot ra màn hình chính để mở như một ứng dụng, và 12 game điều khiển cảm ứng mà chúng tôi làm để chơi bằng ngón cái thật thuận tay.
+Bài này giải thích vì sao game online trên điện thoại chạy bằng trình duyệt là lựa chọn thông minh, vài cài đặt đơn giản giúp game mượt hơn, cách đưa gamehotcc ra màn hình chính để mở như một ứng dụng, và 12 game điều khiển cảm ứng mà chúng tôi làm để chơi bằng ngón cái thật thuận tay.
 
 ## Vì sao nên chơi game trên trình duyệt thay vì tải app?
 
@@ -34,20 +34,20 @@ Tò mò vì sao trình duyệt chạy được cả game 3D mà không cần cà
 5. **Dùng Wi-Fi cho lần tải đầu của game lớn.** Game 3D có nhiều file cần tải ở lần đầu. Những lần sau, bộ nhớ đệm giúp game mở nhanh hơn.
 6. **Mở bằng trình duyệt thật.** Link bấm từ Zalo, Facebook hay Messenger thường mở trong trình duyệt thu nhỏ có sẵn của ứng dụng. Hãy chọn "Mở bằng trình duyệt" để game chạy ổn định nhất.
 
-## Thêm GameWorldHot vào màn hình chính
+## Thêm gamehotcc vào màn hình chính
 
 Không cần kho ứng dụng bạn vẫn có biểu tượng giống hệt app. Trình duyệt trên điện thoại cho phép thêm trang web ra màn hình chính, và khi mở từ biểu tượng đó, trang hiện ra không có thanh địa chỉ, y như một ứng dụng thật.
 
 **Trên Android (Chrome):**
 
-1. Mở GameWorldHot bằng Chrome.
+1. Mở gamehotcc bằng Chrome.
 2. Nếu thấy gợi ý "Cài ngay" hiện ở cuối màn hình, chạm vào và xác nhận.
 3. Nếu không thấy, chạm menu ⋮ ở góc trên bên phải, chọn "Thêm vào màn hình chính" hoặc "Cài đặt ứng dụng".
 4. Xác nhận, biểu tượng sẽ nằm trên màn hình chính.
 
 **Trên iPhone và iPad (Safari):**
 
-1. Mở GameWorldHot bằng Safari.
+1. Mở gamehotcc bằng Safari.
 2. Chạm nút Chia sẻ (hình vuông có mũi tên chỉ lên).
 3. Kéo xuống, chọn "Thêm vào MH chính".
 4. Chạm "Thêm", biểu tượng sẽ nằm trên màn hình chính.
@@ -154,4 +154,4 @@ Không hẳn. Nó tạo một biểu tượng mở trang web mà không có than
 
 ## Chơi ngay trên điện thoại thôi
 
-Game tiếp theo của bạn chỉ cách một cú chạm. Rảnh một tay? Thử [Drift Ngoằn Ngoèo](game:drift-ngoan-ngoeo). Muốn thư giãn? Mở [Đường Ống Làng Quê](game:duong-ong-lang-que). Có bạn ngồi cạnh? Làm một ván [Cờ Cá Ngựa](game:co-ca-ngua). Sau đó khám phá thêm [game giải trí nhẹ](category:casual), [game arcade](category:arcade) và [game giải đố](category:puzzle), hoặc xem danh sách [game giải trí 5 phút cho giờ nghỉ](post:quick-games-for-breaks). Thêm GameWorldHot vào màn hình chính và tạo tài khoản miễn phí, để game và tiến trình của bạn lúc nào cũng chỉ cách một cú chạm.
+Game tiếp theo của bạn chỉ cách một cú chạm. Rảnh một tay? Thử [Drift Ngoằn Ngoèo](game:drift-ngoan-ngoeo). Muốn thư giãn? Mở [Đường Ống Làng Quê](game:duong-ong-lang-que). Có bạn ngồi cạnh? Làm một ván [Cờ Cá Ngựa](game:co-ca-ngua). Sau đó khám phá thêm [game giải trí nhẹ](category:casual), [game arcade](category:arcade) và [game giải đố](category:puzzle), hoặc xem danh sách [game giải trí 5 phút cho giờ nghỉ](post:quick-games-for-breaks). Thêm gamehotcc vào màn hình chính và tạo tài khoản miễn phí, để game và tiến trình của bạn lúc nào cũng chỉ cách một cú chạm.

@@ -9,7 +9,7 @@ categories: strategy, puzzle, action
 ---
 Chơi game có tốt không? Câu trả lời thật lòng là: "một số game, cho một số kỹ năng, nếu chơi có chừng mực". Các nghiên cứu cho thấy vài thể loại game có thể giúp rèn những khả năng cụ thể như sự chú ý thị giác, tư duy không gian hay khả năng lập kế hoạch. Điều khoa học không ủng hộ là ý tưởng chơi game nào cũng làm bạn thông minh hơn toàn diện. Lợi ích phụ thuộc nhiều vào việc bạn chơi gì, chơi bao lâu, và đi kèm những mặt trái thật sự nếu game lấn sang giấc ngủ, vận động hay thời gian bên người thân.
 
-Bài này điểm qua lợi ích của chơi game theo từng thể loại, những điều game không làm được, cách chơi game tốt cho não, kèm danh sách game miễn phí trên GameWorldHot xếp theo kỹ năng mà chúng rèn luyện.
+Bài này điểm qua lợi ích của chơi game theo từng thể loại, những điều game không làm được, cách chơi game tốt cho não, kèm danh sách game miễn phí trên gamehotcc xếp theo kỹ năng mà chúng rèn luyện.
 
 ## Trả lời nhanh: game rèn đúng thứ nó bắt bạn làm
 
@@ -25,7 +25,7 @@ Hãy nhớ điều này khi đọc tiếp từng thể loại.
 
 Game hành động nhịp nhanh là thể loại được nghiên cứu nhiều nhất. Các nghiên cứu về game hành động cho thấy người chơi thường xuyên hay làm tốt hơn người không chơi ở một số bài kiểm tra chú ý thị giác, như tìm mục tiêu giữa nhiều thứ gây nhiễu, theo dõi cùng lúc nhiều vật đang di chuyển, hay phản ứng nhanh mà không mất độ chính xác. Một số nghiên cứu cho người không chơi game tập chơi game hành động cũng ghi nhận tiến bộ, dù kết quả không đồng đều và giới khoa học vẫn tranh luận mức độ lẫn độ bền của hiệu quả này.
 
-Trên GameWorldHot, những game dựa nhiều vào các kỹ năng này gồm:
+Trên gamehotcc, những game dựa nhiều vào các kỹ năng này gồm:
 
 - [Tốc Chiến Neon](game:toc-chien-neon): bắn súng góc nhìn thứ nhất kết hợp parkour, chạy tường, trượt và bắn qua 27 màn ngắn, vừa di chuyển vừa ngắm cùng lúc.
 - [Bầy Đàn Bóng Đêm](game:bay-dan-bong-dem): bạn chỉ di chuyển, vũ khí tự khai hoả, nên toàn bộ thử thách là đọc màn hình và tìm đường an toàn giữa bầy quái.

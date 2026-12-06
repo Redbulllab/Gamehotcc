@@ -3,11 +3,11 @@ intro: Game cờ online miễn phí: cờ vua, cờ caro, cờ cá ngựa chơi 
 ---
 ## Game cờ online miễn phí: cờ vua, cờ caro, cờ cá ngựa
 
-Những ván cờ tuổi thơ chưa bao giờ hết hấp dẫn, và giờ bạn chẳng cần bàn cờ hay người ngồi đối diện. Trên GameWorldHot, bạn chơi game cờ online miễn phí ngay trên trình duyệt, không cần tải, không cần cài. Chọn đấu máy theo trình độ của mình hoặc đưa điện thoại cho bạn bè để chơi 2 người cùng máy.
+Những ván cờ tuổi thơ chưa bao giờ hết hấp dẫn, và giờ bạn chẳng cần bàn cờ hay người ngồi đối diện. Trên gamehotcc, bạn chơi game cờ online miễn phí ngay trên trình duyệt, không cần tải, không cần cài. Chọn đấu máy theo trình độ của mình hoặc đưa điện thoại cho bạn bè để chơi 2 người cùng máy.
 
 Mỗi game giữ đúng luật quen thuộc, thêm gợi ý và đi lại khi lỡ tay, đồng thời lưu tiến trình vào tài khoản miễn phí để bạn leo [bảng xếp hạng](page:leaderboard).
 
-## Các game cờ trên GameWorldHot
+## Các game cờ trên gamehotcc
 
 ### Cờ Vua
 [Cờ Vua](game:co-vua) có đầy đủ luật: nhập thành, bắt tốt qua đường, phong cấp, hoà pat, luật 50 nước, lặp thế cờ 3 lần. Đấu máy 3 mức Dễ, Vừa, Khó, chọn cầm quân Trắng, Đen hoặc ngẫu nhiên, hoặc chơi 2 người cùng máy với tuỳ chọn tự lật bàn. Ván đang chơi được lưu tự động.

@@ -5,9 +5,9 @@ intro: Game bắn súng online miễn phí, không cần tải: FPS chiến thu�
 
 Muốn bắn vài trận ngay mà không phải cài launcher hay tải game nặng? Mọi game trong mục này đều là game bắn súng miễn phí chạy trực tiếp trên trình duyệt, chơi được trên máy tính và điện thoại. Bấm vào, ngắm, bóp cò: mỗi trận có thể chỉ mười giây hoặc kéo dài năm phút.
 
-Các game do GameWorldHot tự phát triển, mỗi game một chất riêng, từ đột kích từng phòng cẩn trọng tới đấu súng tính bằng mili-giây. Tạo tài khoản miễn phí để lưu điểm và ghi tên lên [bảng xếp hạng](page:leaderboard).
+Các game do gamehotcc tự phát triển, mỗi game một chất riêng, từ đột kích từng phòng cẩn trọng tới đấu súng tính bằng mili-giây. Tạo tài khoản miễn phí để lưu điểm và ghi tên lên [bảng xếp hạng](page:leaderboard).
 
-## Các game bắn súng trên GameWorldHot
+## Các game bắn súng trên gamehotcc
 
 - **[Đặc Nhiệm Đô Thị](game:dac-nhiem-do-thi)**: FPS 3D chiến thuật. Xem bản đồ chọn cửa, đặt thuốc nổ phá cửa rồi tận dụng 1,5 giây slow-mo để hạ địch mà không bắn nhầm con tin. 24 nhiệm vụ, mở súng mới bằng sao.
 - **[Hải Tặc Tấn Công](game:hai-tac-tan-cong)**: game bắn súng 3D trên đường ray, camera tự lao qua boong tàu, bạn chỉ việc ngắm bắn hải tặc xương khô trước khi vòng đỏ khép lại. 5 chương, mỗi chương một trùm.

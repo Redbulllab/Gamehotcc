@@ -7,7 +7,7 @@ cover: cao-boi-rut-sung
 games: drift-ngoan-ngoeo, bong-xoan-oc, cao-boi-rut-sung, bong-da-dau-to, dem-zombie, dau-truong-xe-tang, ninja-mai-ngoi, bong-ban-toc-do, thung-lung-keo, co-vua, co-caro, lan-bi-me-cung, duong-ong-lang-que, bep-viet-sieu-toc, ghep-quan-tu-dau
 categories: casual, arcade, action, puzzle, board
 ---
-Bạn chỉ muốn chơi một ván cho vui. Không muốn nghĩ mật khẩu, không muốn mở email bấm xác nhận, càng không muốn đưa số điện thoại cho một trò mà có khi năm phút sau đã tắt. Tin vui là mọi game trên GameWorldHot đều chơi được với tư cách khách: không cần đăng ký, không cần đăng nhập, không cần tải. Mở trang game, bấm chơi là vào.
+Bạn chỉ muốn chơi một ván cho vui. Không muốn nghĩ mật khẩu, không muốn mở email bấm xác nhận, càng không muốn đưa số điện thoại cho một trò mà có khi năm phút sau đã tắt. Tin vui là mọi game trên gamehotcc đều chơi được với tư cách khách: không cần đăng ký, không cần đăng nhập, không cần tải. Mở trang game, bấm chơi là vào.
 
 Bài này nói rõ khi chưa có tài khoản bạn làm được gì trên trang, cách vào game chỉ trong khoảng mười giây, và 15 game chia theo tốc độ "vào trận". Cuối bài, chúng tôi nói thật khi nào tài khoản miễn phí đáng để bỏ ra một phút đăng ký, và khi nào thì không cần.
 
@@ -23,7 +23,7 @@ Một game miễn phí mà bắt đăng ký trước khi chơi thực chất là
 
 Thắc mắc vì sao cả một game hoàn chỉnh lại chạy được mà không cần cài? Bài [game HTML5 là gì](post:html5-games-explained) giải thích bằng ngôn ngữ dễ hiểu.
 
-## Không đăng nhập thì chơi được gì trên GameWorldHot?
+## Không đăng nhập thì chơi được gì trên gamehotcc?
 
 Chúng tôi đã kiểm tra lại đúng cách trang web hoạt động, và đây là phiên bản dễ hiểu.
 
@@ -45,7 +45,7 @@ Một chi tiết kỹ thuật nhỏ cho ai tò mò: để đếm lượt chơi v
 
 ## Vào game trong 10 giây, không cần tài khoản
 
-1. **Mở GameWorldHot** bằng bất kỳ trình duyệt nào: Chrome, Cốc Cốc, Edge, Firefox hay Safari, trên máy tính, máy tính bảng hay điện thoại.
+1. **Mở gamehotcc** bằng bất kỳ trình duyệt nào: Chrome, Cốc Cốc, Edge, Firefox hay Safari, trên máy tính, máy tính bảng hay điện thoại.
 2. **Chạm vào game** bạn thấy thích. Trang của mỗi game đều ghi cách điều khiển trước khi chơi.
 3. **Bấm chơi.** Game tải ngay trong trang. Nếu hiện thông báo cookie, chọn một lựa chọn rồi chơi tiếp.
 4. **Xoay ngang điện thoại** khi chơi game hành động, thể thao để nút to hơn, khung hình rộng hơn.
@@ -124,7 +124,7 @@ Phụ huynh hoặc ai muốn tìm hiểu kỹ hơn có thể đọc bài [chơi 
 
 ### Có thật là chơi được mọi game mà không cần đăng ký?
 
-Có. Mọi game trên GameWorldHot đều chơi được đầy đủ với tư cách khách. Tài khoản chỉ thêm những thứ như bảng xếp hạng, XP, huy hiệu và lưu tiến trình qua nhiều máy.
+Có. Mọi game trên gamehotcc đều chơi được đầy đủ với tư cách khách. Tài khoản chỉ thêm những thứ như bảng xếp hạng, XP, huy hiệu và lưu tiến trình qua nhiều máy.
 
 ### Không đăng nhập thì tiến trình có được lưu không?
 

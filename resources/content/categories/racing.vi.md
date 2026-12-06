@@ -3,7 +3,7 @@ intro: Game đua xe miễn phí chơi online trên trình duyệt, không cần 
 ---
 ## Game đua xe miễn phí, chơi online không cần tải
 
-Bạn muốn một game đua xe chơi được ngay, không phải tải cả chục GB hay cài thêm phần mềm? Game đua xe trên GameWorldHot hoàn toàn miễn phí, chạy trực tiếp trên trình duyệt máy tính và điện thoại. Bấm chơi là xe lăn bánh sau vài giây.
+Bạn muốn một game đua xe chơi được ngay, không phải tải cả chục GB hay cài thêm phần mềm? Game đua xe trên gamehotcc hoàn toàn miễn phí, chạy trực tiếp trên trình duyệt máy tính và điện thoại. Bấm chơi là xe lăn bánh sau vài giây.
 
 Hiện danh mục có hai game với phong cách rất khác nhau: một game đua xe 3D có chế độ sự nghiệp và nâng cấp xe, và một game drift một chạm chơi bằng một ngón tay. Kho game của chúng tôi có thêm game mới mỗi tuần, nhớ ghé mục [game mới](page:new) nhé.
 

@@ -1,13 +1,13 @@
 ---
-title: Giới thiệu GameWorldHot
-description: GameWorldHot là studio và cổng game miễn phí: game HTML5 tự phát triển, chơi ngay trên trình duyệt máy tính và điện thoại, không cần tải, không cần cài.
+title: Giới thiệu gamehotcc
+description: gamehotcc là studio và cổng game miễn phí: game HTML5 tự phát triển, chơi ngay trên trình duyệt máy tính và điện thoại, không cần tải, không cần cài.
 lead: Chúng tôi làm những trò chơi bấm là chơi được ngay: không tải về, không cài đặt, không phải chờ đợi. Chỉ cần mở trình duyệt.
 ---
 ## Chúng tôi là ai
 
-GameWorldHot là một studio nhỏ độc lập kiêm cổng game trực tuyến. Mọi trò chơi trên trang đều **do chính đội ngũ của chúng tôi lên ý tưởng và lập trình**: không sao chép game từ trang khác, không nhúng kho game của bên thứ ba. Nhờ vậy chúng tôi kiểm soát được những điều quan trọng nhất: tải nhanh, độ khó hợp lý, điều khiển mượt trên cả bàn phím lẫn màn hình cảm ứng và không có "bất ngờ" khó chịu.
+gamehotcc là một studio nhỏ độc lập kiêm cổng game trực tuyến. Mọi trò chơi trên trang đều **do chính đội ngũ của chúng tôi lên ý tưởng và lập trình**: không sao chép game từ trang khác, không nhúng kho game của bên thứ ba. Nhờ vậy chúng tôi kiểm soát được những điều quan trọng nhất: tải nhanh, độ khó hợp lý, điều khiển mượt trên cả bàn phím lẫn màn hình cảm ứng và không có "bất ngờ" khó chịu.
 
-GameWorldHot ra đời vì chúng tôi mê cái cảm giác "thêm một ván nữa thôi". Một game hay không nhất thiết phải tải về vài GB hay cần card đồ hoạ đắt tiền, nên chúng tôi làm game bằng công nghệ web hiện đại (HTML5, WebGL, JavaScript), chạy ngay trong Chrome, Cốc Cốc, Edge, Safari hay Firefox.
+gamehotcc ra đời vì chúng tôi mê cái cảm giác "thêm một ván nữa thôi". Một game hay không nhất thiết phải tải về vài GB hay cần card đồ hoạ đắt tiền, nên chúng tôi làm game bằng công nghệ web hiện đại (HTML5, WebGL, JavaScript), chạy ngay trong Chrome, Cốc Cốc, Edge, Safari hay Firefox.
 
 ## Có những game gì
 
@@ -15,14 +15,14 @@ Kho game gồm [hành động](category:action), [bắn súng](category:shooting
 
 {{games:dem-zombie,thung-lung-keo,co-vua,lan-bi-me-cung}}
 
-## Vì sao nên chơi ở GameWorldHot
+## Vì sao nên chơi ở gamehotcc
 
 - **Chơi ngay, miễn phí.** Mỗi game mở trong tích tắc và hoàn toàn miễn phí. Quảng cáo giúp trang duy trì, và chúng tôi luôn để quảng cáo không chen ngang lúc bạn đang chơi.
 - **Máy tính và điện thoại.** Phần lớn game hỗ trợ bàn phím, chuột và cảm ứng; nhiều game chơi toàn màn hình trên điện thoại rất đã.
 - **Lưu tiến trình.** Tạo tài khoản miễn phí để lưu tiến độ, điểm kinh nghiệm, cấp độ và huy hiệu, chơi tiếp trên mọi thiết bị.
 - **Thi đấu công bằng.** Nhiều game có [bảng xếp hạng](page:leaderboard) trực tuyến với cơ chế chống gian lận, để mỗi kỷ lục đều có giá trị.
 - **Song ngữ.** Toàn bộ trang và các game đều có tiếng Việt và tiếng Anh.
-- **Cài như ứng dụng.** Thêm GameWorldHot vào màn hình chính để mở nhanh như một app thật.
+- **Cài như ứng dụng.** Thêm gamehotcc vào màn hình chính để mở nhanh như một app thật.
 
 ## Chúng tôi làm game như thế nào
 

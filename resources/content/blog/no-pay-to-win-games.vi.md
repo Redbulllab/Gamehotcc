@@ -70,9 +70,9 @@ Game miễn phí đàng hoàng không phải là game không có nguồn thu. Đ
 
 Muốn hiểu công nghệ đằng sau những game bấm là chơi, không cần cài? Bài [game HTML5 là gì](post:html5-games-explained) giải thích bằng ngôn ngữ đời thường.
 
-## GameWorldHot sống bằng gì?
+## gamehotcc sống bằng gì?
 
-Câu hỏi này chúng tôi được hỏi rất nhiều, nên trả lời thẳng luôn: GameWorldHot miễn phí và được duy trì nhờ quảng cáo. Trên trang không có cửa hàng, không có tiền nạp, không có cấp VIP và không có cách nào trả tiền để mua lợi thế. Mọi game đều do chúng tôi tự làm, nên đây là điều chúng tôi tự quyết, không phải lời hứa mượn của ai.
+Câu hỏi này chúng tôi được hỏi rất nhiều, nên trả lời thẳng luôn: gamehotcc miễn phí và được duy trì nhờ quảng cáo. Trên trang không có cửa hàng, không có tiền nạp, không có cấp VIP và không có cách nào trả tiền để mua lợi thế. Mọi game đều do chúng tôi tự làm, nên đây là điều chúng tôi tự quyết, không phải lời hứa mượn của ai.
 
 Quảng cáo nằm quanh khung game và ở những lúc nghỉ tự nhiên, chúng tôi luôn để quảng cáo không chen ngang lúc bạn đang chơi. Ở game nào có phần thưởng nhỏ khi xem một quảng cáo ngắn, game sẽ hỏi trước, và luôn có nút "Không, cảm ơn". Bỏ qua cũng chẳng mất gì mà bạn không tự kiếm được bằng cách chơi.
 
@@ -144,7 +144,7 @@ Có. Nhiều game miễn phí sống nhờ quảng cáo hoặc đồ trang trí 
 
 ### Không bán gì thì game miễn phí kiếm tiền từ đâu?
 
-Thường là từ quảng cáo. Ở GameWorldHot, quảng cáo nuôi cả trang và không chen ngang lúc chơi, còn trên trang thì không có gì để mua.
+Thường là từ quảng cáo. Ở gamehotcc, quảng cáo nuôi cả trang và không chen ngang lúc chơi, còn trên trang thì không có gì để mua.
 
 ### Pay to win có phải lúc nào cũng tệ?
 

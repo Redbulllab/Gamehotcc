@@ -70,9 +70,9 @@ A truly free game is not one with zero business model. It is one where the busin
 
 If you would like to understand the technology behind instant, no-install games, our guide to [how HTML5 games work](post:html5-games-explained) covers it in plain words.
 
-## How GameWorldHot is funded
+## How gamehotcc is funded
 
-We get this question a lot, so here is the straight answer. GameWorldHot is free and supported by ads. There is no shop, no premium currency, no VIP level and no way to pay for an advantage on the site. We make every game in-house, so this is a decision we control, not a promise borrowed from someone else.
+We get this question a lot, so here is the straight answer. gamehotcc is free and supported by ads. There is no shop, no premium currency, no VIP level and no way to pay for an advantage on the site. We make every game in-house, so this is a decision we control, not a promise borrowed from someone else.
 
 Ads appear around the games and in natural breaks, and we keep them out of the way of gameplay. Where a game offers a small in-game bonus for watching a short ad, it asks you first, and "No thanks" is always an option. Skipping it costs you nothing you cannot earn by playing.
 
@@ -144,7 +144,7 @@ Yes. Many free games are funded by ads or cosmetics and sell no advantages. Chec
 
 ### How do free games make money if nothing is for sale?
 
-Usually through advertising. On GameWorldHot, ads fund the site and stay out of the way of gameplay, and there is nothing to buy at all.
+Usually through advertising. On gamehotcc, ads fund the site and stay out of the way of gameplay, and there is nothing to buy at all.
 
 ### Is pay-to-win always bad?
 

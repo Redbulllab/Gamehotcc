@@ -3,7 +3,7 @@ intro: Board games online, free: chess, gomoku and ludo in your browser with no 
 ---
 ## Board games online, free: chess, gomoku, ludo and more
 
-Classic board games never get old, and now you do not need a box, a table or an opponent in the room. On GameWorldHot you can play free board games online right in your browser, with no download and no sign-up needed to start. Pick a computer opponent at your level, or hand the phone to a friend for a local two-player game.
+Classic board games never get old, and now you do not need a box, a table or an opponent in the room. On gamehotcc you can play free board games online right in your browser, with no download and no sign-up needed to start. Pick a computer opponent at your level, or hand the phone to a friend for a local two-player game.
 
 Every game follows the real rules you know, adds handy extras like hints and undo, and saves your progress to your free account so you can climb the [leaderboards](page:leaderboard).
 

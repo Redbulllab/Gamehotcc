@@ -3,7 +3,7 @@ intro: Game thể thao miễn phí chơi online trên trình duyệt, không c�
 ---
 ## Game thể thao miễn phí, chơi online không cần tải
 
-Game thể thao đưa bạn ra bàn bida, bàn bóng bàn hay sân bóng chỉ trong vài giây, không cần máy console hay cài đặt gì. Mọi game thể thao trên GameWorldHot đều miễn phí, chạy trên trình duyệt và mượt trên cả máy tính lẫn điện thoại.
+Game thể thao đưa bạn ra bàn bida, bàn bóng bàn hay sân bóng chỉ trong vài giây, không cần máy console hay cài đặt gì. Mọi game thể thao trên gamehotcc đều miễn phí, chạy trên trình duyệt và mượt trên cả máy tính lẫn điện thoại.
 
 Cả ba game đều dùng vật lý thật: bóng nảy, xoáy, bật băng đúng như bạn nghĩ, nên kỹ năng và căn thời điểm quan trọng hơn may mắn.
 

@@ -40,7 +40,7 @@ If you love the thrill of a dungeon, our [action games](category:action) have pl
 
 <!-- faq -->
 ### Are adventure games free to play?
-Yes. Dungeon Blade and every other game on GameWorldHot are free to play in your browser, supported by ads.
+Yes. Dungeon Blade and every other game on gamehotcc are free to play in your browser, supported by ads.
 
 ### Do I need to download anything?
 No. The game runs instantly in a modern browser on PC, phone or tablet.

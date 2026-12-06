@@ -3,11 +3,11 @@ intro: Game chiến thuật online miễn phí, chơi ngay trên trình duyệt:
 ---
 ## Game chiến thuật online miễn phí, không cần tải
 
-Game chiến thuật dành cho người thích tính trước một bước. Ở đây thắng thua không nằm ở tay nhanh mà ở quyết định đúng: thả quân nào, tiêu vàng lúc nào, đặt tướng ở đâu. Mọi game chiến thuật trên GameWorldHot đều miễn phí, chạy ngay trên trình duyệt máy tính và điện thoại, không cần tải hay cài đặt.
+Game chiến thuật dành cho người thích tính trước một bước. Ở đây thắng thua không nằm ở tay nhanh mà ở quyết định đúng: thả quân nào, tiêu vàng lúc nào, đặt tướng ở đâu. Mọi game chiến thuật trên gamehotcc đều miễn phí, chạy ngay trên trình duyệt máy tính và điện thoại, không cần tải hay cài đặt.
 
 Mỗi game được thiết kế vừa vặn thời gian rảnh: một trận đấu thẻ 3 phút, một ván xếp đội khoảng 10–15 phút, một màn chiến dịch xây đế chế xong trong giờ nghỉ trưa. Tạo tài khoản miễn phí để lưu tiến trình và so điểm trên [bảng xếp hạng](page:leaderboard).
 
-## Các game chiến thuật trên GameWorldHot
+## Các game chiến thuật trên gamehotcc
 
 ### Đại Chiến Lâu Đài
 [Đại Chiến Lâu Đài](game:dai-chien-lau-dai) là game đấu thẻ chiến thuật thời gian thực. Kéo thẻ quân, phép và công trình xuống sân, năng lượng hồi từng giọt, và bạn có 3 phút để hạ tháp canh đối thủ. Game có 30 thẻ với 4 thẻ huyền thoại, 6 đấu trường và 6 đối thủ AI mang bộ bài riêng. Phút cuối năng lượng nhân đôi nên trận nào cũng nghẹt thở tới giây chót.

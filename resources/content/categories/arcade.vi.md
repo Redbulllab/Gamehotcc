@@ -3,7 +3,7 @@ intro: Game arcade miễn phí chơi online trên trình duyệt, không cần t
 ---
 ## Game arcade miễn phí, chơi ngay trên trình duyệt
 
-Game arcade sinh ra để bạn nói "thêm ván nữa thôi". Mỗi ván chỉ vài giây đến vài phút, điều khiển gói gọn trong một tay, và mục tiêu duy nhất là phá kỷ lục của chính mình. Tất cả game arcade trên GameWorldHot đều miễn phí, chơi online ngay trên trình duyệt, không cần tải và chạy được cả trên máy tính lẫn điện thoại.
+Game arcade sinh ra để bạn nói "thêm ván nữa thôi". Mỗi ván chỉ vài giây đến vài phút, điều khiển gói gọn trong một tay, và mục tiêu duy nhất là phá kỷ lục của chính mình. Tất cả game arcade trên gamehotcc đều miễn phí, chơi online ngay trên trình duyệt, không cần tải và chạy được cả trên máy tính lẫn điện thoại.
 
 Đây là danh mục lý tưởng cho giờ giải lao, lúc chờ xe buýt hay năm phút trước cuộc họp: mở game, chơi một ván, đóng tab, lần sau quay lại kỷ lục vẫn còn đó.
 

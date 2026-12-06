@@ -9,7 +9,7 @@ categories: 3d, puzzle, casual, action
 ---
 Bấm vào một đường link, chờ vài giây, và cả một trò chơi hiện ra trước mắt. Không file cài đặt, không bấm "Next, Next, Finish", không thêm biểu tượng nào ra màn hình. Nếu bạn từng thắc mắc vì sao chơi game trực tiếp không cần cài đặt lại được, câu trả lời ngắn gọn là: chính trình duyệt web của bạn đã là "cỗ máy chạy game". Câu trả lời dài hơn thì thú vị hơn nhiều, và hiểu nó sẽ giúp bạn chơi mượt hơn, giữ tiến trình an toàn và tự xử lý khi lỡ gặp game không chịu chạy.
 
-Bài này giải thích bằng ngôn ngữ đời thường: game HTML5 là gì, chuyện gì thật sự diễn ra khi game "đang tải", tiến trình chơi được lưu ở đâu, và ưu nhược điểm thật lòng so với game phải cài. Ví dụ lấy từ chính kho game của chúng tôi, vì mọi game trên GameWorldHot đều được làm theo cách này.
+Bài này giải thích bằng ngôn ngữ đời thường: game HTML5 là gì, chuyện gì thật sự diễn ra khi game "đang tải", tiến trình chơi được lưu ở đâu, và ưu nhược điểm thật lòng so với game phải cài. Ví dụ lấy từ chính kho game của chúng tôi, vì mọi game trên gamehotcc đều được làm theo cách này.
 
 ## Game HTML5 là gì?
 
@@ -30,7 +30,7 @@ Lúc bấm Chơi, không có gì được cài đặt, nhưng chắc chắn có 
 
 1. **Trình duyệt xin các file của game.** Gồm mã nguồn, hình ảnh, âm thanh, nhạc, và với game 3D là thêm mô hình, chất liệu bề mặt.
 2. **File tải về được giữ trong bộ nhớ đệm (cache) của trình duyệt.** Đây là vùng lưu trữ do trình duyệt tự quản lý. Nhờ nó mà lần thứ hai mở game thường nhanh hơn lần đầu.
-3. **Mã game bắt đầu chạy ngay trong trang.** Trên GameWorldHot, mỗi game chạy trong một khung được khoá chặt, ở một địa chỉ riêng, tách biệt với phần còn lại của trang web.
+3. **Mã game bắt đầu chạy ngay trong trang.** Trên gamehotcc, mỗi game chạy trong một khung được khoá chặt, ở một địa chỉ riêng, tách biệt với phần còn lại của trang web.
 4. **Bạn chơi.** Mọi thứ diễn ra trong tab trình duyệt đó. Đóng tab là game dừng hẳn.
 
 Thanh tải bạn nhìn thấy chính là lúc trình duyệt lấy các file kia. Game 2D nhẹ thì hiện ra gần như tức thì. Game 3D lớn có nhiều thứ cần tải hơn nên lần đầu sẽ lâu hơn một chút, nhất là khi mạng chậm.
@@ -71,7 +71,7 @@ Vì không cài gì nên nhiều người lo chơi xong là mất hết. Thực 
 
 **Khi chưa có tài khoản,** tiến trình của game được lưu ngay trong trình duyệt trên thiết bị đó, trong một vùng lưu trữ nhỏ mà mỗi trang web được cấp (thường gọi là local storage). Đóng tab hay tắt máy vẫn còn. Nhưng nó chỉ nằm trong đúng trình duyệt đó, và sẽ mất nếu bạn xoá dữ liệu trang web hoặc chơi bằng cửa sổ ẩn danh.
 
-**Khi có tài khoản miễn phí,** tiến trình được lưu vào tài khoản, nên bạn chơi dở trên laptop rồi chơi tiếp trên điện thoại được. Trên GameWorldHot, nếu bạn chơi với tư cách khách rồi mới đăng nhập, phần tiến trình lưu trong trình duyệt sẽ được chuyển lên tài khoản, miễn là tài khoản chưa có bản lưu nào cho game đó. Tài khoản còn mở khoá những thứ cần lưu tập trung: XP, cấp độ, huy hiệu, thành tích và tên bạn trên [bảng xếp hạng](page:leaderboard).
+**Khi có tài khoản miễn phí,** tiến trình được lưu vào tài khoản, nên bạn chơi dở trên laptop rồi chơi tiếp trên điện thoại được. Trên gamehotcc, nếu bạn chơi với tư cách khách rồi mới đăng nhập, phần tiến trình lưu trong trình duyệt sẽ được chuyển lên tài khoản, miễn là tài khoản chưa có bản lưu nào cho game đó. Tài khoản còn mở khoá những thứ cần lưu tập trung: XP, cấp độ, huy hiệu, thành tích và tên bạn trên [bảng xếp hạng](page:leaderboard).
 
 Ví dụ: [Cờ Vua](game:co-vua) tự lưu ván đang dở, còn Lăn Bi Mê Cung và [Cờ Caro Online](game:co-caro) lưu tiến trình theo tài khoản.
 
@@ -123,7 +123,7 @@ Vẫn chưa được? Hãy báo cho chúng tôi tên game, thiết bị và trì
 
 ### Chơi game HTML5 có an toàn không?
 
-Game chạy trong hộp cát của trình duyệt, vốn giới hạn những gì một trang web được truy cập, và bạn không bao giờ phải chạy file cài đặt. Trên GameWorldHot, mỗi game còn chạy trong một khung riêng được khoá chặt, tách khỏi phần còn lại của trang.
+Game chạy trong hộp cát của trình duyệt, vốn giới hạn những gì một trang web được truy cập, và bạn không bao giờ phải chạy file cài đặt. Trên gamehotcc, mỗi game còn chạy trong một khung riêng được khoá chặt, tách khỏi phần còn lại của trang.
 
 ### Chơi game trên trình duyệt có tốn bộ nhớ máy không?
 
@@ -131,7 +131,7 @@ Rất ít, chỉ nằm trong bộ nhớ đệm của trình duyệt, và trình 
 
 ### Có chơi được khi không có mạng không?
 
-Trên GameWorldHot thì không. Game được tải từ internet mỗi lần chơi nên cần có mạng. Bù lại, bạn luôn được chơi phiên bản mới nhất.
+Trên gamehotcc thì không. Game được tải từ internet mỗi lần chơi nên cần có mạng. Bù lại, bạn luôn được chơi phiên bản mới nhất.
 
 ### Tắt trình duyệt có mất tiến trình không?
 

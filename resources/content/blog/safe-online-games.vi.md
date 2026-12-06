@@ -79,7 +79,7 @@ Trẻ con tìm game nhanh lắm, nên vài quy tắc chung trong nhà hiệu qu�
 
 Lo cả chuyện con nạp tiền vào game? Bài [game không cần nạp tiền](post:no-pay-to-win-games) có một phần riêng dành cho phụ huynh.
 
-## GameWorldHot giữ an toàn cho bạn thế nào?
+## gamehotcc giữ an toàn cho bạn thế nào?
 
 Nói ngắn gọn, dễ hiểu:
 
@@ -145,7 +145,7 @@ Có thể an toàn nếu chọn đúng trang và có vài quy tắc. Ưu tiên t
 
 ### Có cần tạo tài khoản để chơi an toàn không?
 
-Không. Mọi game trên GameWorldHot đều chơi được mà không cần tài khoản. Tài khoản miễn phí là tuỳ chọn, chỉ để lưu tiến trình, XP và huy hiệu trên nhiều thiết bị.
+Không. Mọi game trên gamehotcc đều chơi được mà không cần tài khoản. Tài khoản miễn phí là tuỳ chọn, chỉ để lưu tiến trình, XP và huy hiệu trên nhiều thiết bị.
 
 ## Yên tâm chơi thôi
 

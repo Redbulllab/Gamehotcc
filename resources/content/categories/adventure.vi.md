@@ -3,7 +3,7 @@ intro: Game phiêu lưu miễn phí chơi online trên trình duyệt, không c�
 ---
 ## Game phiêu lưu miễn phí, chơi online không cần tải
 
-Game phiêu lưu là hành trình: bước vào vùng đất lạ, tự chọn lối đi, nhặt kho báu và đối mặt với thứ đang chờ ở cuối đường. Game phiêu lưu trên GameWorldHot hoàn toàn miễn phí, chơi ngay trên trình duyệt, không cần tải, không cần cài đặt, trên cả máy tính lẫn điện thoại.
+Game phiêu lưu là hành trình: bước vào vùng đất lạ, tự chọn lối đi, nhặt kho báu và đối mặt với thứ đang chờ ở cuối đường. Game phiêu lưu trên gamehotcc hoàn toàn miễn phí, chơi ngay trên trình duyệt, không cần tải, không cần cài đặt, trên cả máy tính lẫn điện thoại.
 
 Đây là danh mục mới nên hiện mới có một game, và sẽ có thêm khi kho game của chúng tôi lớn dần mỗi tuần. Hãy ghé mục [game mới](page:new) để không bỏ lỡ.
 
@@ -40,7 +40,7 @@ Mê không khí hầm ngục? [Game hành động](category:action) còn rất n
 
 <!-- faq -->
 ### Game phiêu lưu có miễn phí không?
-Có. Kiếm Khách Hầm Ngục cũng như mọi game khác trên GameWorldHot đều miễn phí, duy trì nhờ quảng cáo.
+Có. Kiếm Khách Hầm Ngục cũng như mọi game khác trên gamehotcc đều miễn phí, duy trì nhờ quảng cáo.
 
 ### Có cần tải game không?
 Không. Game chạy ngay trên trình duyệt máy tính, điện thoại hoặc máy tính bảng.

@@ -3,11 +3,11 @@ intro: Game giải trí nhẹ miễn phí, chơi ngay trên trình duyệt, khô
 ---
 ## Game giải trí nhẹ miễn phí, chơi ngay không cần tải
 
-Game giải trí nhẹ là kiểu game không cần đọc hướng dẫn dài dòng: luật chơi gói gọn trong một câu, mỗi ván chỉ vài phút nhưng lúc nào cũng muốn "thêm một ván nữa". Tất cả game giải trí trên GameWorldHot đều miễn phí, do chính đội ngũ của chúng tôi làm và chạy thẳng trên trình duyệt, cả máy tính lẫn điện thoại.
+Game giải trí nhẹ là kiểu game không cần đọc hướng dẫn dài dòng: luật chơi gói gọn trong một câu, mỗi ván chỉ vài phút nhưng lúc nào cũng muốn "thêm một ván nữa". Tất cả game giải trí trên gamehotcc đều miễn phí, do chính đội ngũ của chúng tôi làm và chạy thẳng trên trình duyệt, cả máy tính lẫn điện thoại.
 
 Rất hợp để xả hơi giờ nghỉ trưa, lúc chờ xe hay trước khi đi ngủ. Tạo tài khoản miễn phí để lưu sao, đồ mở khoá và kỷ lục.
 
-## Các game giải trí nhẹ trên GameWorldHot
+## Các game giải trí nhẹ trên gamehotcc
 
 - **[Thung Lũng Kẹo](game:thung-lung-keo)**: game xếp kẹo ghép 3 với 40 màn qua bốn vùng đất ngọt ngào. Xếp 4 viên ra Kẹo Tên Lửa, 5 viên ra Kẹo Cầu Vồng, ghép hai kẹo đặc biệt để nổ kết hợp. Không phải chờ hồi mạng.
 - **[Drift Ngoằn Ngoèo](game:drift-ngoan-ngoeo)**: game drift một chạm, chạy vô tận. Giữ để drift, thả để chạy thẳng, ôm sát mép trong để được "Hoàn hảo!" và nhân thưởng tới x5.

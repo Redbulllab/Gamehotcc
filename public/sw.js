@@ -1,11 +1,11 @@
 /*
- * Service worker tối giản của GameWorldHot (gamehot.cc).
+ * Service worker tối giản của gamehotcc (gamehot.cc).
  * - Giúp website "cài đặt được" như ứng dụng (Android/Chrome).
  * - CHỈ xử lý điều hướng trang (mở trang mới): mất mạng => hiện /offline.html.
  * - KHÔNG lưu đệm trang, API, quảng cáo hay file game => nội dung luôn mới, quảng cáo không bị ảnh hưởng.
  * Đổi VERSION khi sửa offline.html để trình duyệt tải lại.
  */
-const VERSION = 'wg-sw-2';
+const VERSION = 'wg-sw-3';
 const OFFLINE_URL = '/offline.html';
 const OFFLINE_ASSETS = [OFFLINE_URL, '/icons/icon-192.png'];
 

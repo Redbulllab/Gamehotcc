@@ -9,7 +9,7 @@ categories: action, shooting, arcade
 ---
 How fast are you, really? For most healthy adults, the average reaction time to a simple visual signal, like a light turning on, is roughly 200 to 300 milliseconds: about a quarter of a second. Sounds quick, but it is slower than most people guess, and it gets noticeably slower when you are tired, distracted or have to choose between several options. The good news is that you can get faster at the reactions you practise, and a few everyday habits make a real difference.
 
-Below we explain what reaction time actually measures, what speeds it up or slows it down, practical ways to improve reaction time, and the free browser games on GameWorldHot that put your reflexes to the test, starting with a Wild West duel measured to the millisecond.
+Below we explain what reaction time actually measures, what speeds it up or slows it down, practical ways to improve reaction time, and the free browser games on gamehotcc that put your reflexes to the test, starting with a Wild West duel measured to the millisecond.
 
 ## What is reaction time?
 

@@ -3,7 +3,7 @@ intro: Free action games online you can play in your browser right now, no downl
 ---
 ## Free action games online, straight in your browser
 
-Action games are about speed, reflexes and that rush when a plan comes together in half a second. Every action game on GameWorldHot is free, made in-house in HTML5 and runs right in your browser: no download, no install, no launcher. Open a game, click play and you are in the fight within seconds, on a desktop PC or (for almost all of them) your phone.
+Action games are about speed, reflexes and that rush when a plan comes together in half a second. Every action game on gamehotcc is free, made in-house in HTML5 and runs right in your browser: no download, no install, no launcher. Open a game, click play and you are in the fight within seconds, on a desktop PC or (for almost all of them) your phone.
 
 This is our biggest category. It covers sword-and-magic brawlers, fast shooters, survival waves, boss rushes and even a rhythm game, so whether you have five minutes or a whole evening, there is something here that fits.
 
@@ -39,7 +39,7 @@ Love aiming? Head to our [shooting games](category:shooting). Want big 3D worlds
 
 <!-- faq -->
 ### Are these action games really free?
-Yes. Every action game on GameWorldHot is free to play in your browser. The site is supported by ads, and there is nothing to buy to finish a game.
+Yes. Every action game on gamehotcc is free to play in your browser. The site is supported by ads, and there is nothing to buy to finish a game.
 
 ### Do I need to download anything?
 No. All games are HTML5 and run instantly in a modern browser such as Chrome, Edge, Firefox or Safari. There is no installer and no app to download.

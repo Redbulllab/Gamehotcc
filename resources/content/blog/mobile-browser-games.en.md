@@ -9,7 +9,7 @@ categories: casual, arcade, puzzle, board, racing, sports, shooting, strategy
 ---
 "Storage almost full." If your phone shows that message more often than you would like, here is good news: you can play games on your phone without downloading a single app. Open your mobile browser, tap a game, and it runs right there in the page. Nothing to install, no permissions to approve, and nothing left behind when you are done.
 
-This guide covers why browser games are a smart choice on a phone, a few simple settings that make them run smoother, how to put GameWorldHot on your home screen so it opens like an app, and 12 touch-friendly games we built to feel natural under your thumbs.
+This guide covers why browser games are a smart choice on a phone, a few simple settings that make them run smoother, how to put gamehotcc on your home screen so it opens like an app, and 12 touch-friendly games we built to feel natural under your thumbs.
 
 ## Why play mobile browser games instead of downloading apps?
 
@@ -34,20 +34,20 @@ Phones are powerful, but they juggle a lot at once. A few habits make a real dif
 5. **Use Wi-Fi for the first load of bigger games.** 3D games have more files to fetch the first time. After that, the browser cache makes them start faster.
 6. **Open links in a real browser.** If you tap a link inside a chat or social app, it may open in a built-in mini browser. Choose "Open in browser" for the best result.
 
-## Add GameWorldHot to your home screen
+## Add gamehotcc to your home screen
 
 You do not need an app store to get an app-like icon. Your phone's browser can add the site to your home screen, and when you open it from there it launches without the browser's address bar, just like an app.
 
 **On Android (Chrome):**
 
-1. Open GameWorldHot in Chrome.
+1. Open gamehotcc in Chrome.
 2. If you see an "Install" suggestion at the bottom of the screen, tap it and confirm.
 3. If not, tap the ⋮ menu at the top right and choose "Add to Home screen" or "Install app".
 4. Confirm, and the icon appears on your home screen.
 
 **On iPhone and iPad (Safari):**
 
-1. Open GameWorldHot in Safari.
+1. Open gamehotcc in Safari.
 2. Tap the Share button (the square with an arrow pointing up).
 3. Scroll down and choose "Add to Home Screen".
 4. Tap "Add", and the icon appears on your home screen.
@@ -154,4 +154,4 @@ Not quite. It creates an icon that opens the website without the browser bar, so
 
 ## Start playing on your phone
 
-Your next game is one tap away. Got one hand free? Try [Zigzag Drift](game:drift-ngoan-ngoeo). Want to relax? Open [Village Pipes](game:duong-ong-lang-que). Sitting next to a friend? Start a round of [Pony Race Ludo](game:co-ca-ngua). Then explore more [casual games](category:casual), [arcade games](category:arcade) and [puzzle games](category:puzzle), or read our list of [quick games for short breaks](post:quick-games-for-breaks). Add GameWorldHot to your home screen and make a free account, and your games and progress will always be one tap away.
+Your next game is one tap away. Got one hand free? Try [Zigzag Drift](game:drift-ngoan-ngoeo). Want to relax? Open [Village Pipes](game:duong-ong-lang-que). Sitting next to a friend? Start a round of [Pony Race Ludo](game:co-ca-ngua). Then explore more [casual games](category:casual), [arcade games](category:arcade) and [puzzle games](category:puzzle), or read our list of [quick games for short breaks](post:quick-games-for-breaks). Add gamehotcc to your home screen and make a free account, and your games and progress will always be one tap away.

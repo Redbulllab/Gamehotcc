@@ -63,7 +63,7 @@ Giữ vàng ăn lãi là chiến thuật hay khi máu còn dư dả. Còn khi m�
 
 ## Áp dụng vào Ghép Quân Tự Đấu
 
-[Ghép Quân Tự Đấu](game:ghep-quan-tu-dau) là game auto battler của GameWorldHot. Bạn mua quân từ cửa hàng, kéo lên bàn cờ và để cả đội tự đánh với máy. Mục tiêu là trụ qua đủ 20 vòng, mỗi ván khoảng 10 đến 15 phút.
+[Ghép Quân Tự Đấu](game:ghep-quan-tu-dau) là game auto battler của gamehotcc. Bạn mua quân từ cửa hàng, kéo lên bàn cờ và để cả đội tự đánh với máy. Mục tiêu là trụ qua đủ 20 vòng, mỗi ván khoảng 10 đến 15 phút.
 
 {{games:ghep-quan-tu-dau}}
 

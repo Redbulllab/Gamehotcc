@@ -24,7 +24,7 @@ Máy hơi yếu? Đọc thêm bài [game nhẹ cho máy yếu](post:games-for-lo
 
 ## Game online không cần tải chơi ngay: chọn theo tâm trạng
 
-Mọi game trên GameWorldHot đều do chúng tôi tự làm, nên chúng tôi hiểu từng trò. Đây là 16 game đáng thử nhất, xếp theo thể loại.
+Mọi game trên gamehotcc đều do chúng tôi tự làm, nên chúng tôi hiểu từng trò. Đây là 16 game đáng thử nhất, xếp theo thể loại.
 
 ### Hành động: khi bạn cần xả stress
 

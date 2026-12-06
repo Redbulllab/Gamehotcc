@@ -79,7 +79,7 @@ Kids find games on their own quickly, so a few shared rules go further than any 
 
 Worried about in-game spending as well? Our guide to [games with no pay to win](post:no-pay-to-win-games) has a short section for parents.
 
-## How GameWorldHot keeps play safe
+## How gamehotcc keeps play safe
 
 Here is how we handle it, in plain words:
 
@@ -145,7 +145,7 @@ It can be, with the right site and a few rules. Choose sites with nothing to buy
 
 ### Do I need to create an account to play safely?
 
-No. You can play every game on GameWorldHot without an account. A free account is optional and only needed to save progress, XP and badges across devices.
+No. You can play every game on gamehotcc without an account. A free account is optional and only needed to save progress, XP and badges across devices.
 
 ## Play with peace of mind
 

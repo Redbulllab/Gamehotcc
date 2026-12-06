@@ -95,7 +95,7 @@ html[data-theme='light'] .theme-dark {
     height: calc(100% - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
 }
 
-/* Logo GameWorldHot: chữ tròn Fredoka 3 màu (đổi theo giao diện sáng/tối) */
+/* Logo gamehotcc: chữ tròn Fredoka 3 màu (đổi theo giao diện sáng/tối) */
 .wordmark { font-family: 'Fredoka', 'Be Vietnam Pro', sans-serif; }
 .wordmark .wm-a { color: #2a2378; }
 .wordmark .wm-b { color: #4f5bff; }

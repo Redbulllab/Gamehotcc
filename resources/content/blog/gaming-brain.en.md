@@ -9,7 +9,7 @@ categories: strategy, puzzle, action
 ---
 Are video games good for your brain? The honest answer is "some of them, for some skills, in sensible amounts". Research suggests that certain kinds of games can sharpen specific abilities, such as visual attention, spatial reasoning or planning. What science does not support is the idea that any game will make you smarter across the board. The benefits depend a lot on what you play and how much, and they sit alongside real downsides if gaming eats into sleep, movement or time with people.
 
-Below we go through the possible benefits of playing video games genre by genre, what games do not do, how to play in a brain-friendly way, and a list of free browser games on GameWorldHot sorted by the skill they exercise.
+Below we go through the possible benefits of playing video games genre by genre, what games do not do, how to play in a brain-friendly way, and a list of free browser games on gamehotcc sorted by the skill they exercise.
 
 ## The short answer: games train what they ask you to do
 

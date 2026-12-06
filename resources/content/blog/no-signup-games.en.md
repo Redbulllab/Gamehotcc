@@ -7,7 +7,7 @@ cover: cao-boi-rut-sung
 games: drift-ngoan-ngoeo, bong-xoan-oc, cao-boi-rut-sung, bong-da-dau-to, dem-zombie, dau-truong-xe-tang, ninja-mai-ngoi, bong-ban-toc-do, thung-lung-keo, co-vua, co-caro, lan-bi-me-cung, duong-ong-lang-que, bep-viet-sieu-toc, ghep-quan-tu-dau
 categories: casual, arcade, action, puzzle, board
 ---
-You just want to play something. Not create a password, not confirm an email, not hand over your phone number to a game you might close in five minutes. Good news: every game on GameWorldHot can be played as a guest. No sign up, no login, no download. Open a game page, press play, and you are in.
+You just want to play something. Not create a password, not confirm an email, not hand over your phone number to a game you might close in five minutes. Good news: every game on gamehotcc can be played as a guest. No sign up, no login, no download. Open a game page, press play, and you are in.
 
 Below: what you can do without an account, how to start a game in about ten seconds, 15 games sorted by how fast they get you into the action, and an honest look at when a free account is worth it.
 
@@ -23,7 +23,7 @@ A sign-up wall in front of a free game asks you to pay with something other than
 
 Wondering how a full game can run without installing anything? Our explainer on [how HTML5 games work](post:html5-games-explained) covers it in plain language.
 
-## What you can do as a guest on GameWorldHot
+## What you can do as a guest on gamehotcc
 
 We checked how the site really behaves, so here is the plain version.
 
@@ -45,7 +45,7 @@ One small technical note for the curious: to count plays and keep game sessions 
 
 ## How to play in 10 seconds (no account needed)
 
-1. **Open GameWorldHot** in any modern browser on PC, laptop, tablet or phone.
+1. **Open gamehotcc** in any modern browser on PC, laptop, tablet or phone.
 2. **Tap a game** you like the look of. Each game page shows its controls before you start.
 3. **Press play.** The game loads right inside the page. If a cookie notice appears, pick an option and carry on.
 4. **Turn your phone sideways** for action and sports games, so you get bigger buttons and a wider view.
@@ -124,7 +124,7 @@ For more, read our guide to [safe online games](post:safe-online-games), and see
 
 ### Can I really play every game without signing up?
 
-Yes. Every game on GameWorldHot can be played in full as a guest. An account only adds extras like leaderboards, XP, badges and saving progress across devices.
+Yes. Every game on gamehotcc can be played in full as a guest. An account only adds extras like leaderboards, XP, badges and saving progress across devices.
 
 ### Will my progress be saved if I play without an account?
 

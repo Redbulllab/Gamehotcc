@@ -3,7 +3,7 @@ intro: Free casual games you can play in your browser with no download. Pick one
 ---
 ## Free casual games online: play in your browser, no download
 
-Casual games are the ones you can start without reading a manual. The rules fit in one sentence, a round takes a few minutes, and yet there is always a reason to try "just one more". Every casual game on GameWorldHot is free, made in-house and runs right in your browser, on PC and on your phone, with nothing to install.
+Casual games are the ones you can start without reading a manual. The rules fit in one sentence, a round takes a few minutes, and yet there is always a reason to try "just one more". Every casual game on gamehotcc is free, made in-house and runs right in your browser, on PC and on your phone, with nothing to install.
 
 They are perfect for a coffee break, a bus ride or winding down at night. Make a free account and your stars, unlocks and best scores are saved, so a five-minute session still counts toward something.
 

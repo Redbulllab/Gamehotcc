@@ -3,7 +3,7 @@ intro: Free arcade games online you can play in your browser, no download. Quick
 ---
 ## Free arcade games to play in your browser
 
-Arcade games are built for one more try. A round lasts seconds or a few minutes, the controls fit on one hand, and the only real goal is beating your last score. Every arcade game on GameWorldHot is free, runs instantly in your browser with no download, and works on both desktop and mobile.
+Arcade games are built for one more try. A round lasts seconds or a few minutes, the controls fit on one hand, and the only real goal is beating your last score. Every arcade game on gamehotcc is free, runs instantly in your browser with no download, and works on both desktop and mobile.
 
 That makes this the perfect category for a coffee break, a bus ride or the five minutes before a meeting. Open a game, play a round, close the tab, and your best score is waiting next time.
 
@@ -42,7 +42,7 @@ Arcade games overlap with our [action games](category:action) when things get in
 An arcade game has short rounds, simple controls and a focus on high scores and reflexes. You can learn it in seconds and keep improving for weeks.
 
 ### Are these arcade games free?
-Yes. All arcade games on GameWorldHot are free to play in your browser and supported by ads.
+Yes. All arcade games on gamehotcc are free to play in your browser and supported by ads.
 
 ### Can I play arcade games on my phone?
 Yes. All our arcade games support touch controls and run on mobile browsers.

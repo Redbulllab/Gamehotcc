@@ -3,7 +3,7 @@ intro: Free sports games online to play in your browser, no download. 8-ball poo
 ---
 ## Free sports games online, no download
 
-Sports games let you hit the table, the court or the pitch in seconds, without a console or a big install. Every sports game on GameWorldHot is free, runs in your browser and plays smoothly on desktop and mobile. Pick a game, play a quick match against the computer, and come back later to climb the leaderboard.
+Sports games let you hit the table, the court or the pitch in seconds, without a console or a big install. Every sports game on gamehotcc is free, runs in your browser and plays smoothly on desktop and mobile. Pick a game, play a quick match against the computer, and come back later to climb the leaderboard.
 
 All three of our sports games are built on real physics, so the ball bounces, spins and rebounds the way you expect. That makes skill and timing matter far more than luck.
 
@@ -48,7 +48,7 @@ Big Head Kickoff is also one of our [arcade games](category:arcade), and Spin Ra
 
 <!-- faq -->
 ### Are these sports games free?
-Yes. All sports games on GameWorldHot are free to play in your browser, with no download. The site is supported by ads.
+Yes. All sports games on gamehotcc are free to play in your browser, with no download. The site is supported by ads.
 
 ### Can I play against a friend?
 Our sports games are single player against the computer. You can compete with friends through the leaderboards by comparing scores.

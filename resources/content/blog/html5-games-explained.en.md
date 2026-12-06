@@ -9,7 +9,7 @@ categories: 3d, puzzle, casual, action
 ---
 You click a link, wait a few seconds, and a full game is running in front of you. No installer, no "Next, Next, Finish", no new icon on your desktop. If you have ever wondered how you can play games without installing anything, the short answer is: your web browser already is the game engine. Knowing a little more helps you get smoother games, keep your saves safe and fix the rare game that refuses to start.
 
-This guide explains, in plain language, what HTML5 games are, what actually happens when a browser game "loads", where your progress is stored, and the honest pros and cons compared with games you install. We use games from our own library as examples, since every game on GameWorldHot is built this way.
+This guide explains, in plain language, what HTML5 games are, what actually happens when a browser game "loads", where your progress is stored, and the honest pros and cons compared with games you install. We use games from our own library as examples, since every game on gamehotcc is built this way.
 
 ## What is an HTML5 game?
 
@@ -30,7 +30,7 @@ When you press Play, nothing is installed, but things are definitely downloaded.
 
 1. **Your browser asks for the game files.** These are the game's code, images, sounds, music and, for 3D games, models and textures.
 2. **The files arrive and are kept in the browser cache.** The cache is a storage area your browser manages by itself. It is why the second visit to a game usually starts faster than the first.
-3. **The code starts running inside the page.** On GameWorldHot, each game runs inside a locked-down frame on its own separate address, kept apart from the rest of the site.
+3. **The code starts running inside the page.** On gamehotcc, each game runs inside a locked-down frame on its own separate address, kept apart from the rest of the site.
 4. **You play.** Everything happens inside that browser tab. Close the tab and the game stops completely.
 
 The loading bar is the browser fetching those files. Light 2D games appear almost at once, while bigger 3D games take a little longer the first time, especially on a slow connection.
@@ -71,7 +71,7 @@ It depends on whether you are signed in.
 
 **Without an account,** a game's progress is stored in your browser on that device, in a small storage area each website gets (often called local storage). It survives closing the tab and restarting your computer. But it stays on that one browser, and it disappears if you clear the site's data or play in a private window.
 
-**With a free account,** progress is saved to your account instead, so you can stop on your laptop and continue on your phone. On GameWorldHot, if you played a game as a guest and then sign in, the progress saved in that browser is moved to your account, as long as your account has no save for that game yet. An account also unlocks the extras that need to be stored centrally: XP, levels, badges, achievements and your name on the [leaderboards](page:leaderboard).
+**With a free account,** progress is saved to your account instead, so you can stop on your laptop and continue on your phone. On gamehotcc, if you played a game as a guest and then sign in, the progress saved in that browser is moved to your account, as long as your account has no save for that game yet. An account also unlocks the extras that need to be stored centrally: XP, levels, badges, achievements and your name on the [leaderboards](page:leaderboard).
 
 Some examples: [Chess](game:co-vua) saves an unfinished game automatically, while Marble Maze Quest and [Gomoku Five](game:co-caro) keep your progress with your account.
 
@@ -123,7 +123,7 @@ Still stuck? Tell us which game, device and browser through the [contact page](p
 
 ### Are HTML5 games safe to play?
 
-They run inside your browser's sandbox, which limits what a web page can access, and you never run an installer. On GameWorldHot each game also runs in its own locked-down frame, separate from the rest of the site.
+They run inside your browser's sandbox, which limits what a web page can access, and you never run an installer. On gamehotcc each game also runs in its own locked-down frame, separate from the rest of the site.
 
 ### Do browser games take up space on my device?
 
@@ -131,7 +131,7 @@ Only a little, in the browser cache, which the browser manages and can clear by 
 
 ### Can I play browser games offline?
 
-Not on GameWorldHot. The games load from the internet each time, so you need a connection. The upside is that you always get the newest version.
+Not on gamehotcc. The games load from the internet each time, so you need a connection. The upside is that you always get the newest version.
 
 ### Will I lose my progress if I close the browser?
 

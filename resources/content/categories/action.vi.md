@@ -3,7 +3,7 @@ intro: Game hành động miễn phí chơi online ngay trên trình duyệt, kh
 ---
 ## Game hành động miễn phí, chơi online không cần tải
 
-Game hành động là thể loại của tốc độ, phản xạ và cảm giác "đã tay" khi né đòn trong gang tấc rồi phản công ngay. Tất cả game hành động trên GameWorldHot đều miễn phí, chơi trực tiếp trên trình duyệt, không cần tải, không cần cài đặt. Bấm chơi là vào trận sau vài giây, trên máy tính hoặc điện thoại.
+Game hành động là thể loại của tốc độ, phản xạ và cảm giác "đã tay" khi né đòn trong gang tấc rồi phản công ngay. Tất cả game hành động trên gamehotcc đều miễn phí, chơi trực tiếp trên trình duyệt, không cần tải, không cần cài đặt. Bấm chơi là vào trận sau vài giây, trên máy tính hoặc điện thoại.
 
 Đây là danh mục đông game nhất của chúng tôi: chém kiếm, phép thuật, bắn súng FPS, sinh tồn theo đợt, đánh trùm liên hoàn và cả game chém theo nhạc.
 
@@ -37,7 +37,7 @@ Tạo tài khoản miễn phí để lưu tiến trình, nhận XP, huy hiệu v
 Thích ngắm bắn? Ghé ngay [game bắn súng](category:shooting). Muốn thế giới 3D hoành tráng? Xem các [game 3D](category:3d). Cần ván nhanh để phá kỷ lục thì có [game arcade](category:arcade). Bạn cũng có thể đọc bài [tổng hợp game bắn súng online miễn phí](post:shooting-games-online) và [danh sách game 3D chơi trên trình duyệt](post:3d-browser-games).
 
 <!-- faq -->
-### Game hành động trên GameWorldHot có thật sự miễn phí không?
+### Game hành động trên gamehotcc có thật sự miễn phí không?
 Có. Mọi game hành động đều chơi miễn phí ngay trên trình duyệt. Trang web hoạt động nhờ quảng cáo và bạn không phải mua gì để chơi hết game.
 
 ### Có cần tải game về máy không?

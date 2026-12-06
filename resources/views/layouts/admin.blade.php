@@ -37,7 +37,7 @@
         <button type="button" class="rounded-lg border border-white/10 px-2 py-1 lg:hidden" @click="menu = !menu" :aria-expanded="menu" aria-controls="admin-nav" aria-label="Mở hoặc đóng menu">☰</button>
         <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2 font-bold">
             <x-brand-image class="h-8 w-auto max-w-28" />
-            <span>GameHot<span class="ml-2 hidden border-l border-white/10 pl-2 text-sm font-medium text-slate-400 sm:inline">Quản trị</span></span>
+            <span>{{ config('app.name') }}<span class="ml-2 hidden border-l border-white/10 pl-2 text-sm font-medium text-slate-400 sm:inline">Quản trị</span></span>
         </a>
         <div class="ml-auto flex items-center gap-3 text-xs font-medium sm:gap-5 sm:text-sm">
             <a href="{{ route('home') }}" class="text-brand-400 hover:underline">Về website ↗</a>
