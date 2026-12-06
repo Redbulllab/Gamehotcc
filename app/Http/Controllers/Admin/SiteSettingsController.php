@@ -11,9 +11,12 @@ use Illuminate\Support\Facades\Storage;
 
 class SiteSettingsController extends Controller
 {
-    public function edit()
+    public function edit(Request $request)
     {
-        return view('admin.settings', ['settings' => SiteSettings::current()]);
+        $tab = $request->query('tab', 'vi');
+        abort_unless(in_array($tab, ['vi', 'en', 'general'], true), 404);
+
+        return view('admin.settings', ['tab' => $tab, 'settings' => SiteSettings::current()]);
     }
 
     public function update(Request $request)

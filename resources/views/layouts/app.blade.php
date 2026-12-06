@@ -4,11 +4,11 @@
     $settings = \App\Support\SiteSettings::current();
     $alternates = Localization::alternates();
     $pageTitle = trim($__env->yieldContent('title'));
-    $fullTitle = $pageTitle ? $pageTitle.' · '.config('app.name') : config('app.name').' – '.__('Chơi game miễn phí trên trình duyệt');
+    $fullTitle = $pageTitle ? $pageTitle.' · '.config('app.name') : __('website.title', ['name' => config('app.name')]);
     if (request()->routeIs('home', '*.home') && !empty($settings['title_'.$locale])) {
         $pageTitle = $fullTitle = $settings['title_'.$locale];
     }
-    $metaDescription = Str::limit(strip_tags(trim($__env->yieldContent('description')) ?: ($settings['description_'.$locale] ?? null) ?: __('Hàng trăm game HTML5 miễn phí, chơi ngay không cần cài đặt, trên máy tính và điện thoại.')), 160);
+    $metaDescription = Str::limit(strip_tags(trim($__env->yieldContent('description')) ?: ($settings['description_'.$locale] ?? null) ?: __('website.description')), 160);
     $canonical = Localization::isLocalizedRoute() ? $alternates[$locale] : url()->current();
     $ogImage = trim($__env->yieldContent('og_image')) ?: (!empty($settings['share_image']) ? asset('storage/'.$settings['share_image']) : asset('images/og-default.png'));
     $adsMeta = \App\Support\Ads::client() ? [
