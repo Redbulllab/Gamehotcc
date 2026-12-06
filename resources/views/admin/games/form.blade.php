@@ -25,6 +25,15 @@
     <form method="POST" enctype="multipart/form-data" x-data="{ tab: 'vi' }"
           action="{{ $editing ? route('admin.games.update', $game->id) : route('admin.games.store') }}" class="mt-5 space-y-5">
         @csrf
+        @unless ($import)
+            <section class="space-y-2 rounded-xl bg-ink-800 p-5">
+                <x-field name="embed_url" label="Nhúng game từ nguồn ngoài" type="textarea" :value="$game->embed_url"
+                         hint="Dán URL HTTPS hoặc mã iframe do nhà cung cấp cho phép nhúng. Để trống để dùng bản ZIP." />
+                @if ($editing && $game->embed_url)
+                    <a href="{{ lroute('games.show', $game) }}" class="text-sm text-brand-400">Xem thử game ↗</a>
+                @endif
+            </section>
+        @endunless
         @if ($editing) @method('PUT') @endif
 
         @if ($import)
@@ -181,7 +190,7 @@
                             <option value="{{ $k }}" @selected(old('status', $game->status?->value) === $k)>{{ $v }}</option>
                         @endforeach
                     </select>
-                    @unless ($editing)<input type="hidden" name="status" value="draft"><p class="mt-1 text-xs text-slate-500">Xuất bản sau khi có phiên bản.</p>@endunless
+                    @unless ($editing)<input type="hidden" name="status" value="draft"><p class="mt-1 text-xs text-slate-500">Lưu nháp rồi xuất bản sau khi thêm nguồn iframe hoặc phiên bản ZIP.</p>@endunless
                 </div>
                 <div>
                     <label class="{{ $label }}">Hướng màn hình</label>

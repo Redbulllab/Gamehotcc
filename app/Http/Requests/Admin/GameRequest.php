@@ -19,6 +19,17 @@ class GameRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
+        $embed = $this->input('embed_url');
+        if (is_string($embed) && strlen($embed) <= 16384 && preg_match('/^\s*<iframe\b/i', $embed)) {
+            $html = new \DOMDocument();
+            if ($html->loadHTML($embed, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING)) {
+                $frame = $html->getElementsByTagName('iframe')->item(0);
+                if ($frame && $frame->hasAttribute('src') && ! $frame->hasAttribute('srcdoc') && trim($frame->getAttribute('src')) !== '') {
+                    $this->merge(['embed_url' => trim($frame->getAttribute('src'))]);
+                }
+            }
+        }
+
         $this->merge([
             'slug' => Str::slug($this->input('slug') ?: $this->input('name_vi')),
             'is_mobile_friendly' => $this->boolean('is_mobile_friendly'),
@@ -53,6 +64,7 @@ class GameRequest extends FormRequest
             'orientation' => ['required', Rule::enum(Orientation::class)],
             'aspect_width' => ['required', 'integer', 'between:1,32'],
             'aspect_height' => ['required', 'integer', 'between:1,32'],
+            'embed_url' => ['nullable', 'string', 'max:4096', 'url:https', 'prohibited_with:import_token'],
             'video_url' => ['nullable', 'url', 'max:255'],
 
             'leaderboard_enabled' => ['boolean'],
@@ -104,6 +116,7 @@ class GameRequest extends FormRequest
             'orientation' => $this->input('orientation'),
             'aspect_width' => (int) $this->input('aspect_width'),
             'aspect_height' => (int) $this->input('aspect_height'),
+            ...$this->only('embed_url'),
             'video_url' => $this->input('video_url'),
             'leaderboard_enabled' => $this->boolean('leaderboard_enabled'),
             'score_sort' => $this->input('score_sort'),

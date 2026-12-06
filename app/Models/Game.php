@@ -28,7 +28,7 @@ class Game extends Model
 
     protected $fillable = [
         'slug', 'name', 'description', 'instructions', 'meta_title', 'meta_description',
-        'thumbnail_path', 'video_url',
+        'thumbnail_path', 'video_url', 'embed_url',
         'is_mobile_friendly', 'orientation', 'aspect_width', 'aspect_height',
         'status', 'is_featured', 'published_at',
         'leaderboard_enabled', 'score_sort', 'score_format',
@@ -79,7 +79,7 @@ class Game extends Model
             $wasPublished = $game->getOriginal('status') === GameStatus::Published;
             $relevant = $game->wasRecentlyCreated || $game->wasChanged([
                 'status', 'slug', 'name', 'description', 'instructions', 'meta_title', 'meta_description',
-                'thumbnail_path', 'preview_video_path', 'current_version_id', 'published_at',
+                'thumbnail_path', 'preview_video_path', 'current_version_id', 'embed_url', 'published_at',
             ]);
             if ($relevant && ($published || $wasPublished)) {
                 SubmitToIndexNow::dispatch($indexNow->urlsForGame($game))->afterCommit()->delay(now()->addSeconds(30));
@@ -198,7 +198,7 @@ class Game extends Model
     public function scopePublished(Builder $q): Builder
     {
         return $q->where('status', GameStatus::Published)
-            ->whereNotNull('current_version_id')
+            ->where(fn (Builder $query) => $query->whereNotNull('current_version_id')->orWhereNotNull('embed_url'))
             ->where('published_at', '<=', now());
     }
 
@@ -231,6 +231,6 @@ class Game extends Model
 
     public function isPlayable(): bool
     {
-        return $this->status === GameStatus::Published && $this->current_version_id !== null;
+        return $this->status === GameStatus::Published && ($this->current_version_id !== null || filled($this->embed_url));
     }
 }

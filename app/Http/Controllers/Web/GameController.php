@@ -19,7 +19,7 @@ class GameController extends Controller
     {
         // Admin xem được game nháp có phiên bản (để duyệt trước khi xuất bản)
         $canView = $game->isPlayable() && $game->published_at <= now()
-            || ($request->user()?->isAdmin() && $game->current_version_id);
+            || ($request->user()?->isAdmin() && ($game->current_version_id || $game->embed_url));
         abort_unless($canView, 404);
 
         $game->load(['categories', 'tags', 'screenshots', 'achievements', 'currentVersion']);

@@ -47,9 +47,18 @@
     <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
         {{-- Cột chính --}}
         <div class="min-w-0">
+            @if ($game->embed_url)
+                <iframe src="{{ $game->embed_url }}" title="{{ $game->name }}"
+                        class="block w-full rounded-xl border-0 bg-black"
+                        style="aspect-ratio: {{ (int) $game->aspect_width }} / {{ (int) $game->aspect_height }}"
+                        sandbox="allow-scripts allow-pointer-lock allow-presentation"
+                        allow="fullscreen; autoplay; gamepad" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                @include('pages.games.partials.report-button')
+            @else
             <x-game-frame :version="$game->currentVersion" :game="$game" autoplay>
                 @include('pages.games.partials.report-button')
             </x-game-frame>
+            @endif
 
             <div x-data="gameActions(@js($actions))" class="mt-3 flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -182,7 +191,7 @@
                         <dt class="text-slate-400">{{ __('Ra mắt') }}</dt>
                         <dd>{{ $game->published_at->translatedFormat('d/m/Y') }}</dd>
                     @endif
-                    @if ($game->currentVersion->label)
+                    @if ($game->currentVersion?->label && ! $game->embed_url)
                         <dt class="text-slate-400">{{ __('Phiên bản') }}</dt>
                         <dd>{{ $game->currentVersion->label }}</dd>
                     @endif

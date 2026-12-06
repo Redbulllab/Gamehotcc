@@ -80,6 +80,11 @@ class GameController extends Controller
         $this->storeMedia($game, $request);
         $this->log($request, 'game.create', $game, $import ? ['from_zip' => $import['file_name']] : []);
 
+        if ($game->embed_url) {
+            return redirect()->route('admin.games.edit', $game->id)
+                ->with('success', 'Đã lưu game nhúng ở trạng thái Nháp. Bạn có thể xem thử và xuất bản.');
+        }
+
         if (! $import) {
             return redirect()->route('admin.games.versions.index', $game->id)
                 ->with('success', 'Đã tạo game. Hãy tải lên phiên bản đầu tiên (ZIP).');
@@ -118,8 +123,8 @@ class GameController extends Controller
     public function update(GameRequest $request, Game $game): RedirectResponse
     {
         $status = GameStatus::from($request->input('status'));
-        if ($status === GameStatus::Published && ! $game->current_version_id) {
-            return back()->withInput()->with('error', 'Cần kích hoạt một phiên bản trước khi xuất bản.');
+        if ($status === GameStatus::Published && ! $game->current_version_id && ! filled($request->input('embed_url', $game->embed_url))) {
+            return back()->withInput()->with('error', 'Cần nhập nguồn iframe hoặc kích hoạt một phiên bản ZIP trước khi xuất bản.');
         }
 
         DB::transaction(function () use ($game, $request, $status) {
@@ -150,8 +155,8 @@ class GameController extends Controller
         $data = $request->validate(['status' => ['required', 'in:'.implode(',', GameStatus::values())]]);
         $status = GameStatus::from($data['status']);
 
-        if ($status === GameStatus::Published && ! $game->current_version_id) {
-            return back()->with('error', 'Cần kích hoạt một phiên bản trước khi xuất bản.');
+        if ($status === GameStatus::Published && ! $game->current_version_id && ! $game->embed_url) {
+            return back()->with('error', 'Cần nhập nguồn iframe hoặc kích hoạt một phiên bản ZIP trước khi xuất bản.');
         }
 
         $game->forceFill([

@@ -44,7 +44,9 @@
                             </div>
                         </td>
                         <td class="px-4 py-3">
-                            @if ($game->currentVersion)
+                            @if ($game->embed_url)
+                                Iframe ngoài
+                            @elseif ($game->currentVersion)
                                 #{{ $game->currentVersion->version_number }} <span class="text-slate-400">{{ $game->currentVersion->label }}</span>
                             @else
                                 <span class="text-slate-500">— chưa có</span>
