@@ -355,7 +355,7 @@ Lưu ý Three.js:
 - `user = null`, điểm/thành tích/tiến trình lưu trong `localStorage`, in log `[WG local]` ra console.
 - Để `<script src="/sdk/wg-sdk.v1.js">` hoạt động khi dev, tải SDK về thư mục `public/sdk/` của dự án game:
   ```bash
-  mkdir -p public/sdk && curl -o public/sdk/wg-sdk.v1.js http://worldgame.test/sdk/wg-sdk.v1.js
+  mkdir -p public/sdk && curl -o public/sdk/wg-sdk.v1.js https://gamehot.cc/sdk/wg-sdk.v1.js
   ```
 
 **Thử trong website:** tải ZIP lên trang quản trị → **Chơi thử** (phiên bản chưa kích hoạt vẫn chơi thử được). Bật `WG.init({ debug: true })` để xem log mọi lệnh. Ở môi trường dev (`APP_DEBUG=true`):

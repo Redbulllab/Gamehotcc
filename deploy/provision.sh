@@ -8,8 +8,8 @@
 # Chạy lại được (các bước kiểm tra trước khi làm).
 set -euo pipefail
 
-DOMAIN="gameworldhot.com"
-GAMES_DOMAIN="games.gameworldhot.com"
+DOMAIN="gamehot.cc"
+GAMES_DOMAIN="games.gamehot.cc"
 APP_DIR="/var/www/gameworldhot"
 DEPLOY_USER="deploy"
 DB_NAME="gameworldhot"
@@ -136,10 +136,10 @@ else
 fi
 
 step "Nginx"
-install -m 644 "$SRC/nginx/gameworldhot.com.conf" /etc/nginx/sites-available/gameworldhot.com.conf
-install -m 644 "$SRC/nginx/games.gameworldhot.com.conf" /etc/nginx/sites-available/games.gameworldhot.com.conf
-ln -sfn /etc/nginx/sites-available/gameworldhot.com.conf /etc/nginx/sites-enabled/gameworldhot.com.conf
-ln -sfn /etc/nginx/sites-available/games.gameworldhot.com.conf /etc/nginx/sites-enabled/games.gameworldhot.com.conf
+install -m 644 "$SRC/nginx/gamehot.cc.conf" /etc/nginx/sites-available/gamehot.cc.conf
+install -m 644 "$SRC/nginx/games.gamehot.cc.conf" /etc/nginx/sites-available/games.gamehot.cc.conf
+ln -sfn /etc/nginx/sites-available/gamehot.cc.conf /etc/nginx/sites-enabled/gamehot.cc.conf
+ln -sfn /etc/nginx/sites-available/games.gamehot.cc.conf /etc/nginx/sites-enabled/games.gamehot.cc.conf
 rm -f /etc/nginx/sites-enabled/default
 sed -i 's/# server_tokens off;/server_tokens off;/' /etc/nginx/nginx.conf
 # Trang tạm cho tới lần deploy đầu tiên (tránh 502)

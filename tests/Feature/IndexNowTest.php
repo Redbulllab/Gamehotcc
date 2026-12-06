@@ -41,19 +41,19 @@ class IndexNowTest extends TestCase
 
     public function test_submit_posts_only_own_urls(): void
     {
-        config(['worldgame.indexnow.key' => self::KEY, 'app.url' => 'https://gameworldhot.com']);
+        config(['worldgame.indexnow.key' => self::KEY, 'app.url' => 'https://gamehot.cc']);
         Http::fake(['api.indexnow.org/*' => Http::response('', 202)]);
 
         $sent = app(IndexNow::class)->submit([
-            'https://gameworldhot.com/game/a', 'https://gameworldhot.com/game/a', 'https://evil.example/x',
+            'https://gamehot.cc/game/a', 'https://gamehot.cc/game/a', 'https://evil.example/x',
         ], force: true);
 
         $this->assertSame(1, $sent);
         Http::assertSent(fn (Request $r) => $r->url() === 'https://api.indexnow.org/indexnow'
-            && $r['host'] === 'gameworldhot.com'
+            && $r['host'] === 'gamehot.cc'
             && $r['key'] === self::KEY
             && $r['keyLocation'] === url('/'.self::KEY.'.txt')
-            && $r['urlList'] === ['https://gameworldhot.com/game/a']);
+            && $r['urlList'] === ['https://gamehot.cc/game/a']);
     }
 
     public function test_disabled_outside_production_or_without_key(): void

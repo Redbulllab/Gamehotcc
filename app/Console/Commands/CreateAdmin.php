@@ -10,7 +10,7 @@ use Illuminate\Support\Str;
 /**
  * Tạo (hoặc nâng quyền) tài khoản quản trị – dùng trên production thay cho seeder.
  *
- *   php artisan worldgame:create-admin you@gameworldhot.com --name="Quản trị"
+ *   php artisan worldgame:create-admin you@gamehot.cc --name="Quản trị"
  */
 class CreateAdmin extends Command
 {

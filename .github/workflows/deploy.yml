@@ -1,0 +1,43 @@
+name: Deploy gamehot.cc
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gamehot-production
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci && npm run test:js && npm run build
+      - name: Publish release bundle for cPanel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git archive HEAD > /tmp/site.tar
+          tar -rf /tmp/site.tar public/build public/sdk
+          gzip -c /tmp/site.tar > /tmp/site.tar.gz
+          tag="cpanel-$GITHUB_SHA"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" /tmp/site.tar.gz --target "$GITHUB_SHA" --title "gamehot.cc ${GITHUB_SHA:0:7}" --notes "Production bundle for cPanel."
+          fi
+      - name: Verify deployed revision over HTTPS
+        run: |
+          for attempt in {1..60}; do
+            if [[ "$(curl -fsS --max-time 8 "https://gamehot.cc/deployment-revision.txt?run=$GITHUB_RUN_ID-$attempt" || true)" == "$GITHUB_SHA" ]]; then
+              curl -fsS --retry 2 https://gamehot.cc/up >/dev/null
+              exit 0
+            fi
+            sleep 15
+          done
+          exit 1

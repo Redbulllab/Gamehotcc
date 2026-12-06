@@ -2,7 +2,7 @@
 
 /*
 |--------------------------------------------------------------------------
-| Cấu hình riêng của GameWorldHot (gameworldhot.com)
+| Cấu hình riêng của GameWorldHot (gamehot.cc)
 |--------------------------------------------------------------------------
 | Mọi giá trị phụ thuộc môi trường (tên miền, bí mật) đều đọc từ .env để
 | có thể đổi tên miền / chuyển sang S3-CDN mà không sửa code.

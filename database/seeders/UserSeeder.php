@@ -14,7 +14,7 @@ class UserSeeder extends Seeder
         User::factory()->create([
             'name' => 'Quản trị viên',
             'username' => 'admin',
-            'email' => 'admin@worldgame.test',
+            'email' => 'admin@gamehot.cc',
             'password' => 'password',
             'role' => UserRole::Admin,
         ]);
@@ -22,7 +22,7 @@ class UserSeeder extends Seeder
         User::factory()->create([
             'name' => 'Người chơi thử',
             'username' => 'player',
-            'email' => 'player@worldgame.test',
+            'email' => 'player@gamehot.cc',
             'password' => 'password',
         ]);
 

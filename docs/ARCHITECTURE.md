@@ -6,7 +6,7 @@
 
 ```
                     ┌───────────────────────────── Trình duyệt ─────────────────────────────┐
-                    │  worldgame.com (trang chính)                                           │
+                    │  gamehot.cc (trang chính)                                           │
                     │  ┌───────────────────────────┐   postMessage   ┌────────────────────┐ │
                     │  │ Host bridge (Alpine/JS)   │◄───────────────►│ <iframe sandbox>   │ │
                     │  │ - quảng cáo, fullscreen   │                 │ games.worldgame... │ │
@@ -32,7 +32,7 @@
 | # | Quyết định | Lý do |
 |---|-----------|-------|
 | 1 | **Game KHÔNG gọi API trực tiếp.** SDK trong iframe chỉ `postMessage` lên trang cha; trang cha (cùng origin với API) gọi API bằng cookie phiên. | Game nằm trên origin khác nên không cần CORS hay cookie bên thứ ba. Game không bao giờ chạm vào cookie hoặc token đăng nhập. |
-| 2 | File game phục vụ từ **origin riêng** (`GAMES_URL`). Ở production nên dùng tên miền tách hẳn (vd. `worldgame-cdn.com`) thay vì subdomain. | Script của game không đọc được cookie/localStorage của site chính. Dùng tên miền khác hẳn thì cookie đặt cho `.worldgame.com` cũng không bị gửi kèm. |
+| 2 | File game phục vụ từ **origin riêng** (`GAMES_URL`). Ở production nên dùng tên miền tách hẳn (vd. `worldgame-cdn.com`) thay vì subdomain. | Script của game không đọc được cookie/localStorage của site chính. Dùng tên miền khác hẳn thì cookie đặt cho `.gamehot.cc` cũng không bị gửi kèm. |
 | 3 | Mỗi phiên bản nằm trong **thư mục bất biến** `{game_id}/{hash}/`. Rollback = đổi `games.current_version_id`. | Rollback tức thì, không phải copy file; CDN cache vĩnh viễn (`immutable`). |
 | 4 | **MySQL là nguồn sự thật**, Redis chỉ chứa dữ liệu dựng lại được (BXH, cache, rate limit). | Mất Redis không mất dữ liệu; có lệnh `leaderboard:rebuild`. |
 | 5 | Nội dung dịch lưu bằng **cột JSON** `{"vi":..,"en":..}` (spatie/laravel-translatable); slug dùng chung cho hai ngôn ngữ. | Ít bảng và ít JOIN. Thêm ngôn ngữ mới không cần migrate. |
@@ -47,14 +47,14 @@
 ## 2. Mô hình bảo mật iframe
 
 ```html
-<iframe src="https://games.worldgame.com/12/01JD.../index.html"
+<iframe src="https://games.gamehot.cc/12/01JD.../index.html"
         sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-orientation-lock"
         allow="autoplay; fullscreen; gamepad">
 ```
 
 - `allow-same-origin` ở đây **an toàn** vì origin của iframe là `games.*`, khác site chính. Game cần thuộc tính này để dùng localStorage/IndexedDB và tải asset bằng XHR/fetch (Phaser, Three.js).
 - **Không** cấp `allow-top-navigation` (game không chuyển hướng được trang chính) và `allow-forms`.
-- Origin game trả header `Content-Security-Policy: frame-ancestors https://worldgame.com`, nên chỉ trang chính mới nhúng được game.
+- Origin game trả header `Content-Security-Policy: frame-ancestors https://gamehot.cc`, nên chỉ trang chính mới nhúng được game.
 - Trang cha kiểm tra `event.origin === GAMES_URL` và `event.source === iframe.contentWindow` cho mọi message nhận được.
 - ZIP chỉ được chứa file tĩnh theo danh sách cho phép (`config/worldgame.php`). Hệ thống chặn path traversal (`../`), symlink và zip bomb (giới hạn dung lượng sau giải nén và số file).
 

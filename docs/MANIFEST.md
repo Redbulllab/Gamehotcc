@@ -72,4 +72,4 @@ Giá trị sai/thiếu được bỏ qua và hiện **cảnh báo màu vàng** t
 }
 ```
 
-Lưu ý: `wg-game.json` và ảnh nằm công khai trên games.gameworldhot.com như mọi file game – đừng ghi thông tin bí mật.
+Lưu ý: `wg-game.json` và ảnh nằm công khai trên games.gamehot.cc như mọi file game – đừng ghi thông tin bí mật.

@@ -27,16 +27,16 @@ class ProductionReadinessTest extends TestCase
 
     public function test_create_admin_command(): void
     {
-        $this->artisan('worldgame:create-admin', ['email' => 'boss@gameworldhot.com', '--generate' => true])->assertSuccessful();
-        $admin = User::where('email', 'boss@gameworldhot.com')->firstOrFail();
+        $this->artisan('worldgame:create-admin', ['email' => 'boss@gamehot.cc', '--generate' => true])->assertSuccessful();
+        $admin = User::where('email', 'boss@gamehot.cc')->firstOrFail();
         $this->assertTrue($admin->isAdmin());
         $this->assertTrue($admin->hasVerifiedEmail());
 
         // Tài khoản có sẵn => nâng quyền, không tạo trùng
-        $user = User::factory()->create(['email' => 'mod@gameworldhot.com']);
-        $this->artisan('worldgame:create-admin', ['email' => 'mod@gameworldhot.com', '--generate' => true])->assertSuccessful();
+        $user = User::factory()->create(['email' => 'mod@gamehot.cc']);
+        $this->artisan('worldgame:create-admin', ['email' => 'mod@gamehot.cc', '--generate' => true])->assertSuccessful();
         $this->assertTrue($user->fresh()->isAdmin());
-        $this->assertSame(1, User::where('email', 'mod@gameworldhot.com')->count());
+        $this->assertSame(1, User::where('email', 'mod@gamehot.cc')->count());
     }
 
     public function test_trusted_proxies_are_read_from_config_at_runtime(): void

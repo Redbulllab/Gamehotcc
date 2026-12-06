@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('../..', import.meta.url));
 const bundle = async (entry, name) =>
     (await build({ entryPoints: [entry], bundle: true, format: 'iife', globalName: name, write: false })).outputFiles[0].text;
 
-const GAMES_ORIGIN = 'http://games.worldgame.test';
+const GAMES_ORIGIN = 'https://games.gamehot.cc';
 
 function makeWindow() {
     const target = new EventTarget();
@@ -36,7 +36,7 @@ const msg = (data, origin, source) => Object.assign(new Event('message'), { data
 // game -> host
 gameWin.parent = { postMessage: (data) => setTimeout(() => hostWin.dispatchEvent(msg(data, GAMES_ORIGIN, iframe.contentWindow)), 0) };
 // host -> game
-const iframe = { contentWindow: { postMessage: (data, origin) => { assert.equal(origin, GAMES_ORIGIN); setTimeout(() => gameWin.dispatchEvent(msg(data, 'http://worldgame.test', gameWin.parent)), 0); } }, focus() {} };
+const iframe = { contentWindow: { postMessage: (data, origin) => { assert.equal(origin, GAMES_ORIGIN); setTimeout(() => gameWin.dispatchEvent(msg(data, 'https://gamehot.cc', gameWin.parent)), 0); } }, focus() {} };
 gameWin.window = gameWin;
 
 // ---- Mock API

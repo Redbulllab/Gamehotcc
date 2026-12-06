@@ -7,7 +7,7 @@ không `Math.random`, `Date.now`, `Math.sin/cos/atan2/hypot/pow` trong phần m�
 ```
 Game (iframe games.*) ──postMessage──► Host bridge (trang cha) ──POST /api/play/mp/ticket──► Laravel
       │                                                                                        │ ký vé HMAC
-      └──────────── wss://gameworldhot.com/mp/ ──► nginx ──► realtime/src/server.mjs (Node) ◄──┘ cùng bí mật
+      └──────────── wss://gamehot.cc/mp/ ──► nginx ──► realtime/src/server.mjs (Node) ◄──┘ cùng bí mật
                                                           └── POST /api/mp/results (ký HMAC) ──► bảng mp_matches
 ```
 
@@ -60,11 +60,11 @@ Chạy trong website ở máy: thêm `MP_URL=ws://localhost:8787/mp/` vào `.env
    cp /var/www/gameworldhot/current/deploy/supervisor/gameworldhot-realtime.conf /etc/supervisor/conf.d/
    supervisorctl reread && supervisorctl update && supervisorctl status gameworldhot-realtime
    ```
-3. Nginx: chép khối `location /mp/ { … }` trong `deploy/nginx/gameworldhot.com.conf` vào **khối server 443**
-   của `/etc/nginx/sites-available/gameworldhot.com.conf` (certbot đã sửa file này) → `nginx -t && systemctl reload nginx`.
+3. Nginx: chép khối `location /mp/ { … }` trong `deploy/nginx/gamehot.cc.conf` vào **khối server 443**
+   của `/etc/nginx/sites-available/gamehot.cc.conf` (certbot đã sửa file này) → `nginx -t && systemctl reload nginx`.
 4. Quyền cho deploy tự restart khi mã realtime đổi: thêm `, /usr/bin/supervisorctl restart gameworldhot-realtime`
    vào dòng `deploy ALL=(root) NOPASSWD: …` trong `/etc/sudoers.d/` (dùng `visudo -f`).
-5. Kiểm tra: `curl -s https://gameworldhot.com/mp/health` → `{"ok":true,"rooms":0,…}`.
+5. Kiểm tra: `curl -s https://gamehot.cc/mp/health` → `{"ok":true,"rooms":0,…}`.
 
 Log: `shared/storage/logs/realtime.log`. Tắt chế độ online tạm thời: `MP_ENABLED=false` trong `.env`
 (xem docs/DEPLOY.md cách áp dụng .env) – game sẽ báo "chế độ online đang tạm tắt".

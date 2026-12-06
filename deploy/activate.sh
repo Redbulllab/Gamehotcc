@@ -11,7 +11,7 @@ APP_DIR="/var/www/gameworldhot"
 ARCHIVE="${1:?Thiếu đường dẫn file .tar.gz}"
 SHA="${2:-unknown}"
 KEEP=5
-DOMAIN="gameworldhot.com"
+DOMAIN="gamehot.cc"
 # Gọi về CHÍNH máy này (không phụ thuộc DNS), tự theo chuyển hướng http->https; chạy cả trước khi có SSL
 check() {
     curl -fsSLk --max-time 15 -o /dev/null \

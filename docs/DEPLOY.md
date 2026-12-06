@@ -1,4 +1,4 @@
-# Triển khai lên VPS – gameworldhot.com
+# Triển khai lên VPS – gamehot.cc
 
 VPS: Ubuntu 24.04 · 4 vCPU · 4 GB RAM · 35 GB NVMe. Thời gian lần đầu: khoảng 30–45 phút.
 
@@ -7,7 +7,7 @@ VPS: Ubuntu 24.04 · 4 vCPU · 4 GB RAM · 35 GB NVMe. Thời gian lần đầu:
                             │
                  ┌──────────▼──────────┐
                  │ Nginx               │
-                 │  gameworldhot.com ──┼──► PHP 8.3-FPM (pool "gameworldhot", user deploy) ──► Laravel
+                 │  gamehot.cc ──┼──► PHP 8.3-FPM (pool "gameworldhot", user deploy) ──► Laravel
                  │  games.gameworld... ┼──► file tĩnh: shared/storage/app/games (KHÔNG PHP)
                  └─────────────────────┘
    MySQL 8 (localhost) · Redis (localhost, có mật khẩu) · Supervisor: 2 queue worker · cron: scheduler + backup
@@ -26,7 +26,7 @@ GitHub Actions chạy test → build sẵn (composer --no-dev, Vite, WG SDK) →
 
 ## Bước 1 – Trỏ tên miền
 
-Tại nơi quản lý DNS của `gameworldhot.com`, tạo 3 bản ghi **A** trỏ về IP VPS:
+Tại nơi quản lý DNS của `gamehot.cc`, tạo 3 bản ghi **A** trỏ về IP VPS:
 
 | Tên | Loại | Giá trị |
 |-----|------|---------|
@@ -34,7 +34,7 @@ Tại nơi quản lý DNS của `gameworldhot.com`, tạo 3 bản ghi **A** tr�
 | `www` | A | IP VPS |
 | `games` | A | IP VPS |
 
-Kiểm tra (có thể mất vài phút đến vài giờ): `nslookup games.gameworldhot.com` phải ra IP VPS.
+Kiểm tra (có thể mất vài phút đến vài giờ): `nslookup games.gamehot.cc` phải ra IP VPS.
 
 > Nếu dùng **Cloudflare**: để chế độ **DNS only (mây xám)** cho tới khi xong Bước 3. Muốn bật proxy (mây cam) sau đó: đặt SSL/TLS = *Full (strict)* và `TRUSTED_PROXIES=*` trong `.env`.
 
@@ -57,7 +57,7 @@ Khi DNS đã trỏ đúng (Bước 1):
 
 ```bash
 ssh root@IP_VPS
-certbot --nginx -d gameworldhot.com -d www.gameworldhot.com -d games.gameworldhot.com \
+certbot --nginx -d gamehot.cc -d www.gamehot.cc -d games.gamehot.cc \
         --redirect --agree-tos -m email@cua-ban.com
 ```
 
@@ -70,11 +70,11 @@ sudo -u deploy nano /var/www/gameworldhot/shared/.env
 ```
 
 Bắt buộc:
-- `MAIL_*` – SMTP để gửi email xác minh & quên mật khẩu (Brevo, Mailgun, Amazon SES, Zoho Mail…). Nhiều nhà cung cấp yêu cầu thêm bản ghi DNS SPF/DKIM cho `gameworldhot.com`.
+- `MAIL_*` – SMTP để gửi email xác minh & quên mật khẩu (Brevo, Mailgun, Amazon SES, Zoho Mail…). Nhiều nhà cung cấp yêu cầu thêm bản ghi DNS SPF/DKIM cho `gamehot.cc`.
 - `LEGAL_OWNER`, `LEGAL_EMAIL`, `LEGAL_ADDRESS` – hiển thị trên trang Chính sách bảo mật / Điều khoản.
 
 Khi có:
-- `GOOGLE_CLIENT_ID/SECRET` – Google Cloud Console → OAuth client (Web), *Authorized redirect URI*: `https://gameworldhot.com/auth/google/callback`.
+- `GOOGLE_CLIENT_ID/SECRET` – Google Cloud Console → OAuth client (Web), *Authorized redirect URI*: `https://gamehot.cc/auth/google/callback`.
 - `ADSENSE_*` – sau khi AdSense duyệt (xem Bước 8).
 
 Sau khi sửa `.env` lúc website **đã chạy** (chạy bằng root):
@@ -134,7 +134,7 @@ php artisan worldgame:create-admin email@cua-ban.com --name="Tên của bạn"  
 sudo supervisorctl status                                  # 2 worker phải RUNNING
 ```
 
-> Production **không** có tài khoản `admin@worldgame.test / password` hay game mẫu.
+> Production **không** có tài khoản `admin@gamehot.cc / password` hay game mẫu.
 
 ## Bước 7 – Đưa game lên
 
@@ -150,20 +150,20 @@ Dữ liệu trên máy Laragon **không** tự chuyển lên server. Tải lại
 
 ## Bước 8 – Sau khi chạy ổn
 
-1. **Google Search Console**: thêm `gameworldhot.com`, gửi sitemap `https://gameworldhot.com/sitemap.xml`.
-2. **AdSense**: đăng ký với `gameworldhot.com`, điền `ADSENSE_CLIENT` → `https://gameworldhot.com/ads.txt` tự có nội dung. Sau khi được duyệt *AdSense for Games*: `ADSENSE_H5_GAMES=true` (thử trước với `ADSENSE_TEST_MODE=true`).
-3. **HSTS**: khi HTTPS đã ổn định vài ngày, bỏ dấu `#` dòng `Strict-Transport-Security` trong `/etc/nginx/sites-available/gameworldhot.com.conf` → `nginx -t && systemctl reload nginx`.
-4. **Giám sát**: tạo monitor miễn phí (UptimeRobot, Better Stack) gọi `https://gameworldhot.com/up` mỗi 5 phút.
+1. **Google Search Console**: thêm `gamehot.cc`, gửi sitemap `https://gamehot.cc/sitemap.xml`.
+2. **AdSense**: đăng ký với `gamehot.cc`, điền `ADSENSE_CLIENT` → `https://gamehot.cc/ads.txt` tự có nội dung. Sau khi được duyệt *AdSense for Games*: `ADSENSE_H5_GAMES=true` (thử trước với `ADSENSE_TEST_MODE=true`).
+3. **HSTS**: khi HTTPS đã ổn định vài ngày, bỏ dấu `#` dòng `Strict-Transport-Security` trong `/etc/nginx/sites-available/gamehot.cc.conf` → `nginx -t && systemctl reload nginx`.
+4. **Giám sát**: tạo monitor miễn phí (UptimeRobot, Better Stack) gọi `https://gamehot.cc/up` mỗi 5 phút.
 5. **Sao lưu ra ngoài server**: `rclone config` (user deploy) tạo remote (Google Drive/S3/Backblaze), đặt `BACKUP_RCLONE_REMOTE=ten-remote:gameworldhot-backup` trong `.env`.
 
 ## Kiểm tra sau triển khai
 
-- [ ] `https://gameworldhot.com` mở được, ổ khóa HTTPS, `http://` và `www.` tự chuyển về `https://gameworldhot.com`
-- [ ] `https://games.gameworldhot.com/` → **404** (đúng – không lộ gì)
-- [ ] `https://games.gameworldhot.com/sdk/wg-sdk.v1.js` → mã JavaScript
+- [ ] `https://gamehot.cc` mở được, ổ khóa HTTPS, `http://` và `www.` tự chuyển về `https://gamehot.cc`
+- [ ] `https://games.gamehot.cc/` → **404** (đúng – không lộ gì)
+- [ ] `https://games.gamehot.cc/sdk/wg-sdk.v1.js` → mã JavaScript
 - [ ] Đăng ký tài khoản → nhận email xác minh
 - [ ] Admin tải ZIP → phiên bản chuyển "Sẵn sàng" (queue worker chạy) → chơi được, gửi điểm, BXH cập nhật
-- [ ] `https://gameworldhot.com/robots.txt` có dòng `Sitemap:` (môi trường production)
+- [ ] `https://gamehot.cc/robots.txt` có dòng `Sitemap:` (môi trường production)
 - [ ] `php artisan schedule:list` hiện 3 lịch; `ls /var/backups/gameworldhot/db` có file sau 03:30 UTC
 
 ## Vận hành hằng ngày
@@ -187,9 +187,9 @@ Dữ liệu trên máy Laragon **không** tự chuyển lên server. Tải lại
 
 ## Mở rộng sau này
 
-- **CDN cho file game**: tạo bucket S3/R2, đặt `GAMES_DISK=games_s3`, `AWS_*`, `GAMES_URL=https://cdn.gameworldhot.com`. Code không cần sửa.
+- **CDN cho file game**: tạo bucket S3/R2, đặt `GAMES_DISK=games_s3`, `AWS_*`, `GAMES_URL=https://cdn.gamehot.cc`. Code không cần sửa.
 - **Cloudflare trước website**: `TRUSTED_PROXIES=*`, SSL *Full (strict)*, chặn truy cập IP trực tiếp bằng tường lửa (chỉ cho dải IP Cloudflare).
-- **Tách tên miền game** (an toàn hơn subdomain): mua `gameworldhot-play.com`, đổi `GAMES_URL`, `server_name` trong `games.gameworldhot.com.conf`, chạy lại certbot.
+- **Tách tên miền game** (an toàn hơn subdomain): mua `gameworldhot-play.com`, đổi `GAMES_URL`, `server_name` trong `games.gamehot.cc.conf`, chạy lại certbot.
 
 ## Xử lý sự cố
 
