@@ -64,7 +64,7 @@ class GameRequest extends FormRequest
             'orientation' => ['required', Rule::enum(Orientation::class)],
             'aspect_width' => ['required', 'integer', 'between:1,32'],
             'aspect_height' => ['required', 'integer', 'between:1,32'],
-            'embed_url' => ['nullable', 'string', 'max:4096', 'url:https', 'prohibited_with:import_token'],
+            'embed_url' => ['nullable', 'string', 'max:4096', 'url:https', Rule::prohibitedIf($this->filled('import_token'))],
             'video_url' => ['nullable', 'url', 'max:255'],
 
             'leaderboard_enabled' => ['boolean'],
