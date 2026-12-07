@@ -23,13 +23,13 @@
     @if (empty($posts))
         <div class="mt-8 rounded-xl border border-dashed border-white/10 p-10 text-center text-slate-400">{{ __('Chưa có bài viết nào.') }}</div>
     @else
-        @php $first = $posts[0]; @endphp
-        <a href="{{ $first->url() }}" class="group mt-6 grid overflow-hidden rounded-3xl bg-ink-800 shadow-sm ring-1 ring-white/5 transition hover:ring-brand-500/60 md:grid-cols-2">
-            <div class="aspect-video overflow-hidden bg-ink-700 md:aspect-auto">
-                @if ($covers[$first->key] ?? null)
-                    <img src="{{ $covers[$first->key] }}" alt="" class="size-full object-cover transition duration-500 group-hover:scale-105">
-                @endif
-            </div>
+        @php $first = $posts[0]; $firstCover = $covers[$first->key] ?? null; @endphp
+        <a href="{{ $first->url() }}" @class(['group mt-6 grid overflow-hidden rounded-3xl bg-ink-800 shadow-sm ring-1 ring-white/5 transition hover:ring-brand-500/60', 'md:grid-cols-2' => $firstCover])>
+            @if ($firstCover)
+                <div class="aspect-video overflow-hidden bg-ink-700 md:aspect-auto">
+                    <img src="{{ $firstCover }}" alt="" class="size-full object-cover transition duration-500 group-hover:scale-105">
+                </div>
+            @endif
             <div class="flex flex-col justify-center p-6 sm:p-8">
                 <span class="text-xs font-bold tracking-wide text-brand-400 uppercase">{{ __('Bài mới nhất') }}</span>
                 <h2 class="mt-2 text-2xl leading-tight font-extrabold group-hover:text-brand-400">{{ $first->title() }}</h2>
