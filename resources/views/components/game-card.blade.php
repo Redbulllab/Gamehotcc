@@ -6,11 +6,7 @@
     'col-span-2 row-span-2' => $featured,
 ]) }}>
     <x-game-thumb :game="$game" :eager="$eager" square />
-    <span @class([
-        'pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-2.5 pt-8 pb-2 text-white transition',
-        'sm:p-4' => $featured,
-        'lg:translate-y-1 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100' => ! $featured,
-    ])>
-        <h3 @class(['line-clamp-2 leading-tight font-semibold drop-shadow', 'text-lg sm:text-2xl sm:font-extrabold' => $featured, 'text-sm' => ! $featured])>{{ $game->name }}</h3>
+    <span class="pointer-events-none absolute inset-x-0 bottom-0 translate-y-1 bg-gradient-to-t from-black/85 to-transparent px-3 pt-7 pb-2 text-white opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+        <h3 class="line-clamp-2 text-sm leading-tight font-semibold">{{ $game->name }}</h3>
     </span>
 </a>

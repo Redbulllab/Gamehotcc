@@ -244,7 +244,7 @@ Test cần Redis đang chạy (dùng DB 15, tự xóa trước mỗi test).
 
 ## 10. Quản trị, thống kê, SEO, quảng cáo (Giai đoạn 6)
 
-**Trang quản trị** `/admin`: tổng quan (KPI hôm nay, việc cần xử lý, biểu đồ 30 ngày), thống kê theo game, CRUD game (song ngữ, danh mục chính, tag, thumbnail 640×480 & ảnh chụp WebP, cấu hình chống gian lận), phiên bản, danh mục & tag, điểm số (duyệt/gỡ điểm nghi vấn → dựng lại BXH), người dùng (khóa/mở khóa → gỡ khỏi BXH), duyệt bình luận, báo lỗi game, tin nhắn liên hệ. Mọi thao tác ghi `admin_logs`.
+**Trang quản trị** `/admin`: tổng quan (KPI hôm nay, việc cần xử lý, biểu đồ 30 ngày), thống kê theo game, CRUD game (song ngữ, danh mục chính, tag, thumbnail 640×640 & ảnh chụp WebP, cấu hình chống gian lận), phiên bản, danh mục & tag, điểm số (duyệt/gỡ điểm nghi vấn → dựng lại BXH), người dùng (khóa/mở khóa → gỡ khỏi BXH), duyệt bình luận, báo lỗi game, tin nhắn liên hệ. Mọi thao tác ghi `admin_logs`.
 
 **Thống kê** – `StatsAggregator` + lệnh `stats:aggregate` (lịch 00:20 giờ VN): lượt chơi, người chơi duy nhất (tài khoản + khách), người mới/quay lại, thời gian chơi TB, retention D1/D7 của nhóm người mới. Chạy bù: `php artisan stats:aggregate --days=30`.
 

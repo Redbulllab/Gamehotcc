@@ -74,7 +74,7 @@ class AdminTest extends TestCase
         $game = Game::where('slug', 'dua-xe-toc-do')->firstOrFail();
         $this->assertSame('Speed Race', $game->getTranslation('name', 'en'));
         $this->assertSame('puzzle', $game->load('categories')->primaryCategory()->slug);
-        $this->assertSame([640, 480], array_slice(getimagesizefromstring(Storage::disk('public')->get($game->thumbnail_path)), 0, 2));
+        $this->assertSame([640, 640], array_slice(getimagesizefromstring(Storage::disk('public')->get($game->thumbnail_path)), 0, 2));
         $this->assertSame([1280, 720], array_slice(getimagesizefromstring(Storage::disk('public')->get($game->screenshots()->first()->path)), 0, 2));
 
         // Không xuất bản được khi chưa có phiên bản

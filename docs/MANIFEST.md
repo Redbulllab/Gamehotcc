@@ -38,7 +38,7 @@ Chuỗi đa ngôn ngữ viết `"text"` (chỉ tiếng Việt) hoặc `{ "vi": "
 | `leaderboard.max` | số | Điểm tối đa tuyệt đối (chống gian lận) |
 | `leaderboard.max_per_second` | số | Tốc độ ghi điểm tối đa (chống gian lận) |
 | `leaderboard.min_seconds` | số | Thời gian tối thiểu một ván (mặc định 5) |
-| `thumbnail` | đường dẫn | Ảnh bìa trong ZIP (png/jpg/webp ≤ 4 MB) – tự cắt 4:3, 640×480 |
+| `thumbnail` | đường dẫn | Ảnh bìa trong ZIP (png/jpg/webp ≤ 4 MB) – cắt giữa 1:1, 640×640 |
 | `screenshots` | mảng đường dẫn | Tối đa 10 ảnh chụp |
 | `preview_video` | đường dẫn | Video xem trước 3–5 giây trong ZIP (`.mp4`/`.webm` ≤ 3 MB, không tiếng). Phát lặp khi rê chuột vào thẻ game ở trang chủ/danh mục (máy tính). game-template: quay bằng phím **F8** khi `npm run dev` |
 
@@ -68,3 +68,7 @@ Giá trị sai/thiếu được bỏ qua và hiện **cảnh báo màu vàng** t
 ```
 
 Lưu ý: `wg-game.json` và ảnh nằm công khai trên games.gamehot.cc như mọi file game – đừng ghi thông tin bí mật.
+
+### Phong cách ảnh đại diện
+
+Dựng ảnh vuông tràn khung. Chọn một nhân vật hoặc hành động đặc trưng của game làm chủ thể lớn, dễ nhận ra ở kích thước nhỏ. Dùng màu sáng, nền đơn giản và tương phản rõ. Xuất minh họa riêng thay cho ảnh chụp có HUD hoặc tiêu đề lớn ở đáy. Khai báo đường dẫn ảnh trong trường `thumbnail`.

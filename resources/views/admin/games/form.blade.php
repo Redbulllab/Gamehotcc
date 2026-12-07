@@ -234,7 +234,8 @@
             <div class="flex flex-wrap items-start gap-5">
                 <x-game-thumb :game="$game->exists ? $game : new \App\Models\Game(['name' => ['vi' => '?']])" class="w-48 rounded-lg" />
                 <div>
-                    <label class="{{ $label }}">Thumbnail (tự cắt 4:3, 640×480 WebP)</label>
+                    <label class="{{ $label }}">Ảnh đại diện vuông (640×640 WebP)</label>
+                    <p class="text-xs text-slate-400">Dùng bìa minh họa vuông: nhân vật hoặc vật thể chính chiếm khoảng 2/3 khung, nền sáng đơn giản. Tránh chèn tên game sát mép; tên đã có trên thẻ.</p>
                     <input type="file" name="thumbnail" accept="image/jpeg,image/png,image/webp" class="mt-1 block text-sm file:mr-3 file:rounded-md file:border-0 file:bg-ink-700 file:px-3 file:py-1.5 file:text-slate-100">
                 </div>
             </div>

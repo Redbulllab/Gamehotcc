@@ -84,7 +84,7 @@ class GameManifestSync
         // Ảnh xử lý ngoài transaction (ghi file)
         if ($result['thumbnail'] ?? null) {
             $old = $game->thumbnail_path;
-            $game->forceFill(['thumbnail_path' => $this->images->cover($this->asUpload($result['thumbnail']), "games/{$game->id}", 640, 480)])->save();
+            $game->forceFill(['thumbnail_path' => $this->images->cover($this->asUpload($result['thumbnail']), "games/{$game->id}", 640, 640)])->save();
             $this->images->delete($old);
             $changed['ảnh bìa'] = 'ảnh bìa';
         }

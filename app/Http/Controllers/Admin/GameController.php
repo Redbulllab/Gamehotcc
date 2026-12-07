@@ -269,7 +269,7 @@ class GameController extends Controller
         $asUpload = fn (string $rel) => new UploadedFile($disk->path($rel), basename($rel), null, null, true);
 
         if (! $request->hasFile('thumbnail') && $import['thumbnail'] && $request->boolean('import_thumbnail', true)) {
-            $game->forceFill(['thumbnail_path' => $this->images->cover($asUpload($import['thumbnail']), "games/{$game->id}", 640, 480)])->save();
+            $game->forceFill(['thumbnail_path' => $this->images->cover($asUpload($import['thumbnail']), "games/{$game->id}", 640, 640)])->save();
         }
         if (! $request->hasFile('preview_video') && ($import['preview_video'] ?? null) && $request->boolean('import_preview_video', true)) {
             $this->previews->store($game, $disk->path($import['preview_video']));
@@ -299,7 +299,7 @@ class GameController extends Controller
     {
         if ($request->hasFile('thumbnail')) {
             $old = $game->thumbnail_path;
-            $game->forceFill(['thumbnail_path' => $this->images->cover($request->file('thumbnail'), "games/{$game->id}", 640, 480)])->save();
+            $game->forceFill(['thumbnail_path' => $this->images->cover($request->file('thumbnail'), "games/{$game->id}", 640, 640)])->save();
             $this->images->delete($old);
         }
 
