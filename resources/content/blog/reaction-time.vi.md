@@ -80,7 +80,7 @@ Các game dưới đây đều miễn phí, chơi trên máy tính lẫn điện
 
 ### Cao Bồi Rút Súng: bài test phản xạ đúng nghĩa
 
-[Cao Bồi Rút Súng](game:cao-boi-rut-sung) là thứ gần nhất với một bài test phản xạ kinh điển trên trang của chúng tôi, khoác lên chiếc áo đấu súng miền Tây. Giữ tay trên bao súng, chờ chuông điểm, rồi rút súng bắn đối thủ. Phản xạ được đo bằng mili-giây tính từ lúc chuông điểm tới lúc bạn rút súng, kỷ lục phản xạ được lưu lại để bạn phá. Rút được dưới 200 ms còn mở khoá cả một thành tích riêng.
+[Cao Bồi Rút Súng](game:cao-boi-rut-sung) là thứ gần nhất với một bài test phản xạ kinh điển trên trang của chúng tôi, khoác lên chiếc áo đấu súng miền Tây. Giữ tay trên bao súng, chờ chuông điểm, rồi rút súng bắn đối thủ. Phản xạ được đo bằng mili-giây tính từ lúc chuông điểm tới lúc bạn rút súng, kỷ lục phản xạ được lưu lại để bạn phá.
 
 Điều làm game này đáng luyện là những pha đánh lừa. 12 tay súng trên bảng truy nã có đủ chiêu như giả vờ rút súng hay âm thanh gây nhiễu, và rút trước chuông là phạm quy, mất hiệp. Tín hiệu thật luôn là tiếng chuông kèm chớp sáng trên màn hình, nên bạn luyện được cả phản xạ đơn giản lẫn khả năng kìm tay. Càng về sau đối thủ nổ súng càng nhanh, phải phản xạ thật gọn mới thắng.
 

@@ -72,12 +72,6 @@ class DemoGamesSeeder extends Seeder
                 collect($g['cats'])->mapWithKeys(fn ($slug, $idx) => [$catIds[$slug] => ['is_primary' => $idx === 0]])
             );
             $game->tags()->attach(Tag::whereIn('slug', $g['tags'])->pluck('id'));
-
-            $game->achievements()->createMany([
-                ['key' => 'first_play', 'name' => ['vi' => 'Khởi đầu', 'en' => 'First Steps'], 'description' => ['vi' => 'Hoàn thành ván đầu tiên', 'en' => 'Finish your first round'], 'xp_reward' => 10, 'sort_order' => 1],
-                ['key' => 'pro', 'name' => ['vi' => 'Cao thủ', 'en' => 'Pro'], 'description' => ['vi' => 'Đạt mốc điểm cao', 'en' => 'Reach a high score milestone'], 'xp_reward' => 50, 'sort_order' => 2],
-                ['key' => 'secret', 'name' => ['vi' => 'Bí mật', 'en' => 'Secret'], 'description' => ['vi' => 'Tìm ra điều bí ẩn', 'en' => 'Discover the hidden secret'], 'xp_reward' => 100, 'is_secret' => true, 'sort_order' => 3],
-            ]);
         }
     }
 }

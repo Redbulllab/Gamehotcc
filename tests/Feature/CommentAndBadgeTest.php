@@ -3,12 +3,12 @@
 namespace Tests\Feature;
 
 use App\Enums\CommentStatus;
-use App\Models\Achievement;
 use App\Models\Badge;
 use App\Models\Comment;
 use App\Models\Game;
 use App\Models\GameVersion;
 use App\Models\User;
+use App\Services\Progression\XpService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -112,16 +112,16 @@ class CommentAndBadgeTest extends TestCase
         $explorer = Badge::create(['key' => 'newbie', 'name' => ['vi' => 'Tân binh', 'en' => 'Rookie'], 'criteria' => ['type' => 'games_played', 'value' => 1]]);
         $level2 = Badge::create(['key' => 'lv2', 'name' => ['vi' => 'Cấp 2', 'en' => 'Lv2'], 'criteria' => ['type' => 'level', 'value' => 2]]);
         $game = $this->game();
-        Achievement::create(['game_id' => $game->id, 'key' => 'big', 'name' => ['vi' => 'Lớn', 'en' => 'Big'], 'xp_reward' => 200]);
         $user = User::factory()->create();
         $this->get('/vi'); // xem bản tiếng Việt => tên huy hiệu tiếng Việt
 
-        $token = $this->actingAs($user)->postJson(route('play.start'), ['game_id' => $game->id])->json('token');
+        $this->actingAs($user)->postJson(route('play.start'), ['game_id' => $game->id])->assertOk();
         $this->assertTrue($user->badges()->whereKey($explorer->id)->exists());
 
-        $this->postJson(route('play.achievement'), ['token' => $token, 'key' => 'big'])
-            ->assertJsonPath('xp.level_up', true)
-            ->assertJsonPath('xp.badges', ['Cấp 2']);
+        app()->setLocale('vi');
+        $xp = app(XpService::class)->award($user, 200, 'admin');
+        $this->assertTrue($xp['level_up']);
+        $this->assertSame(['Cấp 2'], $xp['badges']);
         $this->assertTrue($user->badges()->whereKey($level2->id)->exists());
     }
 }

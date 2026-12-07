@@ -31,7 +31,7 @@ Shooters like Zombie Night and Tank Arena use WASD and the mouse on PC. On mobil
 3. **Read the bluff.** In Quick Draw Saloon, each outlaw has a trick like a fake draw or a winking eye. React to the bell only.
 4. **Short sessions, many attempts.** Your best score usually comes after a short warm-up, not on the first run.
 
-Sign in for free to put your name on the [leaderboards](page:leaderboard) and collect achievements. Looking for more bite-sized fun? Our list of [quick games for short breaks](post:quick-games-for-breaks) has more ideas, and [free browser games](post:free-browser-games) covers the whole site.
+Sign in for free to put your name on the [leaderboards](page:leaderboard). Looking for more bite-sized fun? Our list of [quick games for short breaks](post:quick-games-for-breaks) has more ideas, and [free browser games](post:free-browser-games) covers the whole site.
 
 ## Related categories
 

@@ -148,8 +148,6 @@ export class GameHost {
                 return this.setGameplay(false);
             case 'submitScore':
                 return this.submitScore(payload);
-            case 'unlockAchievement':
-                return this.unlockAchievement(payload);
             case 'saveProgress':
                 return this.saveProgress(payload);
             case 'loadProgress':
@@ -198,7 +196,7 @@ export class GameHost {
 
     publicSession() {
         const s = this.session;
-        return { user: s.user, locale: s.locale, game: s.game, achievements: s.achievements };
+        return { user: s.user, locale: s.locale, game: s.game };
     }
 
     async setGameplay(active) {
@@ -223,21 +221,6 @@ export class GameHost {
         if (res.is_best) this.cfg.ui.toast(this.cfg.i18n.newBest, 'success');
         // Khung BXH trên trang tự làm mới
         if (res.accepted) document.dispatchEvent(new CustomEvent('wg:score', { detail: res }));
-        return res;
-    }
-
-    async unlockAchievement({ key }) {
-        if (!this.session.user) {
-            return { unlocked: false, already: false, reason: 'login_required' };
-        }
-        const res = await this.call(this.cfg.endpoints.achievement, { key });
-        if (res.unlocked) {
-            this.session.achievements.push(key);
-            this.cfg.ui.toast(`🏅 ${res.achievement.name} · +${res.achievement.xp} XP`, 'achievement');
-            if (res.xp?.level_up) this.cfg.ui.toast(this.cfg.i18n.levelUp.replace(':level', res.xp.level), 'success');
-            (res.xp?.badges || []).forEach((name) => this.cfg.ui.toast(this.cfg.i18n.newBadge.replace(':name', name), 'achievement'));
-            document.dispatchEvent(new CustomEvent('wg:achievement', { detail: res.achievement }));
-        }
         return res;
     }
 

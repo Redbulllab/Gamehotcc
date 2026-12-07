@@ -65,7 +65,7 @@ Chạm khay nguyên liệu để lấy. Thứ gì cần nấu sẽ lên bếp: b
 
 ### Canh vòng xanh
 
-Món trên bếp hiện vòng xanh là đã chín, chạm để bày ra bát. Để thêm khoảng 6 giây là cháy; chạm món cháy để bỏ đi. Đó chính là **bí quyết 3**, và game còn có hẳn thành tích cho 10 màn qua được mà không cháy món nào.
+Món trên bếp hiện vòng xanh là đã chín, chạm để bày ra bát. Để thêm khoảng 6 giây là cháy; chạm món cháy để bỏ đi. Đó chính là **bí quyết 3**.
 
 ### Giao món và thanh kiên nhẫn
 

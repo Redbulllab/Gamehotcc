@@ -80,7 +80,7 @@ These free games all run in your browser on PC and phone, with no download. Each
 
 ### Quick Draw Saloon: a pure reaction test
 
-[Quick Draw Saloon](game:cao-boi-rut-sung) is the closest thing on our site to a classic reaction time test, wrapped in a Wild West duel. Hold your hand on the holster, wait for the bell, then draw and shoot your opponent. Your reaction is measured in milliseconds from the bell to the moment you draw, and your best time is saved so you can try to beat it. Getting under 200 ms even unlocks its own achievement.
+[Quick Draw Saloon](game:cao-boi-rut-sung) is the closest thing on our site to a classic reaction time test, wrapped in a Wild West duel. Hold your hand on the holster, wait for the bell, then draw and shoot your opponent. Your reaction is measured in milliseconds from the bell to the moment you draw, and your best time is saved so you can try to beat it.
 
 What makes it great training is the deception. The 12 gunslingers on the wanted board use tricks like fake draws and decoy sounds, and if you draw before the bell, it is a false start and you lose the round. The real signal is always the bell, with a flash on screen, so you are practising both simple reaction and "don't react" control. Later gunslingers fire faster, so you need clean reactions to win.
 

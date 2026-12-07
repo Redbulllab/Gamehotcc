@@ -108,7 +108,7 @@ The best way to make the rules stick is to play. Our [Chess](game:co-vua) game u
 - **Play the computer on Easy, Medium or Hard**, as White, Black or a random side, or play a friend on the same device with optional automatic board flipping.
 - **Learn as you go:** tap or click a piece and dots show every legal square, so you never have to guess how a piece moves. You can also drag and drop.
 - **Help when you need it:** each game includes 1 free Undo and 1 free Hint, and moves are listed in standard algebraic notation so you can follow along.
-- **Score and progress:** beat the computer faster and with less help for a higher score (base score Easy 100, Medium 300, Hard 1000, plus a speed bonus), climb the [leaderboard](page:leaderboard) and unlock 10 achievements. Your game saves automatically on desktop or mobile.
+- **Score and progress:** beat the computer faster and with less help for a higher score (base score Easy 100, Medium 300, Hard 1000, plus a speed bonus), and climb the [leaderboard](page:leaderboard). Your game saves automatically on desktop or mobile.
 
 Start on Easy, practise castling and promotion until they feel natural, then move up a level.
 

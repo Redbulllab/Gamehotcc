@@ -16,7 +16,7 @@
         {{-- Ảnh tạm khi game chưa có thumbnail --}}
         <div class="grid size-full place-items-center transition duration-300 group-hover:scale-105"
              style="background: linear-gradient(135deg, hsl({{ $hue }} 70% 45%), hsl({{ ($hue + 60) % 360 }} 70% 30%))">
-            <span class="text-4xl font-extrabold tracking-tight text-[#fff]/90 drop-shadow">{{ $initials }}</span>
+            <span class="text-4xl font-extrabold tracking-tight text-white/90 drop-shadow">{{ $initials }}</span>
         </div>
     @endif
     @if ($preview)

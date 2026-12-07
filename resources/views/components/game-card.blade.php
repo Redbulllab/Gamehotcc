@@ -7,7 +7,7 @@
 ]) }}>
     <x-game-thumb :game="$game" :eager="$eager" square />
     <span @class([
-        'pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-2.5 pt-8 pb-2 text-[#fff] transition',
+        'pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-2.5 pt-8 pb-2 text-white transition',
         'sm:p-4' => $featured,
         'lg:translate-y-1 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100' => ! $featured,
     ])>

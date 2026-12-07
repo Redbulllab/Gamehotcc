@@ -69,7 +69,7 @@ Saving gold is great while you have health to spare. When your health is low, ev
 
 ### Your economy: gold and interest
 
-You start with 6 gold and earn 5 more every round, plus a small bonus for wins and for winning or losing streaks. On top of that, **every 10 gold you hold gives +1 interest**, up to +5. That means 50 gold is the sweet spot: below it, saving still pays; above it, extra gold earns no more interest. There is even an achievement, Chubby Piggy Bank, for holding 50 gold at once. A shop reroll costs 2 gold, so mistake 1 adds up quickly.
+You start with 6 gold and earn 5 more every round, plus a small bonus for wins and for winning or losing streaks. On top of that, **every 10 gold you hold gives +1 interest**, up to +5. That means 50 gold is the sweet spot: below it, saving still pays; above it, extra gold earns no more interest. A shop reroll costs 2 gold, so mistake 1 adds up quickly.
 
 ### Leveling and the shop
 
@@ -81,7 +81,7 @@ Three identical heroes merge into one ★★ hero, twice as strong, and three �
 
 ### Traits: 8 of them, 2 per hero
 
-The 40 heroes are split across **8 traits**: four classes (Knight, Mage, Ranger and Assassin) and four origins (Grove, Frost, Blaze and Storm). Every hero has one class and one origin, so each one counts toward two traits at once. A trait activates at **2, 4 and 6 different heroes**, and duplicates count only once. That makes mistake 5 easy to see in practice: two traits at 4 heroes each are usually stronger than four traits at 2. Maxing out a trait with 6 heroes unlocks the Perfect Harmony achievement.
+The 40 heroes are split across **8 traits**: four classes (Knight, Mage, Ranger and Assassin) and four origins (Grove, Frost, Blaze and Storm). Every hero has one class and one origin, so each one counts toward two traits at once. A trait activates at **2, 4 and 6 different heroes**, and duplicates count only once. That makes mistake 5 easy to see in practice: two traits at 4 heroes each are usually stronger than four traits at 2.
 
 ### Positioning on the board
 

@@ -147,36 +147,14 @@
                 @include('pages.games.partials.leaderboard')
             @endif
 
-            @if ($game->achievements->isNotEmpty())
-                {{-- Cập nhật trực tiếp khi game mở khóa (sự kiện wg:achievement từ host bridge) --}}
-                <section class="rounded-xl bg-ink-800 p-4"
-                         x-data="{ unlocked: @js($unlockedKeys), revealed: {} }"
-                         x-on:wg:achievement.document="if (!unlocked.includes($event.detail.key)) unlocked.push($event.detail.key); revealed[$event.detail.key] = $event.detail">
-                    <h2 class="font-bold">🎖️ {{ __('Thành tích') }}
-                        <span class="text-sm font-normal text-slate-400">(<span x-text="unlocked.length">{{ count($unlockedKeys) }}</span>/{{ $game->achievements->count() }})</span>
-                    </h2>
-                    <ul class="mt-3 space-y-2">
-                        @foreach ($game->achievements as $achievement)
-                            @php
-                                $unlocked = in_array($achievement->key, $unlockedKeys, true);
-                                $hidden = $achievement->is_secret && ! $unlocked; // không lộ tên/mô tả bí mật trong HTML
-                            @endphp
-                            <li class="flex items-start gap-3" x-data="{ key: @js($achievement->key) }" :class="unlocked.includes(key) ? '' : 'opacity-60'">
-                                <span class="grid size-9 shrink-0 place-items-center rounded-lg"
-                                      :class="unlocked.includes(key) ? 'bg-amber-500/20' : 'bg-ink-700 grayscale'"
-                                      x-text="unlocked.includes(key) ? '🏅' : '🔒'">{{ $unlocked ? '🏅' : '🔒' }}</span>
-                                <div class="min-w-0 text-sm">
-                                    <div class="font-semibold" @if ($hidden) x-text="revealed[key]?.name ?? @js(__('Thành tích bí mật'))" @endif>
-                                        {{ $hidden ? __('Thành tích bí mật') : $achievement->name }}
-                                    </div>
-                                    <div class="text-xs text-slate-400">
-                                        <span @if ($hidden) x-text="revealed[key]?.description ?? @js(__('Chơi để khám phá…'))" @endif>{{ $hidden ? __('Chơi để khám phá…') : $achievement->description }}</span>
-                                        · +{{ $achievement->xp_reward }} XP
-                                    </div>
-                                </div>
-                            </li>
+            @if ($related->isNotEmpty())
+                <section class="rounded-xl bg-ink-800 p-4">
+                    <h2 class="font-bold">🎮 {{ __('Game liên quan') }}</h2>
+                    <div class="mt-3 grid grid-cols-2 gap-2">
+                        @foreach ($related as $item)
+                            <x-game-card :game="$item" />
                         @endforeach
-                    </ul>
+                    </div>
                 </section>
             @endif
 
@@ -199,8 +177,6 @@
             </section>
         </aside>
     </div>
-
-    <x-game-grid :games="$related" :title="__('Game liên quan')" class="mt-10!" />
 
     @if ($posts)
         <section class="mt-10">

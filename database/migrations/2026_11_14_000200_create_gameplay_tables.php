@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Dữ liệu sinh ra khi chơi: phiên chơi, điểm, tiến trình, thành tích.
+ * Dữ liệu sinh ra khi chơi: phiên chơi, điểm, tiến trình.
  *
  * Bảng xếp hạng "nóng" (ngày/tuần/mọi thời đại) nằm trong Redis sorted set;
  * bảng `scores` là nguồn sự thật để dựng lại Redis bất cứ lúc nào.
@@ -15,7 +15,7 @@ return new class extends Migration
     public function up(): void
     {
         // Mỗi lần mở game = 1 phiên. Token ký HMAC chứa id phiên, gửi kèm mọi
-        // lệnh SDK (submitScore, unlockAchievement...) để chống giả mạo.
+        // lệnh SDK (submitScore, saveProgress...) để chống giả mạo.
         Schema::create('game_sessions', function (Blueprint $table) {
             $table->ulid('id')->primary();                     // ID công khai, khó đoán
             $table->foreignId('game_id')->constrained()->cascadeOnDelete();
@@ -71,32 +71,6 @@ return new class extends Migration
             $table->unique(['user_id', 'game_id', 'slot']);
         });
 
-        Schema::create('achievements', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('game_id')->constrained()->cascadeOnDelete();
-            $table->string('key', 60);                         // ID mà game gọi: unlockAchievement('first_win')
-            $table->json('name');
-            $table->json('description')->nullable();
-            $table->string('icon_path')->nullable();
-            $table->unsignedSmallInteger('xp_reward')->default(10);
-            $table->boolean('is_secret')->default(false);      // ẩn mô tả tới khi mở khóa
-            $table->unsignedSmallInteger('sort_order')->default(0);
-            $table->unsignedInteger('unlocked_count')->default(0);
-            $table->timestamps();
-
-            $table->unique(['game_id', 'key']);
-        });
-
-        Schema::create('user_achievements', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('achievement_id')->constrained()->cascadeOnDelete();
-            $table->foreignUlid('game_session_id')->nullable()->constrained('game_sessions')->nullOnDelete();
-            $table->timestamp('unlocked_at');
-
-            $table->unique(['user_id', 'achievement_id']);
-        });
-
         // Tổng hợp theo (người chơi, game): lịch sử chơi trên hồ sơ, điểm cao nhất,
         // dữ liệu tỉ lệ quay lại. Cập nhật mỗi khi một phiên kết thúc.
         Schema::create('user_game_stats', function (Blueprint $table) {
@@ -114,7 +88,7 @@ return new class extends Migration
             $table->index(['game_id', 'first_played_at']);
         });
 
-        // Huy hiệu toàn site (khác thành tích của từng game)
+        // Huy hiệu toàn site
         Schema::create('badges', function (Blueprint $table) {
             $table->id();
             $table->string('key', 60)->unique();               // ví dụ: level_10, played_10_games
@@ -138,7 +112,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->integer('amount');
-            $table->string('reason', 30);                      // play|achievement|daily_login|admin
+            $table->string('reason', 30);                      // play|daily_login|admin
             $table->nullableMorphs('source');
             $table->timestamp('created_at')->useCurrent();
 
@@ -152,8 +126,6 @@ return new class extends Migration
         Schema::dropIfExists('user_badges');
         Schema::dropIfExists('badges');
         Schema::dropIfExists('user_game_stats');
-        Schema::dropIfExists('user_achievements');
-        Schema::dropIfExists('achievements');
         Schema::dropIfExists('game_saves');
         Schema::dropIfExists('scores');
         Schema::dropIfExists('game_sessions');

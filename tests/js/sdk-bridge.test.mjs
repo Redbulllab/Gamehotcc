@@ -56,11 +56,10 @@ async function fetchMock(url, opts) {
     const ok = (data) => ({ ok: true, status: 200, json: async () => data });
     switch (url) {
         case '/start':
-            return ok({ token: 'T', session_id: 'S', locale: 'vi', heartbeat_seconds: 15, achievements: ['first_play'],
+            return ok({ token: 'T', session_id: 'S', locale: 'vi', heartbeat_seconds: 15,
                 user: loggedIn ? { id: 1, name: 'An', level: 2 } : null, game: { id: 7, slug: 'snake' } });
         case '/hb': return ok({ active_seconds: 1 });
         case '/score': return ok({ accepted: true, best: body.score, is_best: true });
-        case '/ach': return ok({ unlocked: true, already: false, achievement: { key: body.key, name: 'Pro', xp: 50 }, xp: { level_up: true, level: 3 } });
         case '/load': return ok({ data: serverSaves[body.slot] ?? null, revision: 1 });
         case '/save': serverSaves[body.slot] = body.data; return ok({ revision: 2 });
         case '/mp': return ok({ ticket: 'TICKET-' + body.token, url: 'wss://x/mp/' });
@@ -83,10 +82,10 @@ vm.runInContext(hostCode, hostCtx);
 const makeHost = () => {
     const host = new hostCtx.HostLib.GameHost({
         iframe, gamesOrigin: GAMES_ORIGIN, gameId: 7,
-        endpoints: { start: '/start', heartbeat: '/hb', score: '/score', achievement: '/ach', saveLoad: '/load', saveStore: '/save', mpTicket: '/mp' },
+        endpoints: { start: '/start', heartbeat: '/hb', score: '/score', saveLoad: '/load', saveStore: '/save', mpTicket: '/mp' },
         ads: { mode: 'dev', minInterval: 0, grace: 0 },
         ui: { toast: (t, type) => toasts.push([type, t]), showAd: async () => true, showRewarded: async () => rewardedResults.shift() },
-        i18n: { loginToSave: 'LOGIN', loginToPlayOnline: 'LOGIN_MP', newBest: 'BEST', levelUp: 'LV :level' },
+        i18n: { loginToSave: 'LOGIN', loginToPlayOnline: 'LOGIN_MP', newBest: 'BEST' },
     });
     host.attach();
     return host;
@@ -104,7 +103,7 @@ let host = makeHost();
 const init = await WG.init();
 assert.equal(init.mode, 'host');
 assert.equal(init.user, null);
-assert.ok(WG.hasAchievement('first_play'));
+assert.equal(WG.hasAchievement('first_play'), false, 'thành tích đã bỏ: luôn false');
 
 const guestTicket = await WG.getMultiplayerTicket();
 assert.equal(guestTicket.ticket, null);
@@ -153,13 +152,12 @@ const s419 = await WG.submitScore(400);
 assert.equal(s419.accepted, true, 'gặp 419 => lấy mã CSRF mới rồi gửi lại');
 assert.ok(calls.some(([u]) => u === '/score:419'));
 
-const a = await WG.unlockAchievement('pro');
-assert.equal(a.unlocked, true);
-assert.ok(toasts.some(([t, m]) => t === 'achievement' && m.includes('Pro')));
-assert.ok(toasts.some(([t, m]) => t === 'success' && m === 'LV 3'));
-const again = await WG.unlockAchievement('pro'); // SDK nhớ, không gọi lại server
-assert.equal(again.already, true);
-assert.equal(calls.filter(([u]) => u === '/ach').length, 1);
+// Thành tích đã bỏ: game cũ vẫn gọi được, không lỗi, không gọi server
+const callsBefore = calls.length;
+const removed = await WG.unlockAchievement('pro');
+assert.equal(removed.unlocked, false);
+assert.equal(removed.reason, 'removed');
+assert.equal(calls.length, callsBefore);
 
 await assert.rejects(WG.submitScore(-1), (e) => e.code === 'invalid_score');
 

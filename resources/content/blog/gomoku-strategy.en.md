@@ -84,7 +84,7 @@ Reading patterns is one thing; spotting them in a real game is another. Our [Gom
 - **Three rule sets:** Freestyle, Blocked Ends (a five sealed on both ends doesn't count) and Renju Lite, where X can't make double-threes or double-fours and six doesn't count.
 - **40 "win in N moves" puzzles**, from warm-up to brain-burner, which are perfect training for forks and continuous-four attacks.
 - **Local 2-player mode** on a classic 15×15 board or an unlimited board you can drag and zoom.
-- **Hints and undo** when playing the AI, a nostalgic ballpoint-on-notebook theme or a neon theme, plus a [leaderboard](page:leaderboard) and achievements synced to your account.
+- **Hints and undo** when playing the AI, a nostalgic ballpoint-on-notebook theme or a neon theme, plus a [leaderboard](page:leaderboard) synced to your account.
 
 On desktop, click a cell to place a mark, scroll to zoom and drag to pan. On mobile, tap once to preview and tap again to place.
 

@@ -71,7 +71,7 @@ It depends on whether you are signed in.
 
 **Without an account,** a game's progress is stored in your browser on that device, in a small storage area each website gets (often called local storage). It survives closing the tab and restarting your computer. But it stays on that one browser, and it disappears if you clear the site's data or play in a private window.
 
-**With a free account,** progress is saved to your account instead, so you can stop on your laptop and continue on your phone. On gamehotcc, if you played a game as a guest and then sign in, the progress saved in that browser is moved to your account, as long as your account has no save for that game yet. An account also unlocks the extras that need to be stored centrally: XP, levels, badges, achievements and your name on the [leaderboards](page:leaderboard).
+**With a free account,** progress is saved to your account instead, so you can stop on your laptop and continue on your phone. On gamehotcc, if you played a game as a guest and then sign in, the progress saved in that browser is moved to your account, as long as your account has no save for that game yet. An account also unlocks the extras that need to be stored centrally: XP, levels, badges and your name on the [leaderboards](page:leaderboard).
 
 Some examples: [Chess](game:co-vua) saves an unfinished game automatically, while Marble Maze Quest and [Gomoku Five](game:co-caro) keep your progress with your account.
 

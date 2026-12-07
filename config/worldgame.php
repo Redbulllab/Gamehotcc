@@ -73,8 +73,6 @@ return [
         'score_rate_per_minute' => 10,
         // Dung sai cho giới hạn điểm theo thời gian (1.2 = cho phép vượt 20%)
         'score_tolerance' => 1.2,
-        // Số lần mở khóa thành tích tối đa / phút / người chơi
-        'achievement_rate_per_minute' => 20,
     ],
 
     'saves' => [

@@ -22,18 +22,6 @@ async function postJson(url, body = {}) {
 
 export default function registerComponents(Alpine) {
     /** Ô tìm kiếm có gợi ý */
-    // Nút sáng/tối: <html data-theme> + nhớ lựa chọn (chỉ trên trình duyệt này)
-    Alpine.data('themeToggle', () => ({
-        light: document.documentElement.dataset.theme === 'light',
-        toggle() {
-            this.light = !this.light;
-            const theme = this.light ? 'light' : 'dark';
-            document.documentElement.dataset.theme = theme;
-            document.querySelector('meta[name=theme-color]')?.setAttribute('content', this.light ? '#f5f5f5' : '#0a0a0a');
-            try { localStorage.setItem('wg_theme', theme); } catch (e) { /* chế độ riêng tư: chỉ đổi trong phiên */ }
-        },
-    }));
-
     Alpine.data('searchBox', (suggestUrl, locale) => ({
         q: '',
         items: [],

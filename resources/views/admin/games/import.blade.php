@@ -47,10 +47,6 @@
   "aspect": "16:9",
   "mobile": true,
   "leaderboard": { "enabled": true, "sort": "desc", "format": "number", "max_per_second": 150, "min_seconds": 20 },
-  "achievements": [
-    { "key": "first_blood", "name": { "vi": "Giọt máu đầu tiên", "en": "First Blood" },
-      "description": { "vi": "Hạ zombie đầu tiên", "en": "Kill your first zombie" }, "xp": 10 }
-  ],
   "thumbnail": "cover.png",
   "screenshots": ["screenshot-1.png", "screenshot-2.png"]
 }</pre>

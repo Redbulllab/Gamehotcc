@@ -37,7 +37,7 @@ Chúng tôi đã kiểm tra lại đúng cách trang web hoạt động, và đ�
 **Những thứ cần tài khoản miễn phí:**
 
 - Ghi điểm lên bảng xếp hạng. Khách vẫn chơi săn điểm cao bình thường, nhưng game sẽ nhắc đăng nhập nếu bạn muốn điểm được lưu lên bảng.
-- Mở khoá thành tích, nhận XP, lên cấp và sưu tầm huy hiệu.
+- Nhận XP, lên cấp và sưu tầm huy hiệu.
 - Lưu tiến trình theo tài khoản để chơi tiếp trên máy khác.
 - Thêm game yêu thích, chấm sao và bình luận (bình luận cần thêm email đã xác nhận).
 
@@ -100,7 +100,7 @@ Chơi với tư cách khách là đủ cho phần lớn mọi người. Nhưng c
 - **Bạn chơi trên nhiều máy.** Bản lưu của khách nằm trong một trình duyệt. Có tài khoản thì tiến trình lưu theo tài khoản, chơi dở trên laptop rồi chơi tiếp trên điện thoại.
 - **Bạn hay xoá dữ liệu trình duyệt.** Xoá dữ liệu trang web hoặc chơi trong cửa sổ ẩn danh sẽ mất bản lưu của khách. Bản lưu theo tài khoản thì không bị ảnh hưởng.
 - **Bạn muốn có tên trên bảng.** Chỉ điểm của người đã đăng nhập mới được ghi lên [bảng xếp hạng](page:leaderboard), từ quãng đường xa nhất trong Drift Ngoằn Ngoèo tới nhiều game khác.
-- **Bạn thích sưu tầm.** Người đăng nhập nhận XP khi chơi và khi mở khoá thành tích, lên cấp và sưu tầm huy hiệu. Trang hồ sơ công khai hiển thị huy hiệu, game yêu thích và game chơi gần đây.
+- **Bạn thích sưu tầm.** Người đăng nhập nhận XP khi chơi, lên cấp và sưu tầm huy hiệu. Trang hồ sơ công khai hiển thị huy hiệu, game yêu thích và game chơi gần đây.
 - **Bạn muốn tham gia cộng đồng.** Lưu game yêu thích, chấm sao và bình luận đều cần tài khoản.
 
 Một điểm tiện lợi: nếu bạn đã chơi với tư cách khách rồi đăng nhập trên cùng trình duyệt đó, bản lưu khách của game sẽ được chép sang tài khoản, miễn là tài khoản chưa có bản lưu nào cho game ấy. Nên những màn đã qua trước khi đăng ký không bị mất.

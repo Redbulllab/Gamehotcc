@@ -90,7 +90,7 @@ Luật trong game theo kiểu cờ cá ngựa quen thuộc:
 - Dừng đúng ở cửa chuồng (ô viền màu của bạn), rồi gieo ra số nào thì nhảy lên ô chuồng số đó.
 - Ai đưa hết ngựa về chuồng trước là thắng.
 
-Cách điều khiển rất đơn giản: chạm hoặc bấm vào xúc xắc (hoặc nhấn Space) để gieo, rồi chạm vào con ngựa đang nhún nhảy để đi. Nếu chỉ có một nước đi, ngựa tự chạy. Có ván nhanh 2 ngựa cho lúc rảnh vài phút và ván 4 ngựa cho trận đấu trọn vẹn. Bạn còn mở khoá được bàn cờ Kẹo ngọt, Đêm sao, săn thành tích và leo [bảng xếp hạng](page:leaderboard).
+Cách điều khiển rất đơn giản: chạm hoặc bấm vào xúc xắc (hoặc nhấn Space) để gieo, rồi chạm vào con ngựa đang nhún nhảy để đi. Nếu chỉ có một nước đi, ngựa tự chạy. Có ván nhanh 2 ngựa cho lúc rảnh vài phút và ván 4 ngựa cho trận đấu trọn vẹn. Bạn còn mở khoá được bàn cờ Kẹo ngọt, Đêm sao và leo [bảng xếp hạng](page:leaderboard).
 
 ## Thêm game cờ và chiến thuật nên thử
 

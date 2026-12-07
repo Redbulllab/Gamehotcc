@@ -117,7 +117,7 @@ class GameController extends Controller
 
     public function edit(Game $game): View
     {
-        return view('admin.games.form', $this->formData($game->load(['categories', 'tags', 'screenshots', 'achievements'])));
+        return view('admin.games.form', $this->formData($game->load(['categories', 'tags', 'screenshots'])));
     }
 
     public function update(GameRequest $request, Game $game): RedirectResponse
@@ -191,7 +191,7 @@ class GameController extends Controller
         ];
     }
 
-    /** Điền model (chưa lưu) từ wg-game.json; trả về dữ liệu phụ cho form (thành tích, tag mới, ảnh, cảnh báo) */
+    /** Điền model (chưa lưu) từ wg-game.json; trả về dữ liệu phụ cho form (tag mới, ảnh, cảnh báo) */
     private function prefillFromManifest(Game $game, array $data, string $token): array
     {
         $m = $data['manifest'];
@@ -234,7 +234,6 @@ class GameController extends Controller
             'file_name' => $data['file_name'],
             'version' => $m['version'],
             'warnings' => $warnings,
-            'achievements' => $m['achievements'],
             'category_ids' => $categories->values()->all(),
             'primary_category_id' => $categories->get((string) $m['primary_category']) ?? $categories->first(),
             'tag_ids' => $existingTags->values()->all(),
@@ -245,7 +244,7 @@ class GameController extends Controller
         ];
     }
 
-    /** Tag mới + thành tích từ wg-game.json (admin tick chọn trên form) */
+    /** Tag mới từ wg-game.json (admin tick chọn trên form) */
     private function importExtras(Game $game, GameRequest $request, array $manifest): void
     {
         $wanted = (array) $request->input('import_new_tags', []);
@@ -260,17 +259,6 @@ class GameController extends Controller
             $game->tags()->syncWithoutDetaching($newTagIds);
         }
 
-        if ($request->boolean('import_achievements')) {
-            foreach ($manifest['achievements'] as $i => $a) {
-                $game->achievements()->firstOrCreate(['key' => $a['key']], [
-                    'name' => array_filter($a['name']),
-                    'description' => array_filter($a['description']) ?: null,
-                    'xp_reward' => $a['xp'],
-                    'is_secret' => $a['secret'],
-                    'sort_order' => $i + 1,
-                ]);
-            }
-        }
         $game->touch();
     }
 

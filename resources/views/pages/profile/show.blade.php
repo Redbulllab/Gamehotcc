@@ -39,12 +39,11 @@
         </div>
 
         {{-- Thống kê --}}
-        <dl class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <dl class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
             @foreach ([
                 __('Game đã chơi') => $stats['games'],
                 __('Lượt chơi') => number_format($stats['plays'], 0, ',', '.'),
                 __('Thời gian chơi') => $hours ? "{$hours}h {$minutes}m" : "{$minutes}m",
-                __('Thành tích') => $stats['achievements'],
             ] as $label => $value)
                 <div class="rounded-xl bg-ink-900/60 p-3">
                     <dt class="text-xs text-slate-400">{{ $label }}</dt>

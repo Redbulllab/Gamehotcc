@@ -80,7 +80,6 @@ Route::prefix('api/play')->name('play.')->middleware('throttle:120,1')->group(fu
     Route::post('sessions', [Api\PlayController::class, 'start'])->middleware('throttle:30,1')->name('start');
     Route::post('heartbeat', [Api\PlayController::class, 'heartbeat'])->name('heartbeat');
     Route::post('scores', [Api\PlayController::class, 'score'])->name('score');
-    Route::post('achievements', [Api\PlayController::class, 'achievement'])->name('achievement');
     Route::post('saves/load', [Api\PlayController::class, 'loadSave'])->name('saves.load');
     Route::post('saves', [Api\PlayController::class, 'storeSave'])->name('saves.store');
     // Vé vào server realtime (chế độ online 1v1) – chỉ người đã đăng nhập
@@ -177,12 +176,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('versions/{version}/preview', [Admin\GameVersionController::class, 'preview'])->name('versions.preview');
     Route::post('versions/{version}/activate', [Admin\GameVersionController::class, 'activate'])->name('versions.activate');
     Route::delete('versions/{version}', [Admin\GameVersionController::class, 'destroy'])->name('versions.destroy');
-
-    // Thành tích
-    Route::get('games/{game:id}/achievements', [Admin\AchievementController::class, 'index'])->name('games.achievements.index');
-    Route::post('games/{game:id}/achievements', [Admin\AchievementController::class, 'store'])->name('games.achievements.store');
-    Route::put('achievements/{achievement}', [Admin\AchievementController::class, 'update'])->name('achievements.update');
-    Route::delete('achievements/{achievement}', [Admin\AchievementController::class, 'destroy'])->name('achievements.destroy');
 
     // Danh mục & tag
     Route::get('catalog', [Admin\CatalogController::class, 'index'])->name('catalog.index');

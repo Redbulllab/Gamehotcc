@@ -96,7 +96,7 @@ The game follows the Vietnamese-style rules described above, so here is exactly 
 - **Home lane:** stop exactly on your home gate (outlined in your colour), then roll a number to jump to that home cell, climbing your lane by the number you roll.
 - **Winning:** get all your ponies home first.
 
-Controls are simple: tap or click the dice (or press Space) to roll, then tap or click a bouncing pony to move it. If only one move is possible, the pony moves by itself. Quick 2-pony games suit a coffee break, while full 4-pony matches give you the whole race. You can also unlock the Candy and Starry Night boards, collect achievements and climb the [leaderboards](page:leaderboard).
+Controls are simple: tap or click the dice (or press Space) to roll, then tap or click a bouncing pony to move it. If only one move is possible, the pony moves by itself. Quick 2-pony games suit a coffee break, while full 4-pony matches give you the whole race. You can also unlock the Candy and Starry Night boards and climb the [leaderboards](page:leaderboard).
 
 ## More board and strategy games to try
 

@@ -43,7 +43,7 @@
             <span>
                 Cập nhật thông tin game từ <code>wg-game.json</code>
                 <span class="block text-xs text-slate-500">
-                    Ghi đè tên, mô tả, hướng dẫn, SEO, ảnh bìa, ảnh chụp, danh mục, tag, khung chơi, bảng xếp hạng và thành tích đã có
+                    Ghi đè tên, mô tả, hướng dẫn, SEO, ảnh bìa, ảnh chụp, danh mục, tag, khung chơi, bảng xếp hạng
                     theo file (mục nào file không khai báo thì giữ nguyên; không đổi slug và trạng thái). Áp dụng ngay khi tải lên, trước khi kích hoạt.
                 </span>
             </span>

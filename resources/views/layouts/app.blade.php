@@ -67,15 +67,6 @@
         <link rel="canonical" href="{{ url()->current() }}">
     @endif
     <meta name="theme-color" content="#0a0a0a">
-    {{-- Đặt giao diện sáng/tối TRƯỚC khi vẽ trang (tránh nháy). Mặc định: TỐI; người dùng chọn sáng thì nhớ trong localStorage. --}}
-    <script>
-        (function () {
-            var t = 'dark';
-            try { t = localStorage.getItem('wg_theme') === 'light' ? 'light' : 'dark'; } catch (e) {}
-            document.documentElement.dataset.theme = t;
-            if (t === 'light') document.querySelector('meta[name=theme-color]').content = '#f5f5f5';
-        })();
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -117,15 +108,6 @@
             </form>
 
             <div class="flex shrink-0 items-center gap-2 text-sm sm:gap-3">
-                {{-- Sáng / tối --}}
-                <button type="button" x-data="themeToggle" x-on:click="toggle()"
-                        class="hidden size-8 place-items-center rounded-md text-slate-300 hover:bg-white/5 sm:grid"
-                        :aria-label="light ? @js(__('Chuyển sang giao diện tối')) : @js(__('Chuyển sang giao diện sáng'))"
-                        :title="light ? @js(__('Chuyển sang giao diện tối')) : @js(__('Chuyển sang giao diện sáng'))">
-                    {{-- Mặt trăng khi đang sáng, mặt trời khi đang tối --}}
-                    <svg x-show="!light" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-                    <svg x-show="light" x-cloak class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-                </button>
 
                 {{-- Chuyển ngôn ngữ --}}
                 <div x-data="{ open: false }" class="relative hidden sm:block" x-on:click.outside="open = false">
@@ -192,13 +174,11 @@
                 @endforeach
             </ul>
         @endif
-        {{-- Điện thoại: ngôn ngữ + sáng/tối (header không đủ chỗ) --}}
+        {{-- Điện thoại: ngôn ngữ (header không đủ chỗ) --}}
         <div class="mt-3 flex items-center gap-2 border-t border-white/10 px-3 pt-3 sm:hidden">
             @foreach (config('worldgame.locales') as $code => $info)
                 <a href="{{ $alternates[$code] }}" hreflang="{{ $code }}" @class(['rounded-md px-2 py-1 font-semibold uppercase', $code === $locale ? 'bg-brand-500/15 text-white' : 'text-slate-400'])>{{ $code }}</a>
             @endforeach
-            <button type="button" x-data="themeToggle" x-on:click="toggle()" class="ml-auto rounded-md px-2 py-1 text-slate-300 hover:bg-white/5"
-                    x-text="light ? @js('🌙 '.__('Giao diện tối')) : @js('☀️ '.__('Giao diện sáng'))"></button>
         </div>
     </nav>
 

@@ -68,7 +68,6 @@
                             <div class="flex justify-end gap-1.5 text-xs">
                                 <a href="{{ route('admin.games.edit', $game->id) }}" class="rounded-md bg-ink-700 px-2.5 py-1.5 hover:bg-ink-800">Sửa</a>
                                 <a href="{{ route('admin.games.versions.index', $game->id) }}" class="rounded-md bg-brand-500 px-2.5 py-1.5 font-semibold hover:bg-brand-600">Phiên bản</a>
-                                <a href="{{ route('admin.games.achievements.index', $game->id) }}" class="rounded-md bg-ink-700 px-2.5 py-1.5 hover:bg-ink-800">Thành tích</a>
                                 @if ($game->isPlayable())
                                     <a href="{{ $game->url('vi') }}" target="_blank" class="rounded-md px-2 py-1.5 text-slate-400 hover:text-white" title="Xem trên website">↗</a>
                                 @endif

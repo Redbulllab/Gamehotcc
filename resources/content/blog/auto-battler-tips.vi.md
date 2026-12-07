@@ -69,7 +69,7 @@ Giữ vàng ăn lãi là chiến thuật hay khi máu còn dư dả. Còn khi m�
 
 ### Kinh tế: vàng và lãi suất
 
-Bạn khởi đầu với 6 vàng, mỗi vòng nhận thêm 5 vàng, cộng chút thưởng khi thắng và khi có chuỗi thắng hoặc chuỗi thua. Quan trọng hơn: **cứ giữ 10 vàng là được +1 lãi**, tối đa +5. Nghĩa là 50 vàng là mốc đẹp nhất: dưới mốc này để dành vẫn có lời, trên mốc này giữ thêm cũng không ăn thêm lãi. Game còn có hẳn thành tích "Heo Đất Béo Ú" khi giữ 50 vàng cùng lúc. Mỗi lần làm mới cửa hàng tốn 2 vàng, nên sai lầm số 1 rất dễ "ngốn" túi.
+Bạn khởi đầu với 6 vàng, mỗi vòng nhận thêm 5 vàng, cộng chút thưởng khi thắng và khi có chuỗi thắng hoặc chuỗi thua. Quan trọng hơn: **cứ giữ 10 vàng là được +1 lãi**, tối đa +5. Nghĩa là 50 vàng là mốc đẹp nhất: dưới mốc này để dành vẫn có lời, trên mốc này giữ thêm cũng không ăn thêm lãi. Mỗi lần làm mới cửa hàng tốn 2 vàng, nên sai lầm số 1 rất dễ "ngốn" túi.
 
 ### Lên cấp và cửa hàng
 
@@ -81,7 +81,7 @@ Ba quân giống nhau ghép thành một quân ★★ mạnh gấp đôi, ba qu�
 
 ### 8 hệ phái, mỗi quân 2 hệ
 
-40 quân trong game chia thành **8 hệ phái**: bốn nghề (Hiệp Sĩ, Pháp Sư, Xạ Thủ, Sát Thủ) và bốn nguồn gốc (Rừng Xanh, Băng Giá, Hỏa Diệm, Lôi Điện). Mỗi quân có một nghề và một nguồn gốc, nên một quân góp vào hai hệ cùng lúc. Hệ kích hoạt ở mốc **2, 4 và 6 quân khác nhau**, quân trùng chỉ tính một. Sai lầm số 5 thấy rất rõ ở đây: hai hệ mốc 4 thường mạnh hơn bốn hệ mốc 2. Đẩy một hệ lên tối đa 6 quân còn mở khoá thành tích "Đồng Lòng Tuyệt Đối".
+40 quân trong game chia thành **8 hệ phái**: bốn nghề (Hiệp Sĩ, Pháp Sư, Xạ Thủ, Sát Thủ) và bốn nguồn gốc (Rừng Xanh, Băng Giá, Hỏa Diệm, Lôi Điện). Mỗi quân có một nghề và một nguồn gốc, nên một quân góp vào hai hệ cùng lúc. Hệ kích hoạt ở mốc **2, 4 và 6 quân khác nhau**, quân trùng chỉ tính một. Sai lầm số 5 thấy rất rõ ở đây: hai hệ mốc 4 thường mạnh hơn bốn hệ mốc 2.
 
 ### Xếp quân trên bàn
 

@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\DB;
  * Trao huy hiệu toàn site theo tiêu chí trong badges.criteria:
  *   {"type":"games_played","value":5}   chơi N game khác nhau
  *   {"type":"level","value":10}          đạt cấp N
- *   {"type":"achievements","value":10}   mở N thành tích
  *   {"type":"weekly_top","value":1}      top 1 bảng tuần (trao bởi lệnh leaderboard:award-weekly)
  */
 class BadgeService
@@ -58,7 +57,6 @@ class BadgeService
         return match ($type) {
             'games_played' => $user->gameStats()->count(),
             'level' => (int) $user->level,
-            'achievements' => $user->achievements()->count(),
             default => 0,
         };
     }

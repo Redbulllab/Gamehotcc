@@ -37,7 +37,6 @@ class WGSDK {
         this.user = null;
         this.locale = (navigator.language || 'vi').slice(0, 2);
         this.game = null;
-        this.unlocked = new Set();
 
         this._seq = 0;
         this._pending = new Map();
@@ -69,7 +68,6 @@ class WGSDK {
                     this.user = data.user || null;
                     this.locale = data.locale || this.locale;
                     this.game = data.game || null;
-                    (data.achievements || []).forEach((k) => this.unlocked.add(k));
                 } catch (err) {
                     console.warn('[WG] Không kết nối được website, chuyển sang local mode:', err.message);
                     this.mode = 'local';
@@ -84,7 +82,7 @@ class WGSDK {
         return this._initPromise;
     }
 
-    /** Người chơi đã đăng nhập chưa (khách: điểm/thành tích không được ghi nhận) */
+    /** Người chơi đã đăng nhập chưa (khách: điểm không được ghi nhận) */
     get isLoggedIn() {
         return !!this.user;
     }
@@ -105,7 +103,7 @@ class WGSDK {
         return this._call('gameplayStop');
     }
 
-    // ---------------------------------------------------------------- Điểm & thành tích
+    // ---------------------------------------------------------------- Điểm
 
     /**
      * Gửi điểm lên bảng xếp hạng. Số nguyên >= 0 (game tính thời gian: mili giây).
@@ -119,22 +117,14 @@ class WGSDK {
         return this._call('submitScore', { score: Math.floor(score), meta: meta || null });
     }
 
-    /**
-     * Mở khóa thành tích theo key đã khai báo trong trang quản trị (ví dụ 'first_win').
-     * Gọi lại nhiều lần không sao – chỉ ghi nhận lần đầu.
-     * @returns {Promise<{unlocked: boolean, already: boolean, achievement?: object, reason?: string}>}
-     */
-    async unlockAchievement(key) {
-        if (typeof key !== 'string' || !key) throw new WGError('invalid_key', 'key phải là chuỗi');
-        if (this.unlocked.has(key)) return { unlocked: false, already: true };
-        const res = await this._call('unlockAchievement', { key });
-        if (res.unlocked || res.already) this.unlocked.add(key);
-        return res;
+    /** @deprecated Website đã bỏ thành tích. Giữ để game cũ gọi không lỗi; không làm gì. */
+    async unlockAchievement() {
+        return { unlocked: false, already: false, reason: 'removed' };
     }
 
-    /** Thành tích đã mở khóa (đồng bộ từ website khi init) */
-    hasAchievement(key) {
-        return this.unlocked.has(key);
+    /** @deprecated Luôn false (website đã bỏ thành tích). */
+    hasAchievement() {
+        return false;
     }
 
     // ---------------------------------------------------------------- Lưu tiến trình
@@ -322,13 +312,6 @@ class WGSDK {
                 if (isBest) this._localSet('best', payload.score);
                 console.info('[WG local] submitScore', payload.score, isBest ? '(kỷ lục mới)' : '');
                 return { accepted: true, best: isBest ? payload.score : best, is_best: isBest, local: true };
-            }
-            case 'unlockAchievement': {
-                const list = this._localGet('achievements') || [];
-                const already = list.includes(payload.key);
-                if (!already) this._localSet('achievements', [...list, payload.key]);
-                console.info('[WG local] unlockAchievement', payload.key, already ? '(đã có)' : '');
-                return { unlocked: !already, already, local: true };
             }
             case 'saveProgress':
                 this._localSet('save:' + payload.slot, payload.data);

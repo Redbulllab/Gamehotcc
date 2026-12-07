@@ -88,7 +88,7 @@ Nói thật để bạn khỏi mất công: [Kho Hoang](game:kho-hoang) là game
 Bạn có thể chơi mọi game mà không cần đăng ký. Nhưng có tài khoản miễn phí thì sướng hơn nhiều:
 
 - **Tiến trình lưu theo tài khoản**, chơi dở trên máy tính rồi chơi tiếp trên điện thoại. Lăn Bi Mê Cung và Cờ Caro Online đều lưu tiến trình theo cách này.
-- **Nhận XP và huy hiệu** khi chơi, cộng thêm thành tích riêng trong nhiều game.
+- **Nhận XP và huy hiệu** khi chơi.
 - **Ghi tên lên [bảng xếp hạng](page:leaderboard)**, từ thắng ít cơ nhất trong Bida 8 Bi tới đi xa nhất trong Drift Ngoằn Ngoèo.
 
 Đăng ký chưa tới một phút, và tất nhiên cũng không phải tải gì.

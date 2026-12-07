@@ -80,7 +80,6 @@ class PlayController extends Controller
                 'name' => $game->name,
                 'leaderboard' => $game->leaderboard_enabled,
             ],
-            'achievements' => $user ? $this->play->unlockedKeys($user, $game->id) : [],
             'heartbeat_seconds' => (int) config('worldgame.anticheat.heartbeat_seconds'),
         ]);
     }
@@ -121,25 +120,6 @@ class PlayController extends Controller
         unset($result['flagged']);
         if ($flagged && config('app.debug')) {
             $result['debug_flag'] = $flagged;
-        }
-
-        return response()->json($result);
-    }
-
-    public function achievement(Request $request): JsonResponse
-    {
-        $data = $request->validate(['key' => ['required', 'string', 'max:60']]);
-        $session = $this->session($request);
-
-        $key = "achievement:{$session->user_id}";
-        if (RateLimiter::tooManyAttempts($key, (int) config('worldgame.anticheat.achievement_rate_per_minute'))) {
-            return $this->error('rate_limited', 'Quá nhiều yêu cầu.', 429);
-        }
-        RateLimiter::hit($key, 60);
-
-        $result = $this->play->unlockAchievement($session, $request->user(), $data['key']);
-        if (($result['error'] ?? null) === 'unknown_achievement') {
-            return $this->error('unknown_achievement', "Không có thành tích '{$data['key']}' cho game này.", 404);
         }
 
         return response()->json($result);

@@ -8,7 +8,7 @@ use RuntimeException;
 /**
  * Token phiên chơi ký HMAC-SHA256:  base64url("sid|gid|uid|exp") . "." . base64url(hmac)
  *
- * Gắn mọi lệnh SDK (điểm, thành tích, lưu) với đúng 1 phiên / 1 game / 1 người chơi,
+ * Gắn mọi lệnh SDK (điểm, lưu tiến trình) với đúng 1 phiên / 1 game / 1 người chơi,
  * không làm giả hay dùng lại cho game khác được. Không thay thế cookie đăng nhập.
  */
 class SessionToken

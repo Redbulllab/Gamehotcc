@@ -1,6 +1,6 @@
 # WG SDK v1 – Hướng dẫn tích hợp game
 
-WG SDK là thư viện JavaScript nhỏ (~2 KB gzip) giúp game HTML5 giao tiếp với website **Thế giới game**: nhận thông tin người chơi, gửi điểm, mở khóa thành tích, lưu tiến trình và hiện quảng cáo xen giữa.
+WG SDK là thư viện JavaScript nhỏ (~2 KB gzip) giúp game HTML5 giao tiếp với website **Thế giới game**: nhận thông tin người chơi, gửi điểm, lưu tiến trình và hiện quảng cáo xen giữa.
 
 - [1. Cài đặt](#1-cài-đặt)
 - [2. Vòng đời bắt buộc](#2-vòng-đời-bắt-buộc)
@@ -43,7 +43,7 @@ Game **không** gọi API trực tiếp và không bao giờ thấy cookie/token
 
 | Thời điểm | Gọi | Vì sao |
 |-----------|-----|--------|
-| Game vừa tải xong (màn hình loading/menu) | `await WG.init()` | Lấy thông tin người chơi, ngôn ngữ, thành tích đã có |
+| Game vừa tải xong (màn hình loading/menu) | `await WG.init()` | Lấy thông tin người chơi, ngôn ngữ |
 | Người chơi **bắt đầu điều khiển** (vào màn, hết pause) | `WG.gameplayStart()` | Máy chủ bắt đầu đếm thời gian chơi thực |
 | Gameplay **dừng** (thua, qua màn, mở menu, pause) | `WG.gameplayStop()` | Dừng đếm; website chỉ chiếu quảng cáo khi gameplay dừng |
 | Kết thúc ván | `WG.submitScore(điểm)` | Ghi điểm lên bảng xếp hạng |
@@ -98,17 +98,9 @@ const r = await WG.submitScore(1200);
 
 Giới hạn: 10 lần/phút/người chơi/game.
 
-### `WG.unlockAchievement(key) → Promise<AchievementResult>`
+### `WG.unlockAchievement(key)` / `WG.hasAchievement(key)` – đã bỏ
 
-`key` khai báo trong trang quản trị cho từng game (ví dụ `first_win`). Gọi lại nhiều lần không sao – chỉ lần đầu được cộng XP. Website tự hiện thông báo 🏅 và cập nhật danh sách thành tích trên trang.
-
-```js
-await WG.unlockAchievement('first_win');
-// { unlocked: true, already: false, achievement: { key, name, description, xp } }
-WG.hasAchievement('first_win'); // true – đồng bộ sẵn từ init()
-```
-
-Khách: `{ unlocked: false, reason: 'login_required' }`. Key không tồn tại: Promise bị reject với `code = 'unknown_achievement'`.
+Website không còn tính năng thành tích. Hai hàm này chỉ giữ lại để game cũ gọi không bị lỗi: `unlockAchievement()` luôn trả `{ unlocked: false, already: false, reason: 'removed' }`, `hasAchievement()` luôn trả `false`. Game mới không cần gọi.
 
 ### `WG.saveProgress(data, { slot }?)` / `WG.loadProgress({ slot }?)`
 
@@ -177,7 +169,6 @@ Promise bị reject với `WGError { code, message, data }`:
 |--------|-|
 | `timeout` | Website không phản hồi |
 | `invalid_score`, `invalid_key`, `invalid_data`, `too_large` | Tham số sai (kiểm tra phía SDK) |
-| `unknown_achievement` | Key thành tích chưa khai báo |
 | `rate_limited` | Gọi quá nhiều |
 | `storage_full` | Khách: trình duyệt hết dung lượng |
 
@@ -255,8 +246,6 @@ export class PlayScene extends Phaser.Scene {
 
     async levelComplete() {
         WG.gameplayStop();
-        WG.unlockAchievement('first_win');        // không cần await
-        if (this.score >= 10000) WG.unlockAchievement('high_scorer');
 
         const save = this.registry.get('save');
         save.level = this.level + 1;
@@ -322,7 +311,6 @@ async function finishRace() {
     const timeMs = Math.round(performance.now() - raceStart);
     // Game đua thời gian: cấu hình score_sort = asc, score_format = time_ms trong trang quản trị
     await WG.submitScore(timeMs, { track: save.track });
-    if (timeMs < 60000) WG.unlockAchievement('under_a_minute');
 
     save.bestMs = save.bestMs ? Math.min(save.bestMs, timeMs) : timeMs;
     WG.saveProgress(save);
@@ -352,7 +340,7 @@ Lưu ý Three.js:
 ## 6. Phát triển & thử nghiệm
 
 **Chạy game độc lập** (Vite dev server, mở file trực tiếp…): SDK không thấy website nên tự chuyển sang **local mode** sau tối đa 3 giây:
-- `user = null`, điểm/thành tích/tiến trình lưu trong `localStorage`, in log `[WG local]` ra console.
+- `user = null`, điểm/tiến trình lưu trong `localStorage`, in log `[WG local]` ra console.
 - Để `<script src="/sdk/wg-sdk.v1.js">` hoạt động khi dev, tải SDK về thư mục `public/sdk/` của dự án game:
   ```bash
   mkdir -p public/sdk && curl -o public/sdk/wg-sdk.v1.js https://gamehot.cc/sdk/wg-sdk.v1.js

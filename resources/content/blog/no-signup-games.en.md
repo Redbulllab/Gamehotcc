@@ -37,7 +37,7 @@ We checked how the site really behaves, so here is the plain version.
 **What needs a free account:**
 
 - Putting your scores on the leaderboards. As a guest you can still play for a high score, but the game will tell you to log in if you want it saved to the board.
-- Unlocking site achievements, earning XP, levelling up and collecting badges.
+- Earning XP, levelling up and collecting badges.
 - Saving progress to an account so it follows you to other devices.
 - Adding games to favourites, rating games and posting comments (comments also need a confirmed email).
 
@@ -100,7 +100,7 @@ Playing as a guest is genuinely fine for most people. A free account makes a rea
 - **You play on more than one device.** Guest saves live in one browser. With an account, progress is saved to your account, so you can start on a laptop and continue on your phone.
 - **You might clear your browser.** Clearing site data, or playing in a private window, wipes a guest's saves. Account saves are not affected.
 - **You want your name on the board.** Only logged-in players' scores go onto the [leaderboards](page:leaderboard), from the longest distance in Zigzag Drift to many other games.
-- **You like collecting things.** Logged-in players earn XP for active play and for unlocking achievements, level up, and collect badges. Your public profile shows your badges, favourite games and recently played games.
+- **You like collecting things.** Logged-in players earn XP for active play, level up, and collect badges. Your public profile shows your badges, favourite games and recently played games.
 - **You want to take part.** Favourites, star ratings and comments all need an account.
 
 A nice detail: if you've been playing as a guest and then log in on the same browser, your guest save for a game is copied to your account, as long as your account doesn't already have a save for that game. So you don't lose the levels you cleared before signing up.

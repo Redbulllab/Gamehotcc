@@ -22,7 +22,7 @@ class GameController extends Controller
             || ($request->user()?->isAdmin() && ($game->current_version_id || $game->embed_url));
         abort_unless($canView, 404);
 
-        $game->load(['categories', 'tags', 'screenshots', 'achievements', 'currentVersion']);
+        $game->load(['categories', 'tags', 'screenshots', 'currentVersion']);
 
         $user = $request->user();
 
@@ -43,7 +43,6 @@ class GameController extends Controller
                 ->latest()->limit(30)->get(),
             'isFavorite' => $user ? $user->favoriteGames()->whereKey($game->id)->exists() : false,
             'myRating' => $user ? (int) Rating::where('user_id', $user->id)->where('game_id', $game->id)->value('stars') : 0,
-            'unlockedKeys' => $user ? $user->achievements()->where('achievements.game_id', $game->id)->pluck('key')->all() : [],
         ]);
     }
 

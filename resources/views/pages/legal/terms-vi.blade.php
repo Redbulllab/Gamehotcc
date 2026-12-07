@@ -20,7 +20,7 @@
     </ul>
 
     <h2>3. Chơi công bằng</h2>
-    <p>Nghiêm cấm gian lận điểm số hoặc thành tích: can thiệp mã game, gửi dữ liệu giả, dùng công cụ tự động, khai thác lỗi. Chúng tôi có quyền gỡ điểm, thu hồi thành tích, huy hiệu, XP và <strong>khóa tài khoản</strong> vi phạm mà không cần báo trước.</p>
+    <p>Nghiêm cấm gian lận điểm số: can thiệp mã game, gửi dữ liệu giả, dùng công cụ tự động, khai thác lỗi. Chúng tôi có quyền gỡ điểm, thu hồi huy hiệu, XP và <strong>khóa tài khoản</strong> vi phạm mà không cần báo trước.</p>
 
     <h2>4. Nội dung người dùng</h2>
     <ul>

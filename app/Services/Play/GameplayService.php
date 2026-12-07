@@ -4,7 +4,6 @@ namespace App\Services\Play;
 
 use App\Enums\ScoreSort;
 use App\Enums\ScoreStatus;
-use App\Models\Achievement;
 use App\Models\Game;
 use App\Models\GameSave;
 use App\Models\GameSession;
@@ -174,51 +173,6 @@ class GameplayService
         }
 
         return $result;
-    }
-
-    // ------------------------------------------------------------------ Thành tích
-
-    /**
-     * @return array{unlocked:bool, already:bool, achievement:?array, xp?:array}
-     */
-    public function unlockAchievement(GameSession $session, User $user, string $key): array
-    {
-        $achievement = Achievement::where('game_id', $session->game_id)->where('key', $key)->first();
-        if (! $achievement) {
-            return ['unlocked' => false, 'already' => false, 'achievement' => null, 'error' => 'unknown_achievement'];
-        }
-
-        $inserted = DB::table('user_achievements')->insertOrIgnore([
-            'user_id' => $user->id,
-            'achievement_id' => $achievement->id,
-            'game_session_id' => $session->id,
-            'unlocked_at' => now(),
-        ]);
-
-        $payload = [
-            'key' => $achievement->key,
-            'name' => $achievement->name,
-            'description' => $achievement->description,
-            'xp' => $achievement->xp_reward,
-        ];
-
-        if (! $inserted) {
-            return ['unlocked' => false, 'already' => true, 'achievement' => $payload];
-        }
-
-        $achievement->increment('unlocked_count');
-        $xp = $this->xp->award($user, $achievement->xp_reward, 'achievement', $achievement);
-        $badges = $this->badges->evaluate($user, ['achievements']);
-
-        return ['unlocked' => true, 'already' => false, 'achievement' => $payload, 'xp' => array_merge($xp, [
-            'badges' => array_merge($xp['badges'] ?? [], $badges->map(fn ($b) => $b->name)->all()),
-        ])];
-    }
-
-    /** @return list<string> key các thành tích người chơi đã có trong game */
-    public function unlockedKeys(User $user, int $gameId): array
-    {
-        return $user->achievements()->where('achievements.game_id', $gameId)->pluck('key')->all();
     }
 
     // ------------------------------------------------------------------ Lưu tiến trình

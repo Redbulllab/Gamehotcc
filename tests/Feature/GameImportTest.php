@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 use ZipArchive;
 
-/** "Thêm game từ ZIP": wg-game.json tự điền form, tạo game + thành tích + tag + ảnh + phiên bản */
+/** "Thêm game từ ZIP": wg-game.json tự điền form, tạo game + tag + ảnh + phiên bản */
 class GameImportTest extends TestCase
 {
     use RefreshDatabase;
@@ -112,10 +112,10 @@ class GameImportTest extends TestCase
         $this->assertSame([16, 9], [$m['aspect_width'], $m['aspect_height']]);
         $this->assertSame('landscape', $m['orientation']);
         $this->assertSame(150, $m['leaderboard']['max_per_second']);
-        $this->assertSame(['first_blood', 'boss_kill'], array_column($m['achievements'], 'key'));
         $this->assertSame('Góc nhìn trên', $m['tags'][2]['vi']);
-        // Key sai bị bỏ qua + có cảnh báo
-        $this->assertCount(1, array_filter($warnings, fn ($w) => str_contains($w, 'thành tích #3')));
+        // Game cũ còn khai báo "achievements" => bỏ qua, không cảnh báo
+        $this->assertArrayNotHasKey('achievements', $m);
+        $this->assertEmpty(array_filter($warnings, fn ($w) => str_contains($w, 'thành tích')));
     }
 
     public function test_upload_prefills_form_then_store_creates_everything(): void
@@ -128,7 +128,7 @@ class GameImportTest extends TestCase
         $this->assertStringContainsString('import=', $createUrl);
         $token = explode('import=', $createUrl)[1];
 
-        // Form đã điền sẵn + cảnh báo danh mục lạ + tag mới + thành tích
+        // Form đã điền sẵn + cảnh báo danh mục lạ + tag mới
         $this->get($createUrl)->assertOk()
             ->assertSee('value="Đêm Zombie"', false)
             ->assertSee('value="dem-zombie"', false)
@@ -150,7 +150,7 @@ class GameImportTest extends TestCase
             'status' => 'draft', 'orientation' => 'landscape', 'aspect_width' => 16, 'aspect_height' => 9,
             'is_mobile_friendly' => 1, 'leaderboard_enabled' => 1, 'score_sort' => 'desc', 'score_format' => 'number',
             'score_min_seconds' => 20, 'score_max_per_second' => 150,
-            'import_achievements' => 1, 'import_new_tags' => ['zombie', 'top-down'],
+            'import_new_tags' => ['zombie', 'top-down'],
             'import_thumbnail' => 1, 'import_screenshots' => 1, 'publish_when_ready' => 1,
         ])->assertRedirect();
 
@@ -161,8 +161,6 @@ class GameImportTest extends TestCase
         $this->assertSame(VersionStatus::Ready, $game->currentVersion->status);
         $this->assertSame('0.1.0', $game->currentVersion->label);
         Storage::disk('games')->assertExists($game->currentVersion->path.'/index.html');
-        $this->assertEqualsCanonicalizing(['first_blood', 'boss_kill'], $game->achievements()->pluck('key')->all());
-        $this->assertSame(50, $game->achievements()->where('key', 'boss_kill')->value('xp_reward'));
         $this->assertEqualsCanonicalizing(['touch', 'zombie', 'top-down'], $game->tags()->pluck('slug')->all());
         $this->assertNotNull($game->thumbnail_path);
         Storage::disk('public')->assertExists($game->thumbnail_path);
@@ -183,13 +181,12 @@ class GameImportTest extends TestCase
             'import_token' => $token, 'name_vi' => 'Đêm Zombie', 'slug' => 'dem-zombie',
             'categories' => [$action], 'primary_category' => $action, 'status' => 'draft', 'orientation' => 'landscape',
             'aspect_width' => 16, 'aspect_height' => 9, 'score_sort' => 'desc', 'score_format' => 'number', 'score_min_seconds' => 20,
-            'import_thumbnail' => 0, 'import_screenshots' => 0, // không tick, không xuất bản, không tạo thành tích
+            'import_thumbnail' => 0, 'import_screenshots' => 0, // không tick, không xuất bản
         ])->assertRedirect();
 
         $game = Game::where('slug', 'dem-zombie')->firstOrFail();
         $this->assertSame(GameStatus::Draft, $game->status);
         $this->assertNotNull($game->current_version_id); // vẫn tự kích hoạt
-        $this->assertSame(0, $game->achievements()->count());
         $this->assertNull($game->thumbnail_path);
         $this->assertSame(0, $game->screenshots()->count());
         $this->assertSame(0, Tag::where('slug', 'zombie')->count());
@@ -209,20 +206,6 @@ class GameImportTest extends TestCase
             ->assertSessionHas('error', fn ($m) => str_contains($m, 'không phải JSON hợp lệ'));
 
         $this->assertSame([], Storage::disk('local')->allFiles('game-imports'));
-    }
-
-    public function test_new_version_upload_adds_only_new_achievements(): void
-    {
-        $admin = $this->admin();
-        $game = Game::factory()->create();
-        $game->achievements()->create(['key' => 'first_blood', 'name' => ['vi' => 'Tên cũ'], 'xp_reward' => 5]);
-
-        $this->actingAs($admin)
-            ->post(route('admin.games.versions.store', $game->id), ['package' => $this->zip($this->manifest())])
-            ->assertSessionHas('success', fn ($m) => str_contains($m, 'boss_kill') && ! str_contains($m, 'first_blood'));
-
-        $this->assertSame('Tên cũ', $game->achievements()->where('key', 'first_blood')->first()->getTranslation('name', 'vi'));
-        $this->assertSame(2, $game->achievements()->count());
     }
 
     public function test_new_version_upload_without_sync_keeps_game_info(): void
@@ -246,7 +229,6 @@ class GameImportTest extends TestCase
             'slug' => 'giu-slug', 'name' => ['vi' => 'Tên cũ', 'en' => 'Old name'],
             'aspect_width' => 4, 'aspect_height' => 3, 'is_mobile_friendly' => false, 'score_sort' => 'asc',
         ]);
-        $game->achievements()->create(['key' => 'first_blood', 'name' => ['vi' => 'Tên cũ'], 'xp_reward' => 5, 'is_secret' => true]);
         $game->tags()->attach(Tag::create(['slug' => 'cu', 'name' => ['vi' => 'Cũ']]));
         $manifest = $this->manifest(['name' => ['en' => null]]); // chỉ có tiếng Việt => giữ tên tiếng Anh cũ
 
@@ -269,12 +251,6 @@ class GameImportTest extends TestCase
         $this->assertNotNull($game->thumbnail_path);
         Storage::disk('public')->assertExists($game->thumbnail_path);
         $this->assertSame(1, $game->screenshots()->count());
-
-        $first = $game->achievements()->where('key', 'first_blood')->first();
-        $this->assertSame('Giọt máu đầu tiên', $first->getTranslation('name', 'vi'));
-        $this->assertSame(10, $first->xp_reward);
-        $this->assertTrue($first->is_secret, 'File không khai báo "secret" => giữ nguyên');
-        $this->assertSame(2, $game->achievements()->count());
     }
 
     public function test_duplicate_zip_with_sync_changes_nothing(): void

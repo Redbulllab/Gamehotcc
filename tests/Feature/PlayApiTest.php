@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use App\Enums\ScoreStatus;
-use App\Models\Achievement;
 use App\Models\Game;
 use App\Models\GameSession;
 use App\Models\GameVersion;
@@ -96,16 +95,14 @@ class PlayApiTest extends TestCase
         $this->postJson(route('play.start'), ['game_id' => $game->id, 'locale' => 'xx'])->assertUnprocessable();
     }
 
-    public function test_logged_in_session_returns_user_and_unlocked_achievements(): void
+    public function test_logged_in_session_returns_user(): void
     {
         $game = $this->game();
         $user = User::factory()->create();
-        $a = Achievement::create(['game_id' => $game->id, 'key' => 'first_win', 'name' => ['vi' => 'A', 'en' => 'A']]);
-        $user->achievements()->attach($a->id, ['unlocked_at' => now()]);
 
         $this->actingAs($user)->postJson(route('play.start'), ['game_id' => $game->id])->assertOk()
             ->assertJsonPath('user.id', $user->id)
-            ->assertJsonPath('achievements', ['first_win']);
+            ->assertJsonMissingPath('achievements');
 
         $this->assertDatabaseHas('user_game_stats', ['user_id' => $user->id, 'game_id' => $game->id, 'plays_count' => 1]);
     }
@@ -135,7 +132,7 @@ class PlayApiTest extends TestCase
         $this->postJson(route('play.heartbeat'), ['token' => $token, 'state' => 'start'])->assertJsonPath('active_seconds', 50);
     }
 
-    /** Người dùng đã nhận XP đăng nhập hôm nay => chỉ đo XP của chơi game / thành tích */
+    /** Người dùng đã nhận XP đăng nhập hôm nay => chỉ đo XP của chơi game */
     private function userClaimedToday(): User
     {
         return User::factory()->create(['last_daily_xp_on' => now(config('worldgame.leaderboard.timezone'))->toDateString()]);
@@ -253,28 +250,6 @@ class PlayApiTest extends TestCase
         $user->forceFill(['banned_at' => now()])->save();
 
         $this->postJson(route('play.score'), ['token' => $token, 'score' => 10])->assertForbidden();
-    }
-
-    // ---------------------------------------------------------------- Thành tích
-
-    public function test_achievement_unlock_is_idempotent_and_awards_xp(): void
-    {
-        $user = $this->userClaimedToday();
-        $game = $this->game();
-        Achievement::create(['game_id' => $game->id, 'key' => 'pro', 'name' => ['vi' => 'Cao thủ', 'en' => 'Pro'], 'xp_reward' => 150]);
-        $token = $this->start($game, $user);
-
-        $this->postJson(route('play.achievement'), ['token' => $token, 'key' => 'pro'])->assertOk()
-            ->assertJson(['unlocked' => true, 'already' => false, 'achievement' => ['key' => 'pro', 'xp' => 150]])
-            ->assertJsonPath('xp.level_up', true);
-        $this->postJson(route('play.achievement'), ['token' => $token, 'key' => 'pro'])->assertOk()
-            ->assertJson(['unlocked' => false, 'already' => true]);
-        $this->postJson(route('play.achievement'), ['token' => $token, 'key' => 'khong-co'])->assertNotFound();
-
-        $user->refresh();
-        $this->assertSame(150, $user->xp);
-        $this->assertSame(2, $user->level);
-        $this->assertSame(1, Achievement::first()->unlocked_count);
     }
 
     // ---------------------------------------------------------------- Lưu tiến trình

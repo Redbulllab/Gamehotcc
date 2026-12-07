@@ -48,4 +48,4 @@ All five puzzle games work on mobile with touch controls. Marble Maze Quest can 
 No. You can replay any level as often as you like, with no lives and no waiting.
 
 ### Is my progress saved?
-Yes. Chess saves your current game automatically, and with a free account games like Marble Maze Quest and Gomoku Five keep your progress, achievements and leaderboard scores.
+Yes. Chess saves your current game automatically, and with a free account games like Marble Maze Quest and Gomoku Five keep your progress and leaderboard scores.

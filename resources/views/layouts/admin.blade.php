@@ -19,7 +19,7 @@
     ];
 @endphp
 <!DOCTYPE html>
-<html lang="vi" data-theme="light">
+<html lang="vi">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -55,7 +55,7 @@
                         <li class="px-3 pt-4 pb-2 text-xs font-bold tracking-wide text-slate-500">{{ ['admin.dashboard'=>'Điều hành', 'admin.games.index'=>'Nội dung game', 'admin.users.index'=>'Cộng đồng'][$route] }}</li>
                     @endif
                     <li>
-                        <a href="{{ route($route) }}" @if ($active) aria-current="page" @endif class="flex items-center gap-3 rounded-lg px-3 py-2.5 {{ $active ? 'bg-brand-50 font-semibold text-brand-600' : 'text-slate-300 hover:bg-ink-900' }}">
+                        <a href="{{ route($route) }}" @if ($active) aria-current="page" @endif class="flex items-center gap-3 rounded-lg px-3 py-2.5 {{ $active ? 'bg-white/10 font-semibold text-white' : 'text-slate-300 hover:bg-ink-900' }}">
                             <span aria-hidden="true" class="size-1.5 rounded-full {{ $active ? 'bg-brand-500' : 'bg-slate-600' }}"></span>
                             {{ $label }}
                             @if ($badge)<span class="ml-auto rounded-full bg-amber-500/15 px-2 text-xs font-bold text-amber-300">{{ $badge }}</span>@endif

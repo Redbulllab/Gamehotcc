@@ -103,10 +103,10 @@ SDK submitScore(n) ─► host ─► POST /api/play/scores {token, score}
 ```
 app/
   Enums/                    Trạng thái, hướng màn hình, loại điểm... (backed enum)
-  Models/                   Eloquent models (21 model)
+  Models/                   Eloquent models
   Http/Controllers/
     Web/                    Trang người chơi (SSR)
-    Api/                    API mà host bridge gọi (session, score, save, achievement)
+    Api/                    API mà host bridge gọi (session, score, save)
     Admin/                  Trang quản trị
     Auth/                   Email + Google (Socialite)
     GameHost/               Phục vụ file game khi chạy local (production dùng Nginx/CDN)
@@ -133,7 +133,6 @@ erDiagram
     users ||--o{ game_sessions : plays
     users ||--o{ scores : submits
     users ||--o{ game_saves : saves
-    users ||--o{ user_achievements : unlocks
     users ||--o{ user_game_stats : has
     users ||--o{ user_badges : earns
     users ||--o{ favorites : likes
@@ -146,14 +145,12 @@ erDiagram
     games ||--o{ game_screenshots : has
     games }o--o{ categories : category_game
     games }o--o{ tags : game_tag
-    games ||--o{ achievements : defines
     games ||--o{ game_sessions : ""
     games ||--o{ scores : ""
     games ||--o{ comments : ""
     games ||--o{ game_reports : ""
     games ||--o{ game_daily_stats : ""
 
-    achievements ||--o{ user_achievements : ""
     badges ||--o{ user_badges : ""
     game_sessions ||--o{ scores : ""
 ```
@@ -170,7 +167,6 @@ erDiagram
 | Chơi game | `game_sessions` | Khóa chính ULID, `active_seconds` do server tính, `guest_id` cho khách |
 | | `scores` | Mọi lần nộp điểm; `status` valid/flagged/removed |
 | | `game_saves` | Tiến trình theo (user, game, slot) + `revision` |
-| | `achievements`, `user_achievements` | `key` là ID mà game gọi trong SDK |
 | | `user_game_stats` | Lịch sử chơi, điểm cao nhất, dữ liệu retention |
 | | `badges`, `user_badges`, `xp_transactions` | Huy hiệu toàn site và sổ cái XP |
 | Cộng đồng | `favorites`, `ratings`, `comments` (kiểm duyệt, trả lời 1 cấp) | |
@@ -222,10 +218,10 @@ Hướng dẫn dành cho người viết game: [docs/SDK.md](SDK.md).
 |-----------|---------|
 | `sdk/src/wg-sdk.js` → `public/sdk/wg-sdk.v1.js` | SDK (IIFE, `window.WG`), build bằng `npm run build:sdk`; phục vụ trên tên miền game tại `/sdk/` |
 | `resources/js/game-host.js` | Host bridge ở trang chơi: kiểm tra `origin` + `source`, gọi API, heartbeat, pause khi ẩn tab, sendBeacon khi đóng trang, bản lưu khách + đồng bộ khi đăng nhập, quảng cáo xen giữa |
-| `Api/PlayController` | `POST /api/play/{sessions,heartbeat,scores,achievements,saves,saves/load}` – cookie phiên + CSRF, lỗi dạng `{"error": "<mã>"}` |
+| `Api/PlayController` | `POST /api/play/{sessions,heartbeat,scores,saves,saves/load}` – cookie phiên + CSRF, lỗi dạng `{"error": "<mã>"}` |
 | `AntiCheat/SessionToken` | Token HMAC-SHA256 `sid|gid|uid|exp`, TTL 6 giờ |
 | `AntiCheat/ScoreValidator` | `too_short` (bỏ qua) / nghi vấn: vượt `score_max`, vượt `score_max_per_second × thời gian`, thời gian khai > thời gian thực |
-| `Play/GameplayService` | Phiên, heartbeat (đồng hồ server, trần 40s/lần), điểm, thành tích (idempotent), lưu (khóa lạc quan `revision`) |
+| `Play/GameplayService` | Phiên, heartbeat (đồng hồ server, trần 40s/lần), điểm, lưu (khóa lạc quan `revision`) |
 | `Progression/XpService` | XP nguyên tử + sổ cái `xp_transactions`; XP chơi 1 lần/phiên ≥ 60s, trần 100/ngày |
 | `tests/js/sdk-bridge.test.mjs` | Test giao thức SDK ↔ host (`npm run test:js`) |
 
@@ -239,7 +235,7 @@ Hướng dẫn dành cho người viết game: [docs/SDK.md](SDK.md).
 | Hồ sơ `/u/{username}` | Cấp độ + thanh XP, huy hiệu, thống kê, lịch sử chơi, game yêu thích |
 | Tài khoản `/tai-khoan` | Sửa hồ sơ, avatar (GD: cắt vuông 256px WebP, xóa metadata), đổi/đặt mật khẩu, xóa tài khoản |
 | XP đăng nhập mỗi ngày | Middleware `AwardDailyLogin`, cập nhật có điều kiện để không cộng trùng |
-| Huy hiệu | `BadgeService` (games_played, level, achievements) + lệnh `leaderboard:award-weekly` (weekly_top, lịch thứ Hai 00:05) |
+| Huy hiệu | `BadgeService` (games_played, level) + lệnh `leaderboard:award-weekly` (weekly_top, lịch thứ Hai 00:05) |
 | BXH | `LeaderboardService`, trang `/bang-xep-hang` (XP + top tuần từng game), `/bang-xep-hang/{game}?period=day|week|all`, JSON cho khung trên trang chơi; `php artisan leaderboard:rebuild` |
 | Bình luận | Trả lời 1 cấp, 3 bình luận/phút; tự duyệt trừ khi có link hoặc tài khoản < 24 giờ (=> chờ duyệt, Giai đoạn 6) |
 | Ngôn ngữ | `lang/vi/*.php` (validation, auth, passwords), `vi.json` cho email; trang không có tiền tố dùng ngôn ngữ xem gần nhất (`UseSessionLocale`) |
@@ -248,7 +244,7 @@ Test cần Redis đang chạy (dùng DB 15, tự xóa trước mỗi test).
 
 ## 10. Quản trị, thống kê, SEO, quảng cáo (Giai đoạn 6)
 
-**Trang quản trị** `/admin`: tổng quan (KPI hôm nay, việc cần xử lý, biểu đồ 30 ngày), thống kê theo game, CRUD game (song ngữ, danh mục chính, tag, thumbnail 640×480 & ảnh chụp WebP, cấu hình chống gian lận), phiên bản, thành tích, danh mục & tag, điểm số (duyệt/gỡ điểm nghi vấn → dựng lại BXH), người dùng (khóa/mở khóa → gỡ khỏi BXH), duyệt bình luận, báo lỗi game, tin nhắn liên hệ. Mọi thao tác ghi `admin_logs`.
+**Trang quản trị** `/admin`: tổng quan (KPI hôm nay, việc cần xử lý, biểu đồ 30 ngày), thống kê theo game, CRUD game (song ngữ, danh mục chính, tag, thumbnail 640×480 & ảnh chụp WebP, cấu hình chống gian lận), phiên bản, danh mục & tag, điểm số (duyệt/gỡ điểm nghi vấn → dựng lại BXH), người dùng (khóa/mở khóa → gỡ khỏi BXH), duyệt bình luận, báo lỗi game, tin nhắn liên hệ. Mọi thao tác ghi `admin_logs`.
 
 **Thống kê** – `StatsAggregator` + lệnh `stats:aggregate` (lịch 00:20 giờ VN): lượt chơi, người chơi duy nhất (tài khoản + khách), người mới/quay lại, thời gian chơi TB, retention D1/D7 của nhóm người mới. Chạy bù: `php artisan stats:aggregate --days=30`.
 
@@ -270,7 +266,7 @@ AdSense chỉ nạp sau khi người dùng chọn trên thông báo cookie; "Ch�
 1. ✅ Kiến trúc, cấu trúc thư mục, database
 2. ✅ Upload ZIP, lưu theo phiên bản, phục vụ game qua tên miền phụ + sandbox
 3. ✅ Trang chủ, danh mục, tag, tìm kiếm, trang chơi game (song ngữ)
-4. ✅ WG SDK + API phiên chơi, điểm, thành tích, lưu tiến trình + tài liệu tích hợp Phaser/Three.js
+4. ✅ WG SDK + API phiên chơi, điểm, lưu tiến trình + tài liệu tích hợp Phaser/Three.js
 5. ✅ Đăng ký/đăng nhập (email, Google), hồ sơ, BXH ngày/tuần/mọi thời đại, bình luận
 6. ✅ Admin, thống kê, SEO (sitemap, Schema.org), quảng cáo, trang pháp lý, cookie
 7. ✅ Kiểm thử, triển khai VPS (Nginx, SSL, tên miền game, Supervisor queue, cron) – xem [DEPLOY.md](DEPLOY.md)

@@ -20,7 +20,7 @@
     </ul>
 
     <h2>3. Fair play</h2>
-    <p>Cheating on scores or achievements is prohibited: modifying game code, sending fake data, using bots or exploiting bugs. We may remove scores, revoke achievements, badges and XP, and <strong>suspend accounts</strong> without notice.</p>
+    <p>Cheating on scores is prohibited: modifying game code, sending fake data, using bots or exploiting bugs. We may remove scores, revoke badges and XP, and <strong>suspend accounts</strong> without notice.</p>
 
     <h2>4. User content</h2>
     <ul>

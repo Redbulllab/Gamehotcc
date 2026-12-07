@@ -19,7 +19,6 @@
                 'start' => route('play.start'),
                 'heartbeat' => route('play.heartbeat'),
                 'score' => route('play.score'),
-                'achievement' => route('play.achievement'),
                 'saveLoad' => route('play.saves.load'),
                 'saveStore' => route('play.saves.store'),
                 'mpTicket' => route('play.mp.ticket'),
@@ -34,8 +33,6 @@
                 'loginToSave' => __('Đăng nhập để lưu điểm lên bảng xếp hạng!'),
                 'loginToPlayOnline' => __('Đăng nhập để chơi online với người khác!'),
                 'newBest' => __('🎉 Kỷ lục mới!'),
-                'levelUp' => __('⬆️ Lên cấp :level!'),
-                'newBadge' => __('🏅 Huy hiệu mới: :name'),
             ],
         ],
     ];
@@ -47,9 +44,8 @@
     Host bridge (resources/js/game-host.js) nhận lệnh WG SDK qua postMessage.
 --}}
 <div x-data="gameFrame(@js($config))" {{ $attributes->class('w-full') }}>
-    {{-- theme-dark: khung chơi luôn tối kể cả khi trang ở giao diện sáng --}}
     <div x-ref="wrap"
-         class="theme-dark relative mx-auto aspect-(--game-ratio) w-full max-w-(--game-max-w) overflow-hidden rounded-xl bg-black"
+         class="relative mx-auto aspect-(--game-ratio) w-full max-w-(--game-max-w) overflow-hidden rounded-xl bg-black"
          {{-- "!" bắt buộc: class tĩnh relative/mx-auto/max-w… đứng sau trong CSS sẽ thắng fixed/inset nếu không có !important
               (lỗi cũ: chế độ phủ kín trên iPhone/Zalo không phủ được, khung vẫn nằm trong trang) --}}
          :class="(fullscreen || pseudo) && 'wg-fs fixed! inset-0! z-[60]! m-0! h-[100dvh]! w-full! aspect-auto! max-w-none! rounded-none!'"
@@ -122,11 +118,11 @@
             </div>
         </div>
 
-        {{-- Thông báo: thành tích, kỷ lục, nhắc đăng nhập --}}
+        {{-- Thông báo: kỷ lục, nhắc đăng nhập --}}
         <div class="pointer-events-none absolute top-3 right-3 z-40 flex w-64 max-w-[80%] flex-col gap-2" aria-live="polite">
             <template x-for="t in toasts" :key="t.id">
                 <div x-transition class="pointer-events-auto rounded-lg px-3 py-2 text-sm font-semibold shadow-xl backdrop-blur"
-                     :class="{ 'bg-amber-500/90 text-ink-900': t.type === 'achievement', 'bg-emerald-500/90 text-ink-900': t.type === 'success', 'bg-ink-800/95 text-slate-100': t.type === 'info' || t.type === 'login' }">
+                     :class="{ 'bg-emerald-500/90 text-ink-900': t.type === 'success', 'bg-ink-800/95 text-slate-100': t.type === 'info' || t.type === 'login' }">
                     <span x-text="t.text"></span>
                     <a x-show="t.type === 'login'" href="{{ route('login', ['redirect' => url()->current()]) }}" class="ml-1 underline">{{ __('Đăng nhập') }}</a>
                 </div>

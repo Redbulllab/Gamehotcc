@@ -23,13 +23,6 @@ export interface WGScoreResult {
     reason?: string;
 }
 
-export interface WGAchievementResult {
-    unlocked: boolean;
-    already: boolean;
-    achievement?: { key: string; name: string; description: string | null; xp: number };
-    reason?: string;
-}
-
 export type WGEvent = 'pause' | 'resume' | 'mute' | 'unmute';
 
 export interface WGError extends Error {
@@ -48,7 +41,9 @@ export interface WGSDK {
     gameplayStart(): Promise<void>;
     gameplayStop(): Promise<void>;
     submitScore(score: number, meta?: Record<string, unknown>): Promise<WGScoreResult>;
-    unlockAchievement(key: string): Promise<WGAchievementResult>;
+    /** @deprecated Website đã bỏ thành tích; luôn trả { unlocked: false, reason: 'removed' }. */
+    unlockAchievement(key: string): Promise<{ unlocked: false; already: false; reason: 'removed' }>;
+    /** @deprecated Luôn false. */
     hasAchievement(key: string): boolean;
     saveProgress(data: unknown, options?: { slot?: string }): Promise<{ revision: number | null }>;
     loadProgress<T = unknown>(options?: { slot?: string }): Promise<T | null>;

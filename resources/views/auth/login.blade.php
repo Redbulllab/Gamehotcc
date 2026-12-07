@@ -4,7 +4,7 @@
 @section('noindex', '1')
 
 @section('content')
-    <x-auth-card :title="__('Đăng nhập')" :subtitle="__('Lưu điểm, mở khóa thành tích và chơi tiếp trên mọi thiết bị.')">
+    <x-auth-card :title="__('Đăng nhập')" :subtitle="__('Lưu điểm, lên bảng xếp hạng và chơi tiếp trên mọi thiết bị.')">
         @if ($googleEnabled)
             @include('auth.partials.google-button')
         @endif

@@ -72,12 +72,6 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(UserGameStat::class);
     }
 
-    public function achievements(): BelongsToMany
-    {
-        return $this->belongsToMany(Achievement::class, 'user_achievements')
-            ->withPivot('unlocked_at', 'game_session_id');
-    }
-
     public function badges(): BelongsToMany
     {
         return $this->belongsToMany(Badge::class, 'user_badges')->withPivot('awarded_at');

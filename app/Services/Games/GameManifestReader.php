@@ -136,30 +136,6 @@ class GameManifestReader
             $tags[$tSlug] = ['slug' => $tSlug, 'vi' => $tName['vi'] ?? $default, 'en' => $tName['en'] ?? $tName['vi'] ?? $default];
         }
 
-        $achievements = [];
-        foreach ((array) ($j['achievements'] ?? []) as $i => $a) {
-            $key = is_array($a) ? strtolower((string) ($a['key'] ?? '')) : '';
-            if (! preg_match('/^[a-z0-9_]{2,60}$/', $key)) {
-                $warnings[] = 'Bỏ qua thành tích #'.($i + 1).': key phải gồm chữ thường, số, gạch dưới (2-60 ký tự).';
-
-                continue;
-            }
-            if (isset($achievements[$key])) {
-                $warnings[] = "Bỏ qua thành tích trùng key \"{$key}\".";
-
-                continue;
-            }
-            $aName = $tr($a['name'] ?? null, 100);
-            $achievements[$key] = [
-                'key' => $key,
-                'name' => ['vi' => $aName['vi'] ?? $key, 'en' => $aName['en']],
-                'description' => $tr($a['description'] ?? null, 255),
-                'xp' => $int($a['xp'] ?? 10, 0, 10000) ?? 10,
-                'secret' => (bool) ($a['secret'] ?? false),
-                'present' => array_keys($a),
-            ];
-        }
-
         return [
             'slug' => $slug,
             'version' => $str($j['version'] ?? null, 50),
@@ -185,7 +161,6 @@ class GameManifestReader
                 'max_per_second' => $int($lb['max_per_second'] ?? null, 1, PHP_INT_MAX),
                 'min_seconds' => $int($lb['min_seconds'] ?? null, 0, 3600) ?? 5,
             ],
-            'achievements' => array_values($achievements),
             'thumbnail' => $str($j['thumbnail'] ?? null, 255),
             'screenshots' => array_slice(array_values(array_filter((array) ($j['screenshots'] ?? []), 'is_string')), 0, 10),
             'preview_video' => $str($j['preview_video'] ?? null, 255),

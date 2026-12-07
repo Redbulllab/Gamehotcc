@@ -84,7 +84,7 @@ Một kỹ thuật rất mạnh là **đánh 4 liên tục**: đánh đường 4
 - **3 luật chơi:** Tự do, Chặn 2 đầu kiểu Việt Nam (5 quân bị chặn hai đầu không tính) và Renju nhẹ, trong đó X không được đánh 3-3, 4-4 và 6 quân không tính thắng.
 - **40 thế cờ "thắng trong N nước"** từ dễ đến hóc búa, luyện mắt nhìn nước đôi và đòn đánh 4 liên tục.
 - **2 người cùng máy** trên bàn 15×15 cổ điển hoặc bàn không giới hạn kéo thả, phóng to thoải mái.
-- **Gợi ý và đi lại** khi đấu máy, giao diện giấy ô ly nét bút bi hoài niệm hoặc neon rực rỡ, cùng [bảng xếp hạng](page:leaderboard) và thành tích lưu theo tài khoản.
+- **Gợi ý và đi lại** khi đấu máy, giao diện giấy ô ly nét bút bi hoài niệm hoặc neon rực rỡ, cùng [bảng xếp hạng](page:leaderboard) lưu theo tài khoản.
 
 Trên máy tính, nhấp vào ô để đánh, cuộn chuột để phóng to, kéo để di chuyển bàn. Trên điện thoại, chạm một lần để xem trước, chạm lần nữa để đánh.
 

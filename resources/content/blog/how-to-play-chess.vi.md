@@ -108,7 +108,7 @@ Cách nhanh nhất để nhớ luật là chơi thật nhiều. Game [Cờ Vua](
 - **Chơi với máy 3 mức Dễ, Vừa, Khó**, cầm quân Trắng, Đen hoặc ngẫu nhiên, hoặc chơi 2 người trên cùng một máy với tùy chọn tự lật bàn sau mỗi nước.
 - **Vừa chơi vừa học:** chạm hoặc nhấp vào quân, các chấm tròn sẽ hiện ra ở mọi ô đi được, nên bạn không cần đoán quân đi thế nào. Có thể kéo thả quân.
 - **Có trợ giúp khi cần:** mỗi ván có 1 lần Đi lại và 1 lần Gợi ý miễn phí, nước đi được ghi bằng ký hiệu chuẩn quốc tế (SAN) để bạn theo dõi.
-- **Điểm số và thành tích:** thắng máy càng nhanh, càng ít trợ giúp thì điểm càng cao (điểm gốc Dễ 100, Vừa 300, Khó 1000, cộng thưởng thắng nhanh). Leo [bảng xếp hạng](page:leaderboard) và mở khóa 10 thành tích. Ván cờ tự động lưu, chơi tiếp được trên cả máy tính lẫn điện thoại.
+- **Điểm số và tiến trình:** thắng máy càng nhanh, càng ít trợ giúp thì điểm càng cao (điểm gốc Dễ 100, Vừa 300, Khó 1000, cộng thưởng thắng nhanh). Leo [bảng xếp hạng](page:leaderboard). Ván cờ tự động lưu, chơi tiếp được trên cả máy tính lẫn điện thoại.
 
 Hãy bắt đầu ở mức Dễ, tập nhập thành và phong cấp đến khi thành phản xạ, rồi nâng dần độ khó.
 

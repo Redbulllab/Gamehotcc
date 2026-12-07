@@ -30,7 +30,6 @@ class ProfileController extends Controller
                 'games' => UserGameStat::where('user_id', $user->id)->count(),
                 'plays' => (int) UserGameStat::where('user_id', $user->id)->sum('plays_count'),
                 'seconds' => (int) UserGameStat::where('user_id', $user->id)->sum('total_seconds'),
-                'achievements' => $user->achievements()->count(),
             ],
         ]);
     }

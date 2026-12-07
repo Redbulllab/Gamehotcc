@@ -21,12 +21,11 @@ class DatabaseSchemaTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
 
-        $game = Game::where('slug', 'ran-san-moi')->with('categories', 'tags', 'achievements')->firstOrFail();
+        $game = Game::where('slug', 'ran-san-moi')->with('categories', 'tags')->firstOrFail();
 
         $this->assertSame('Rắn săn mồi', $game->getTranslation('name', 'vi'));
         $this->assertSame('Snake Hunt', $game->getTranslation('name', 'en'));
         $this->assertSame('arcade', $game->primaryCategory()->slug);
-        $this->assertCount(3, $game->achievements);
         $this->assertStringContainsString('Snake Hunt', $game->search_text);
         $this->assertTrue(User::where('username', 'admin')->firstOrFail()->isAdmin());
     }

@@ -17,7 +17,6 @@
         @if ($editing)
             <div class="flex gap-2 text-sm">
                 <a href="{{ route('admin.games.versions.index', $game->id) }}" class="rounded-md bg-brand-500 px-3 py-1.5 font-semibold hover:bg-brand-600">Phiên bản</a>
-                <a href="{{ route('admin.games.achievements.index', $game->id) }}" class="rounded-md bg-ink-700 px-3 py-1.5">Thành tích ({{ $game->achievements->count() }})</a>
             </div>
         @endif
     </div>
@@ -51,27 +50,7 @@
                     </ul>
                 @endif
 
-                <div class="grid gap-4 lg:grid-cols-2">
-                    <div class="rounded-lg bg-ink-900 p-3">
-                        <label class="flex items-center gap-2 text-sm font-medium">
-                            <input type="checkbox" name="import_achievements" value="1" @checked(old('import_achievements', true))>
-                            Tạo {{ count($import['achievements']) }} thành tích
-                        </label>
-                        @if ($import['achievements'])
-                            <ul class="mt-2 max-h-56 space-y-1 overflow-y-auto text-xs">
-                                @foreach ($import['achievements'] as $a)
-                                    <li class="flex gap-2">
-                                        <code class="shrink-0 text-emerald-300">{{ $a['key'] }}</code>
-                                        <span class="text-slate-200">{{ $a['name']['vi'] }}</span>
-                                        <span class="truncate text-slate-500">{{ $a['description']['vi'] }}</span>
-                                        <span class="ml-auto shrink-0 text-amber-300">+{{ $a['xp'] }} XP</span>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        @else
-                            <p class="mt-1 text-xs text-slate-500">File không khai báo thành tích.</p>
-                        @endif
-                    </div>
+                <div class="grid gap-4">
                     <div class="space-y-3">
                         @if ($import['new_tags'])
                             <div class="rounded-lg bg-ink-900 p-3">

@@ -74,7 +74,7 @@
         <section class="mt-12 rounded-2xl bg-ink-800 p-6 ring-1 ring-white/5 sm:p-8">
             <h2 class="text-xl font-extrabold sm:text-2xl">{{ __('Game online miễn phí – chơi ngay trên trình duyệt') }}</h2>
             <p class="mt-3 max-w-4xl text-slate-400">
-                {{ __(':app là nơi chơi game HTML5 miễn phí do chính chúng tôi phát triển: :count game hành động, đua xe, giải đố, bắn súng và nhiều thể loại khác. Mọi game chạy ngay trên trình duyệt máy tính và điện thoại – không cần tải về, không cần cài đặt. Đăng nhập để lưu điểm lên bảng xếp hạng, mở khoá thành tích và lên cấp.', ['app' => config('app.name'), 'count' => $totalGames]) }}
+                {{ __(':app là nơi chơi game HTML5 miễn phí do chính chúng tôi phát triển: :count game hành động, đua xe, giải đố, bắn súng và nhiều thể loại khác. Mọi game chạy ngay trên trình duyệt máy tính và điện thoại – không cần tải về, không cần cài đặt. Đăng nhập để lưu điểm lên bảng xếp hạng và lên cấp.', ['app' => config('app.name'), 'count' => $totalGames]) }}
             </p>
         </section>
     @endif

@@ -12,7 +12,7 @@
     <h2>1. Data we collect</h2>
     <ul>
         <li><strong>Account:</strong> display name, username, email, password (one-way hashed), profile photo. With Google sign-in: your Google ID, name, email and avatar provided by Google.</li>
-        <li><strong>Gameplay:</strong> play sessions, play time, scores, achievements, saved progress, favorites, ratings, comments, bug reports.</li>
+        <li><strong>Gameplay:</strong> play sessions, play time, scores, saved progress, favorites, ratings, comments, bug reports.</li>
         <li><strong>Technical:</strong> IP address, device and browser type; a random guest ID (cookie) if you play without an account.</li>
         <li><strong>Contact:</strong> messages you send through the Contact page.</li>
     </ul>

@@ -71,7 +71,7 @@ Vì không cài gì nên nhiều người lo chơi xong là mất hết. Thực 
 
 **Khi chưa có tài khoản,** tiến trình của game được lưu ngay trong trình duyệt trên thiết bị đó, trong một vùng lưu trữ nhỏ mà mỗi trang web được cấp (thường gọi là local storage). Đóng tab hay tắt máy vẫn còn. Nhưng nó chỉ nằm trong đúng trình duyệt đó, và sẽ mất nếu bạn xoá dữ liệu trang web hoặc chơi bằng cửa sổ ẩn danh.
 
-**Khi có tài khoản miễn phí,** tiến trình được lưu vào tài khoản, nên bạn chơi dở trên laptop rồi chơi tiếp trên điện thoại được. Trên gamehotcc, nếu bạn chơi với tư cách khách rồi mới đăng nhập, phần tiến trình lưu trong trình duyệt sẽ được chuyển lên tài khoản, miễn là tài khoản chưa có bản lưu nào cho game đó. Tài khoản còn mở khoá những thứ cần lưu tập trung: XP, cấp độ, huy hiệu, thành tích và tên bạn trên [bảng xếp hạng](page:leaderboard).
+**Khi có tài khoản miễn phí,** tiến trình được lưu vào tài khoản, nên bạn chơi dở trên laptop rồi chơi tiếp trên điện thoại được. Trên gamehotcc, nếu bạn chơi với tư cách khách rồi mới đăng nhập, phần tiến trình lưu trong trình duyệt sẽ được chuyển lên tài khoản, miễn là tài khoản chưa có bản lưu nào cho game đó. Tài khoản còn mở khoá những thứ cần lưu tập trung: XP, cấp độ, huy hiệu và tên bạn trên [bảng xếp hạng](page:leaderboard).
 
 Ví dụ: [Cờ Vua](game:co-vua) tự lưu ván đang dở, còn Lăn Bi Mê Cung và [Cờ Caro Online](game:co-caro) lưu tiến trình theo tài khoản.
 

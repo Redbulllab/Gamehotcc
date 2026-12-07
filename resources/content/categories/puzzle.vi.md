@@ -48,4 +48,4 @@ Cả năm game đều chơi được trên điện thoại bằng cảm ứng. L
 Không. Bạn chơi lại màn nào cũng được, bao nhiêu lần tuỳ thích, không có mạng và không phải chờ.
 
 ### Tiến trình có được lưu lại không?
-Có. Cờ Vua tự lưu ván đang chơi, còn khi đăng nhập tài khoản miễn phí, các game như Lăn Bi Mê Cung và Cờ Caro sẽ lưu tiến trình, thành tích và điểm trên bảng xếp hạng.
+Có. Cờ Vua tự lưu ván đang chơi, còn khi đăng nhập tài khoản miễn phí, các game như Lăn Bi Mê Cung và Cờ Caro sẽ lưu tiến trình và điểm trên bảng xếp hạng.

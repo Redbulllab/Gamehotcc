@@ -14,7 +14,6 @@ use Illuminate\Support\Facades\DB;
  *
  * Chỉ ghi đè những gì file khai báo: chuỗi đa ngôn ngữ chỉ thay ngôn ngữ có nội dung, khóa không có trong file
  * (aspect, mobile, leaderboard.*...) giữ nguyên. Không đổi slug (giữ URL/SEO) và trạng thái xuất bản.
- * Thành tích: sửa thành tích đã có theo key (thành tích mới do controller thêm), không xóa thành tích cũ.
  */
 class GameManifestSync
 {
@@ -79,9 +78,6 @@ class GameManifestSync
             if ($has('tags') && $this->syncTags($game, $m['tags'])) {
                 $changed['tag'] = 'tag';
             }
-            if ($this->updateAchievements($game, $m['achievements'])) {
-                $changed['thành tích'] = 'thành tích';
-            }
             $game->touch(); // làm mới search_text & cache danh mục
         });
 
@@ -134,37 +130,6 @@ class GameManifestSync
         $result = $game->tags()->sync($ids);
 
         return (bool) array_filter($result);
-    }
-
-    private function updateAchievements(Game $game, array $achievements): bool
-    {
-        $changed = false;
-        $existing = $game->achievements()->get()->keyBy('key');
-        foreach ($achievements as $a) {
-            if (! $achievement = $existing->get($a['key'])) {
-                continue;
-            }
-            // Chỉ sửa mục được khai báo (normalize điền mặc định: tên = key, xp = 10...)
-            $has = fn (string $k) => in_array($k, $a['present'] ?? [], true);
-            foreach ($has('name') ? array_filter($a['name'], 'filled') : [] as $locale => $text) {
-                $achievement->setTranslation('name', $locale, $text);
-            }
-            foreach (array_filter($a['description'] ?? [], 'filled') as $locale => $text) {
-                $achievement->setTranslation('description', $locale, $text);
-            }
-            if ($has('xp')) {
-                $achievement->xp_reward = $a['xp'];
-            }
-            if ($has('secret')) {
-                $achievement->is_secret = $a['secret'];
-            }
-            if ($achievement->isDirty()) {
-                $achievement->save();
-                $changed = true;
-            }
-        }
-
-        return $changed;
     }
 
     private function asUpload(string $path): UploadedFile

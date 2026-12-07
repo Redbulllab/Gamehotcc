@@ -86,7 +86,7 @@
         {{-- Xóa tài khoản --}}
         <section class="rounded-2xl border border-rose-500/30 bg-rose-950/20 p-5" x-data="{ open: {{ $errors->hasAny(['confirm_username', 'delete_password']) ? 'true' : 'false' }} }">
             <h2 class="font-bold text-rose-300">{{ __('Xóa tài khoản') }}</h2>
-            <p class="mt-1 text-sm text-slate-400">{{ __('Xóa vĩnh viễn tài khoản cùng điểm số, thành tích, tiến trình và bình luận. Không thể hoàn tác.') }}</p>
+            <p class="mt-1 text-sm text-slate-400">{{ __('Xóa vĩnh viễn tài khoản cùng điểm số, tiến trình và bình luận. Không thể hoàn tác.') }}</p>
             <button type="button" x-show="!open" x-on:click="open = true" class="mt-3 rounded-lg border border-rose-500/50 px-4 py-2 text-sm text-rose-300 hover:bg-rose-500/10">{{ __('Tôi muốn xóa tài khoản') }}</button>
             <form x-show="open" x-cloak method="POST" action="{{ route('account.destroy') }}" class="mt-4 space-y-4">
                 @csrf @method('DELETE')

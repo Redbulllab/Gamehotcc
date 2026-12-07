@@ -95,30 +95,6 @@ class GameVersionController extends Controller
             File::deleteDirectory($tmp);
         }
 
-        // wg-game.json có thành tích mới (key chưa có) => tự thêm (thành tích cũ chỉ sửa khi tick cập nhật thông tin).
-        if ($manifest) {
-            $existing = $game->achievements()->pluck('key')->all();
-            $order = (int) $game->achievements()->max('sort_order');
-            $added = [];
-            foreach ($manifest['achievements'] as $a) {
-                if (in_array($a['key'], $existing, true)) {
-                    continue;
-                }
-                $game->achievements()->create([
-                    'key' => $a['key'],
-                    'name' => array_filter($a['name']),
-                    'description' => array_filter($a['description']) ?: null,
-                    'xp_reward' => $a['xp'],
-                    'is_secret' => $a['secret'],
-                    'sort_order' => ++$order,
-                ]);
-                $added[] = $a['key'];
-            }
-            if ($added) {
-                $message .= ' Đã thêm '.count($added).' thành tích mới từ wg-game.json: '.implode(', ', $added).'.';
-            }
-        }
-
         if ($request->expectsJson()) {
             // Trang tải lại sau khi upload bằng axios => giữ thông báo để hiện sau khi tải lại
             $request->session()->flash('success', $message);

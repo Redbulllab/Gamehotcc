@@ -4,7 +4,6 @@ namespace Tests\Feature;
 
 use App\Enums\CommentStatus;
 use App\Enums\ScoreStatus;
-use App\Models\Achievement;
 use App\Models\Category;
 use App\Models\Comment;
 use App\Models\Game;
@@ -50,7 +49,6 @@ class AdminTest extends TestCase
             $this->actingAs($this->admin)->get(route($name))->assertOk();
         }
         $this->actingAs($this->admin)->get(route('admin.games.edit', $game->id))->assertOk();
-        $this->actingAs($this->admin)->get(route('admin.games.achievements.index', $game->id))->assertOk();
 
         $this->actingAs(User::factory()->create())->get(route('admin.dashboard'))->assertForbidden();
     }
@@ -89,25 +87,12 @@ class AdminTest extends TestCase
         $this->assertSoftDeleted($game);
     }
 
-    public function test_catalog_and_achievement_crud(): void
+    public function test_catalog_crud(): void
     {
         $this->actingAs($this->admin)->post(route('admin.categories.store'), ['name_vi' => 'Bắn Súng', 'name_en' => 'Shooter', 'icon' => '🔫'])->assertSessionHas('success');
         $this->assertDatabaseHas('categories', ['slug' => 'ban-sung']);
         $this->actingAs($this->admin)->post(route('admin.tags.store'), ['name_vi' => 'Nhiều người'])->assertSessionHas('success');
         $this->assertDatabaseHas('tags', ['slug' => 'nhieu-nguoi']);
-
-        $game = $this->playable();
-        $this->actingAs($this->admin)->post(route('admin.games.achievements.store', $game->id), ['key' => 'boss_kill', 'name_vi' => 'Hạ trùm', 'xp_reward' => 30, 'is_secret' => '1'])
-            ->assertSessionHas('success');
-        $this->actingAs($this->admin)->post(route('admin.games.achievements.store', $game->id), ['key' => 'boss_kill', 'name_vi' => 'Trùng', 'xp_reward' => 1])
-            ->assertSessionHasErrors('key');
-        $this->actingAs($this->admin)->post(route('admin.games.achievements.store', $game->id), ['key' => 'Có Dấu', 'name_vi' => 'X', 'xp_reward' => 1])
-            ->assertSessionHasErrors('key');
-
-        $a = Achievement::where('key', 'boss_kill')->firstOrFail();
-        $this->assertTrue($a->is_secret);
-        $this->actingAs($this->admin)->delete(route('admin.achievements.destroy', $a))->assertSessionHas('success');
-        $this->assertModelMissing($a);
     }
 
     public function test_score_moderation_updates_leaderboard(): void

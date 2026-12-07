@@ -152,11 +152,6 @@ class Game extends Model
         return $this->hasMany(GameScreenshot::class)->orderBy('sort_order');
     }
 
-    public function achievements(): HasMany
-    {
-        return $this->hasMany(Achievement::class)->orderBy('sort_order');
-    }
-
     public function scores(): HasMany
     {
         return $this->hasMany(Score::class);

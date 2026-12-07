@@ -64,7 +64,7 @@
             <h2 class="font-extrabold">{{ __('Tag') }}</h2>
             <div class="mt-3 flex flex-wrap gap-2">
                 @foreach ($tags as $tag)
-                    <a href="{{ lroute('tags.show', $tag) }}" class="rounded-full bg-ink-700 px-3 py-1 text-sm hover:bg-brand-500 hover:text-[#fff]">#{{ $tag->name }}</a>
+                    <a href="{{ lroute('tags.show', $tag) }}" class="rounded-full bg-ink-700 px-3 py-1 text-sm hover:bg-brand-500 hover:text-white">#{{ $tag->name }}</a>
                 @endforeach
             </div>
         </section>

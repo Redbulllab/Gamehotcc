@@ -65,7 +65,7 @@ This is where **tip 1** and **tip 2** pay off. In the pho eatery, every bowl sta
 
 ### Watch for the green ring
 
-When food on the stove turns a green ring, it is done. Tap it to plate it. Leave it for about six seconds and it burns; tap burnt food to throw it away. That is **tip 3** in action, and there is even an achievement for clearing 10 levels without burning a single dish.
+When food on the stove turns a green ring, it is done. Tap it to plate it. Leave it for about six seconds and it burns; tap burnt food to throw it away. That is **tip 3** in action.
 
 ### Serving and patience
 

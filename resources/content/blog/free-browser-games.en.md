@@ -88,7 +88,7 @@ One honest exception: [Abandoned Warehouse](game:kho-hoang) is a keyboard-and-mo
 You can play every game without signing up. But a free account adds a lot:
 
 - **Progress saved to your account**, so you can stop on one device and continue on another. Marble Maze Quest and Gomoku Five sync your progress this way.
-- **XP and badges** for playing, plus achievements inside many games.
+- **XP and badges** for playing.
 - **Your name on the [leaderboards](page:leaderboard)**, whether that is fewest shots in Pool Master 8 or longest distance in Zigzag Drift.
 
 It takes less than a minute, and there is nothing to download here either.

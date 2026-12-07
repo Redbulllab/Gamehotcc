@@ -12,7 +12,7 @@
     <h2>1. Dữ liệu chúng tôi thu thập</h2>
     <ul>
         <li><strong>Tài khoản:</strong> tên hiển thị, tên người dùng, email, mật khẩu (được mã hóa một chiều), ảnh đại diện. Nếu đăng nhập bằng Google: mã định danh Google, tên, email và ảnh đại diện Google cung cấp.</li>
-        <li><strong>Hoạt động chơi game:</strong> phiên chơi, thời gian chơi, điểm số, thành tích, tiến trình đã lưu, yêu thích, đánh giá, bình luận, báo lỗi.</li>
+        <li><strong>Hoạt động chơi game:</strong> phiên chơi, thời gian chơi, điểm số, tiến trình đã lưu, yêu thích, đánh giá, bình luận, báo lỗi.</li>
         <li><strong>Kỹ thuật:</strong> địa chỉ IP, loại thiết bị, trình duyệt; mã khách ngẫu nhiên (cookie) nếu bạn chơi không đăng nhập.</li>
         <li><strong>Liên hệ:</strong> nội dung bạn gửi qua trang Liên hệ.</li>
     </ul>
