@@ -1,24 +1,16 @@
-@props(['game', 'eager' => false, 'large' => false])
+@props(['game', 'eager' => false, 'featured' => false])
 
-@php
-    // Danh mục chính (đã eager-load categories ở hầu hết danh sách; không có thì bỏ qua để tránh thêm truy vấn)
-    $cat = $game->relationLoaded('categories') ? $game->primaryCategory() : null;
-@endphp
-
-<a href="{{ $game->url() }}" {{ $attributes->class('group block overflow-hidden rounded-2xl bg-ink-800 shadow-sm ring-1 ring-white/5 transition duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-500/10 hover:ring-brand-500/60') }}>
-    <x-game-thumb :game="$game" :eager="$eager" />
-    <div class="px-3 pt-2 pb-2.5">
-        <h3 class="line-clamp-1 text-sm font-bold {{ $large ? 'sm:text-base' : '' }}">{{ $game->name }}</h3>
-        <div class="mt-0.5 flex items-center justify-between gap-2 text-xs text-slate-500">
-            <span class="truncate">{{ $cat ? $cat->icon.' '.$cat->name : '' }}</span>
-            <span class="flex shrink-0 items-center gap-1.5">
-                @if ($game->rating_count)
-                    <span class="font-semibold text-amber-500" title="{{ __(':n lượt đánh giá', ['n' => $game->rating_count]) }}">★ {{ number_format($game->averageRating(), 1) }}</span>
-                @endif
-                @if ($game->is_mobile_friendly)
-                    <span title="{{ __('Chơi được trên điện thoại') }}" aria-label="{{ __('Chơi được trên điện thoại') }}">📱</span>
-                @endif
-            </span>
-        </div>
-    </div>
+{{-- Ô game: ảnh vuông, tên hiện trên ảnh (máy tính: hiện khi rê chuột, ô nổi bật luôn hiện) --}}
+<a href="{{ $game->url() }}" {{ $attributes->class([
+    'group relative block overflow-hidden rounded-xl bg-ink-800 ring-1 ring-white/5 transition hover:ring-2 hover:ring-brand-400',
+    'col-span-2 row-span-2' => $featured,
+]) }}>
+    <x-game-thumb :game="$game" :eager="$eager" square />
+    <span @class([
+        'pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-2.5 pt-8 pb-2 text-[#fff] transition',
+        'sm:p-4' => $featured,
+        'lg:translate-y-1 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100' => ! $featured,
+    ])>
+        <h3 @class(['line-clamp-2 leading-tight font-semibold drop-shadow', 'text-lg sm:text-2xl sm:font-extrabold' => $featured, 'text-sm' => ! $featured])>{{ $game->name }}</h3>
+    </span>
 </a>

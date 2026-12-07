@@ -66,33 +66,38 @@
     @else
         <link rel="canonical" href="{{ url()->current() }}">
     @endif
-    <meta name="theme-color" content="#f3f5fa">
-    {{-- Đặt giao diện sáng/tối TRƯỚC khi vẽ trang (tránh nháy). Mặc định: SÁNG; người dùng chọn tối thì nhớ trong localStorage. --}}
+    <meta name="theme-color" content="#0f1222">
+    {{-- Đặt giao diện sáng/tối TRƯỚC khi vẽ trang (tránh nháy). Mặc định: TỐI; người dùng chọn sáng thì nhớ trong localStorage. --}}
     <script>
         (function () {
-            var t = 'light';
-            try { t = localStorage.getItem('wg_theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
+            var t = 'dark';
+            try { t = localStorage.getItem('wg_theme') === 'light' ? 'light' : 'dark'; } catch (e) {}
             document.documentElement.dataset.theme = t;
-            if (t === 'dark') document.querySelector('meta[name=theme-color]').content = '#0f1222';
+            if (t === 'light') document.querySelector('meta[name=theme-color]').content = '#f3f5fa';
         })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fredoka:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
     {!! $settings['header'] ?? '' !!}
 </head>
-<body class="flex min-h-screen flex-col bg-ink-900 font-sans text-slate-100 antialiased">
-    <header class="sticky top-0 z-40 border-b border-white/10 bg-ink-800/95 backdrop-blur">
-        <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2.5">
-            <a href="{{ lroute('home') }}" class="flex shrink-0 items-center" aria-label="{{ config('app.name') }}">
-                <x-brand-image class="h-8 w-auto max-w-[28vw] sm:h-11 sm:max-w-48" />
+<body x-data="{ nav: false }" x-on:keydown.escape.window="nav = false"
+      class="min-h-screen bg-ink-900 font-sans text-slate-100 antialiased lg:pl-56">
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-ink-800/95 backdrop-blur lg:-ml-56">
+        <div class="flex items-center gap-3 px-3 py-2 sm:px-4">
+            <button type="button" x-on:click="nav = !nav" class="grid size-9 shrink-0 place-items-center rounded-lg text-slate-300 hover:bg-white/5 lg:hidden"
+                    :aria-expanded="nav" aria-controls="site-nav" aria-label="{{ __('Danh mục') }}">
+                <svg class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <a href="{{ lroute('home') }}" class="flex shrink-0 items-center lg:w-48" aria-label="{{ config('app.name') }}">
+                <x-brand-image class="h-8 w-auto max-w-[28vw] sm:h-10 sm:max-w-44" />
             </a>
 
             {{-- Tìm kiếm có gợi ý --}}
             <form x-data="searchBox('{{ route('search.suggest') }}', '{{ $locale }}')" action="{{ lroute('search') }}" method="GET"
-                  class="relative mx-auto w-full max-w-md" x-on:click.outside="open = false" role="search">
+                  class="relative mx-auto w-full min-w-0 max-w-md" x-on:click.outside="open = false" role="search">
                 <input type="search" name="q" value="{{ request()->routeIs('search', '*.search') ? request('q') : '' }}"
                        x-model="q" x-on:input.debounce.250ms="fetch()" x-on:focus="open = items.length > 0"
                        x-on:keydown.down.prevent="move(1)" x-on:keydown.up.prevent="move(-1)" x-on:keydown.enter="go($event)"
@@ -111,10 +116,10 @@
                 </ul>
             </form>
 
-            <div class="flex shrink-0 items-center gap-3 text-sm">
+            <div class="flex shrink-0 items-center gap-2 text-sm sm:gap-3">
                 {{-- Sáng / tối --}}
                 <button type="button" x-data="themeToggle" x-on:click="toggle()"
-                        class="grid size-8 place-items-center rounded-md text-slate-300 hover:bg-white/5"
+                        class="hidden size-8 place-items-center rounded-md text-slate-300 hover:bg-white/5 sm:grid"
                         :aria-label="light ? @js(__('Chuyển sang giao diện tối')) : @js(__('Chuyển sang giao diện sáng'))"
                         :title="light ? @js(__('Chuyển sang giao diện tối')) : @js(__('Chuyển sang giao diện sáng'))">
                     {{-- Mặt trăng khi đang sáng, mặt trời khi đang tối --}}
@@ -123,7 +128,7 @@
                 </button>
 
                 {{-- Chuyển ngôn ngữ --}}
-                <div x-data="{ open: false }" class="relative" x-on:click.outside="open = false">
+                <div x-data="{ open: false }" class="relative hidden sm:block" x-on:click.outside="open = false">
                     <button type="button" x-on:click="open = !open" class="rounded-md px-2 py-1 font-semibold text-slate-300 uppercase hover:bg-white/5" aria-label="{{ __('Ngôn ngữ') }}">{{ $locale }}</button>
                     <div x-show="open" x-cloak class="absolute right-0 mt-2 w-40 overflow-hidden rounded-lg border border-white/10 bg-ink-800 shadow-xl">
                         @foreach (config('worldgame.locales') as $code => $info)
@@ -157,23 +162,47 @@
                 @endauth
             </div>
         </div>
-
-        {{-- Danh mục: cuộn ngang trên điện thoại --}}
-        <nav class="mx-auto max-w-7xl overflow-x-auto px-4 pb-2 [scrollbar-width:none]" aria-label="{{ __('Danh mục') }}">
-            <ul class="flex gap-2 text-sm whitespace-nowrap">
-                <li><a href="{{ lroute('games.new') }}" class="block rounded-full bg-ink-700 px-3 py-1 hover:bg-ink-700/60">✨ {{ __('Game mới') }}</a></li>
-                <li><a href="{{ lroute('games.popular') }}" class="block rounded-full bg-ink-700 px-3 py-1 hover:bg-ink-700/60">🔥 {{ __('Chơi nhiều') }}</a></li>
-                <li><a href="{{ lroute('leaderboards.index') }}" class="block rounded-full bg-ink-700 px-3 py-1 hover:bg-ink-700/60">🏆 {{ __('Bảng xếp hạng') }}</a></li>
-                <li><a href="{{ lroute('blog.index') }}" class="block rounded-full bg-ink-700 px-3 py-1 hover:bg-ink-700/60">📰 Blog</a></li>
-                @foreach ($navCategories as $navCategory)
-                    <li><a href="{{ lroute('categories.show', $navCategory) }}"
-                           class="block rounded-full px-3 py-1 hover:bg-ink-700 {{ request()->route('category')?->is($navCategory) ? 'bg-brand-500' : '' }}">{{ $navCategory->icon }} {{ $navCategory->name }}</a></li>
-                @endforeach
-            </ul>
-        </nav>
     </header>
 
-    <main class="mx-auto w-full @yield('main_width', 'max-w-7xl') flex-1 px-4 py-6">
+    {{-- Danh mục dọc: cố định bên trái trên máy tính, ngăn kéo trên điện thoại --}}
+    <div x-show="nav" x-cloak x-on:click="nav = false" class="fixed inset-0 z-40 bg-black/60 lg:hidden" aria-hidden="true"></div>
+    <nav id="site-nav" aria-label="{{ __('Danh mục') }}"
+         class="fixed top-0 bottom-0 left-0 z-50 w-56 -translate-x-full overflow-y-auto border-r border-white/10 bg-ink-800 px-2 py-3 text-sm transition-transform [scrollbar-width:thin] lg:top-[57px] lg:z-30 lg:translate-x-0"
+         :class="nav && 'translate-x-0!'">
+        @php
+            $navLink = 'flex items-center gap-3 rounded-lg px-3 py-2 font-semibold text-slate-300 hover:bg-white/5 hover:text-white';
+            $navActive = 'bg-brand-500/15 text-white';
+        @endphp
+        <ul class="space-y-0.5">
+            @foreach ([
+                ['home', '🏠', __('Trang chủ')],
+                ['games.new', '✨', __('Game mới')],
+                ['games.popular', '🔥', __('Chơi nhiều')],
+                ['leaderboards.index', '🏆', __('Bảng xếp hạng')],
+                ['blog.index', '📰', 'Blog'],
+            ] as [$route, $icon, $label])
+                <li><a href="{{ lroute($route) }}" @class([$navLink, $navActive => request()->routeIs($route, '*.'.$route)])><span class="w-5 text-center" aria-hidden="true">{{ $icon }}</span>{{ $label }}</a></li>
+            @endforeach
+        </ul>
+        @if ($navCategories->isNotEmpty())
+            <div class="mt-3 border-t border-white/10 px-3 pt-3 pb-1 text-xs font-bold tracking-wide text-slate-500 uppercase">{{ __('Thể loại') }}</div>
+            <ul class="space-y-0.5">
+                @foreach ($navCategories as $navCategory)
+                    <li><a href="{{ lroute('categories.show', $navCategory) }}" @class([$navLink, $navActive => request()->route('category')?->is($navCategory)])><span class="w-5 text-center" aria-hidden="true">{{ $navCategory->icon }}</span>{{ $navCategory->name }}</a></li>
+                @endforeach
+            </ul>
+        @endif
+        {{-- Điện thoại: ngôn ngữ + sáng/tối (header không đủ chỗ) --}}
+        <div class="mt-3 flex items-center gap-2 border-t border-white/10 px-3 pt-3 sm:hidden">
+            @foreach (config('worldgame.locales') as $code => $info)
+                <a href="{{ $alternates[$code] }}" hreflang="{{ $code }}" @class(['rounded-md px-2 py-1 font-semibold uppercase', $code === $locale ? 'bg-brand-500/15 text-white' : 'text-slate-400'])>{{ $code }}</a>
+            @endforeach
+            <button type="button" x-data="themeToggle" x-on:click="toggle()" class="ml-auto rounded-md px-2 py-1 text-slate-300 hover:bg-white/5"
+                    x-text="light ? @js('🌙 '.__('Giao diện tối')) : @js('☀️ '.__('Giao diện sáng'))"></button>
+        </div>
+    </nav>
+
+    <main class="mx-auto w-full @yield('main_width', 'max-w-7xl') px-3 py-5 sm:px-4">
         @if (session('status') && ! request()->routeIs('login', 'register', 'password.*', 'verification.*', 'account.*'))
             <div class="mb-4 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">{{ session('status') }}</div>
         @endif
@@ -183,44 +212,20 @@
         @yield('content')
     </main>
 
-    <footer class="mt-10 border-t border-white/10 bg-ink-800">
-        <div class="mx-auto grid max-w-7xl gap-6 px-4 py-8 text-sm text-slate-400 sm:grid-cols-2 lg:grid-cols-4">
-            <div>
-                <x-logo size="sm" />
-                <p class="mt-2">{{ __('Game HTML5 tự phát triển, chơi miễn phí ngay trên trình duyệt.') }}</p>
-            </div>
-            <div>
-                <div class="font-semibold text-slate-200">{{ __('Thông tin') }}</div>
-                <ul class="mt-2 space-y-1">
-                    <li><a href="{{ lroute('about') }}" class="hover:text-white">{{ __('Giới thiệu') }}</a></li>
-                    <li><a href="{{ lroute('blog.index') }}" class="hover:text-white">Blog</a></li>
-                    <li><a href="{{ lroute('contact') }}" class="hover:text-white">{{ __('Liên hệ') }}</a></li>
-                    <li><a href="{{ lroute('privacy') }}" class="hover:text-white">{{ __('Chính sách bảo mật') }}</a></li>
-                    <li><a href="{{ lroute('terms') }}" class="hover:text-white">{{ __('Điều khoản sử dụng') }}</a></li>
-                    <li><a href="{{ lroute('sitemap.page') }}" class="hover:text-white">{{ __('Sơ đồ trang web') }}</a></li>
-                    <li><button type="button" x-data x-on:click="$dispatch('wg:cookie-settings')" class="hover:text-white">{{ __('Cài đặt cookie') }}</button></li>
-                </ul>
-            </div>
-            <div>
-                <div class="font-semibold text-slate-200">{{ __('Danh mục') }}</div>
-                <ul class="mt-2 grid grid-cols-2 gap-1">
-                    @foreach ($navCategories as $navCategory)
-                        <li><a href="{{ lroute('categories.show', $navCategory) }}" class="hover:text-white">{{ $navCategory->name }}</a></li>
-                    @endforeach
-                </ul>
-            </div>
-            <div>
-                <div class="font-semibold text-slate-200">{{ __('Ngôn ngữ') }}</div>
-                <ul class="mt-2 space-y-1">
-                    @foreach (config('worldgame.locales') as $code => $info)
-                        <li><a href="{{ $alternates[$code] }}" hreflang="{{ $code }}" class="hover:text-white">{{ $info['name'] }}</a></li>
-                    @endforeach
-                    {{-- Ẩn khi đang mở như ứng dụng (html.is-standalone) --}}
-                    <li class="pt-2 [.is-standalone_&]:hidden"><button type="button" x-data x-on:click="window.dispatchEvent(new Event('wg:install'))" class="font-semibold text-brand-400 hover:text-white">📲 {{ __('Cài ứng dụng') }}</button></li>
-                </ul>
-            </div>
+    <footer class="mt-10 border-t border-white/10 bg-ink-800 text-sm text-slate-400">
+        <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 md:flex-row md:items-center md:justify-between">
+            <p>© {{ date('Y') }} {{ config('app.name') }} · {{ __('Game HTML5 tự phát triển, chơi miễn phí ngay trên trình duyệt.') }}</p>
+            <ul class="flex flex-wrap gap-x-4 gap-y-1">
+                <li><a href="{{ lroute('about') }}" class="hover:text-white">{{ __('Giới thiệu') }}</a></li>
+                <li><a href="{{ lroute('contact') }}" class="hover:text-white">{{ __('Liên hệ') }}</a></li>
+                <li><a href="{{ lroute('privacy') }}" class="hover:text-white">{{ __('Chính sách bảo mật') }}</a></li>
+                <li><a href="{{ lroute('terms') }}" class="hover:text-white">{{ __('Điều khoản sử dụng') }}</a></li>
+                <li><a href="{{ lroute('sitemap.page') }}" class="hover:text-white">{{ __('Sơ đồ trang web') }}</a></li>
+                <li><button type="button" x-data x-on:click="$dispatch('wg:cookie-settings')" class="hover:text-white">{{ __('Cài đặt cookie') }}</button></li>
+                {{-- Ẩn khi đang mở như ứng dụng (html.is-standalone) --}}
+                <li class="[.is-standalone_&]:hidden"><button type="button" x-data x-on:click="window.dispatchEvent(new Event('wg:install'))" class="font-semibold text-brand-400 hover:text-white">📲 {{ __('Cài ứng dụng') }}</button></li>
+            </ul>
         </div>
-        <div class="border-t border-white/5 py-4 text-center text-xs text-slate-500">© {{ date('Y') }} {{ config('app.name') }}</div>
     </footer>
     <x-cookie-consent />
     {{-- Không tự hiện gợi ý cài đặt ở trang chơi game (không làm phiền lúc đang chơi) --}}

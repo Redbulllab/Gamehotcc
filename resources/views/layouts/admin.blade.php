@@ -30,7 +30,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/admin.js'])
 </head>
 <body class="min-h-screen bg-ink-900 font-sans text-slate-100 antialiased" x-data="{ menu: false }" @keydown.escape.window="menu = false">
     <header class="sticky top-0 z-40 flex h-16 items-center gap-3 border-b border-white/10 bg-ink-800 px-4 lg:px-7">

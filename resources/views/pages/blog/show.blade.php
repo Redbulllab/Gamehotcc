@@ -72,7 +72,7 @@
     </article>
 
     @if ($games->isNotEmpty())
-        <x-game-grid :games="$games" :title="'🎮 '.__('Game trong bài viết')" class="mx-auto mt-12! max-w-5xl [&_.grid]:lg:grid-cols-4" />
+        <x-game-grid :games="$games" :title="'🎮 '.__('Game trong bài viết')" class="mx-auto mt-12! max-w-5xl [&_.grid]:xl:grid-cols-4" />
     @endif
 
     @if ($related)

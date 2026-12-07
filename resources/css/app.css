@@ -95,14 +95,6 @@ html[data-theme='light'] .theme-dark {
     height: calc(100% - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
 }
 
-/* Logo gamehotcc: chữ tròn Fredoka 3 màu (đổi theo giao diện sáng/tối) */
-.wordmark { font-family: 'Fredoka', 'Be Vietnam Pro', sans-serif; }
-.wordmark .wm-a { color: #2a2378; }
-.wordmark .wm-b { color: #4f5bff; }
-.wordmark .wm-c { background: linear-gradient(90deg, #ff7a1a, #ff3d55); -webkit-background-clip: text; background-clip: text; color: transparent; }
-html[data-theme='dark'] .wordmark .wm-a { color: #fff; }
-html[data-theme='dark'] .wordmark .wm-b { color: #9db2ff; }
-
 /* Bài viết (blog, giới thiệu, nội dung danh mục) – màu theo biến => tự đúng ở giao diện sáng/tối */
 .wg-prose { color: var(--color-slate-300); line-height: 1.75; font-size: 1.02rem; }
 .wg-prose > * + * { margin-top: 1rem; }

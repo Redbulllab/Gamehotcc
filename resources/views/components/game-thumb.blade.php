@@ -1,4 +1,4 @@
-@props(['game', 'eager' => false])
+@props(['game', 'eager' => false, 'square' => false])
 
 @php
     $thumb = $game->thumbnailUrl();
@@ -7,9 +7,9 @@
     $initials = collect(preg_split('/\s+/u', $game->name))->take(2)->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))->implode('');
 @endphp
 
-<div {{ $attributes->class('relative aspect-[4/3] overflow-hidden bg-ink-700') }}>
+<div {{ $attributes->class(['relative overflow-hidden bg-ink-700', $square ? 'aspect-square' : 'aspect-[4/3]']) }}>
     @if ($thumb)
-        <img src="{{ $thumb }}" alt="{{ $game->name }}" width="400" height="300"
+        <img src="{{ $thumb }}" alt="{{ $game->name }}" width="400" height="{{ $square ? 400 : 300 }}"
              loading="{{ $eager ? 'eager' : 'lazy' }}" decoding="async" @if ($eager) fetchpriority="high" @endif
              class="size-full object-cover transition duration-300 group-hover:scale-105">
     @else
