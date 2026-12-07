@@ -12,5 +12,5 @@
         </a>
     </div>
 
-    <x-game-frame :version="$version" autoplay class="mx-auto mt-4 max-w-5xl" />
+    <x-game-frame :version="$version" autoplay class="wg-play-preview mx-auto mt-4 max-w-5xl" />
 @endsection

@@ -35,17 +35,29 @@
 
 html { color-scheme: dark; }
 
-/* Trên trang chơi, chỉ mặt game mở rộng đến mép màn hình khi chưa có cột bên. */
-.wg-play-column {
-    --play-gutter: --spacing(3);
-    @variant sm { --play-gutter: --spacing(4); }
-    @variant lg { --play-gutter: 0px; }
+.wg-page-main {
+    --page-gutter: --spacing(3);
+    @variant sm { --page-gutter: --spacing(4); }
+    padding-inline: var(--page-gutter);
 }
-.wg-play-column .wg-play-surface {
-    width: calc(100% + 2 * var(--play-gutter));
-    max-width: none;
-    margin-inline: calc(-1 * var(--play-gutter));
-    @variant max-lg { border-radius: 0; }
+
+.wg-play-surface {
+    @apply w-full rounded-xl bg-black;
+    aspect-ratio: var(--game-ratio);
+}
+
+/* Khi chưa có cột bên, khung game dùng luôn khoảng lề của trang. */
+@variant max-lg {
+    .wg-page-main .wg-play-surface {
+        width: calc(100% + 2 * var(--page-gutter));
+        margin-inline: calc(-1 * var(--page-gutter));
+        border-radius: 0;
+    }
+}
+
+.wg-play-preview .wg-play-surface {
+    width: min(100%, max(360px, calc((100dvh - 9rem) * var(--game-ratio))));
+    margin-inline: auto;
 }
 
 /* Toàn màn hình / phủ kín (cả khi mở như ứng dụng từ Màn hình chính): chừa tai thỏ và thanh Home trên iPhone.

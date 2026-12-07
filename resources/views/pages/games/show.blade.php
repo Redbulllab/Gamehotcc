@@ -46,11 +46,11 @@
 
     <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
         {{-- Cột chính --}}
-        <div class="wg-play-column min-w-0">
+        <div class="min-w-0">
             @if ($game->embed_url)
                 <iframe src="{{ $game->embed_url }}" title="{{ $game->name }}"
-                        class="wg-play-surface block rounded-xl border-0 bg-black"
-                        style="aspect-ratio: {{ (int) $game->aspect_width }} / {{ (int) $game->aspect_height }}"
+                        class="wg-play-surface block border-0"
+                        style="--game-ratio: {{ (int) $game->aspect_width }} / {{ (int) $game->aspect_height }}"
                         sandbox="allow-scripts allow-pointer-lock allow-presentation"
                         allow="fullscreen; autoplay; gamepad" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
                 @include('pages.games.partials.report-button')

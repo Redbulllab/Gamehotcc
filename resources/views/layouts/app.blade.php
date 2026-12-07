@@ -184,7 +184,7 @@
         </div>
     </nav>
 
-    <main class="mx-auto w-full @yield('main_width', 'max-w-7xl') px-3 py-5 sm:px-4">
+    <main class="wg-page-main mx-auto w-full @yield('main_width', 'max-w-7xl') py-5">
         @if (session('status') && ! request()->routeIs('login', 'register', 'password.*', 'verification.*', 'account.*'))
             <div class="mb-4 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">{{ session('status') }}</div>
         @endif
