@@ -134,7 +134,7 @@ class GameImportTest extends TestCase
             ->assertSee('value="dem-zombie"', false)
             ->assertSee('value="150"', false)
             ->assertSee('khong-ton-tai')
-            ->assertSee('first_blood')
+            ->assertDontSee('first_blood')
             ->assertSee('Góc nhìn trên')
             ->assertSee('Tạo game + phiên bản đầu tiên');
 

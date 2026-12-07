@@ -31,6 +31,7 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - run: cp .env.example .env.testing
       - run: composer install --prefer-dist --no-interaction --no-progress
       - run: echo "APP_KEY=base64:$(openssl rand -base64 32)" >> "$GITHUB_ENV"
       - run: npm ci && npm run test:js && npm run build

@@ -20,7 +20,10 @@ class ProductionReadinessTest extends TestCase
         $this->seed(\Database\Seeders\ProductionSeeder::class);
 
         $this->assertSame(8, Category::count());
-        $this->assertSame(6, Badge::count());
+        $this->assertEqualsCanonicalizing(
+            ['newbie', 'explorer', 'level_5', 'level_10', 'champion'],
+            Badge::pluck('key')->all()
+        );
         $this->assertSame(0, User::count());
         $this->assertSame(0, Game::count());
     }

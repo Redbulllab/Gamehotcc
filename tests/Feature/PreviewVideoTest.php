@@ -165,7 +165,7 @@ class PreviewVideoTest extends TestCase
         Storage::disk('public')->assertMissing($stored);
     }
 
-    public function test_home_hero_featured_games_have_hover_preview(): void
+    public function test_popular_grid_games_have_hover_preview(): void
     {
         foreach (['main', 'side'] as $i => $name) {
             $game = Game::factory()->published()->create([
@@ -176,10 +176,14 @@ class PreviewVideoTest extends TestCase
         }
 
         $html = $this->get('/')->assertOk()->getContent();
-        // Chỉ xét khối hero (game cũng có trong các hàng thẻ bên dưới)
-        preg_match('/<section[^>]*aria-label="'.preg_quote(__('Game nổi bật'), '/').'"[^>]*>(.*?)<\/section>/s', $html, $m);
-        $this->assertNotEmpty($m, 'Không thấy khối Game nổi bật');
-        $this->assertStringContainsString('data-preview-src="'.Storage::disk('public')->url('previews/main.mp4').'"', $m[1]);
-        $this->assertStringContainsString('data-preview-src="'.Storage::disk('public')->url('previews/side.mp4').'"', $m[1]);
+        $document = new \DOMDocument();
+        $document->loadHTML('<?xml encoding="utf-8" ?>'.$html, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING);
+        $xpath = new \DOMXPath($document);
+        $grid = $xpath->query('//section[.//h2/span[text()="'.__('Đang được chơi nhiều').'"]]')->item(0);
+        $this->assertNotNull($grid, 'Không thấy lưới game đang được chơi nhiều');
+        foreach (['main', 'side'] as $name) {
+            $src = Storage::disk('public')->url("previews/$name.mp4");
+            $this->assertSame(1, $xpath->query('.//*[@data-preview-src="'.$src.'"]', $grid)->length);
+        }
     }
 }
