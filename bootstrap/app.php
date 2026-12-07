@@ -32,7 +32,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin' => \App\Http\Middleware\EnsureUserIsAdmin::class,
             'locale' => \App\Http\Middleware\SetLocale::class,
         ]);
-        $middleware->web(append: [
+        $middleware->web(prepend: [\App\Http\Middleware\CanonicalHost::class], append: [
             \App\Http\Middleware\UseSessionLocale::class,
             \App\Http\Middleware\AwardDailyLogin::class,
             \App\Http\Middleware\NoStoreHtml::class,

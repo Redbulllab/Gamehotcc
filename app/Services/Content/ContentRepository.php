@@ -2,6 +2,7 @@
 
 namespace App\Services\Content;
 
+use App\Models\Category;
 use App\Models\Game;
 use App\Support\Localization;
 use Illuminate\Support\Facades\Cache;
@@ -30,6 +31,9 @@ class ContentRepository
 
     /** @var array<string, array<string, array<string, ContentDoc>>>|null type => key => locale => doc */
     private ?array $docs = null;
+
+    /** @var array{game: array<string,int>, category: array<string,int>}|null slug đang hiển thị (1 lần truy vấn/request) */
+    private ?array $live = null;
 
     public function __construct(private ?string $root = null)
     {
@@ -133,6 +137,14 @@ class ContentRepository
     /** Thay chỗ đặt <!--wg-games:a,b--> bằng hàng thẻ game (chỉ game đã xuất bản) */
     public function expand(string $html): string
     {
+        // Bài viết trước, game đăng sau: link tới game/thể loại chưa có => chữ thường (không link 404, không link trang trống)
+        $live = $this->live ??= [
+            'game' => Game::published()->pluck('id', 'slug')->all(),
+            'category' => Category::active()->whereHas('games', fn ($q) => $q->published())->pluck('id', 'slug')->all(),
+        ];
+        $html = preg_replace_callback('#<a href="[^"]*/(game|category|the-loai)/([a-z0-9-]+)">(.*?)</a>#s',
+            fn ($m) => isset($live[$m[1] === 'game' ? 'game' : 'category'][$m[2]]) ? $m[0] : $m[3], $html);
+
         if (! preg_match_all('/<!--wg-games:([a-z0-9,-]+)-->/', $html, $m)) {
             return $html;
         }

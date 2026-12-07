@@ -53,10 +53,10 @@
             <div class="rounded-3xl bg-ink-800 p-6 shadow-sm ring-1 ring-white/5 sm:p-8">
                 <div class="wg-prose">{!! $articleHtml !!}</div>
 
-                @if ($article->faq)
+                @if ($faq)
                     <h2 class="mt-10 text-xl font-extrabold">❓ {{ __('Câu hỏi thường gặp') }}</h2>
                     <div class="mt-4 divide-y divide-white/10 rounded-2xl ring-1 ring-white/10">
-                        @foreach ($article->faq as $i => $item)
+                        @foreach ($faq as $i => $item)
                             <details class="group px-4 py-3" @if ($i === 0) open @endif>
                                 <summary class="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold">
                                     <h3>{{ $item['q'] }}</h3>
@@ -69,7 +69,7 @@
                     @push('jsonld')
                         {!! jsonld([
                             '@type' => 'FAQPage',
-                            'mainEntity' => array_map(fn ($f) => ['@type' => 'Question', 'name' => $f['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => strip_tags($f['a'], '<a><strong><em><br>')]], $article->faq),
+                            'mainEntity' => array_map(fn ($f) => ['@type' => 'Question', 'name' => $f['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => strip_tags($f['a'], '<a><strong><em><br>')]], $faq),
                         ]) !!}
                     @endpush
                 @endif

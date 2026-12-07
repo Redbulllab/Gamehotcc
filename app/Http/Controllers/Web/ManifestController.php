@@ -30,7 +30,7 @@ class ManifestController extends Controller
             'id' => '/',
             'name' => config('app.name'),
             'short_name' => config('app.name'),
-            'description' => __('Hàng trăm game HTML5 miễn phí, chơi ngay không cần cài đặt, trên máy tính và điện thoại.'),
+            'description' => __('Game HTML5 miễn phí, chơi ngay không cần cài đặt, trên máy tính và điện thoại.'),
             'lang' => $locale,
             'dir' => 'ltr',
             'start_url' => $start.(str_contains($start, '?') ? '&' : '?').'source=pwa',

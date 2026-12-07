@@ -17,6 +17,7 @@
         "vite": "^7.0.7"
     },
     "dependencies": {
+        "@fontsource/be-vietnam-pro": "^5.3.1",
         "alpinejs": "^3.17.5"
     }
 }

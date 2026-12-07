@@ -46,6 +46,7 @@ class GameListController extends Controller
             // Bài giới thiệu thể loại chỉ ở trang 1 (tránh trùng nội dung giữa các trang phân trang)
             'article' => $doc && $request->integer('page', 1) <= 1 ? $doc : null,
             'articleHtml' => $doc ? $content->expand($doc->html) : null,
+            'faq' => array_map(fn ($f) => ['q' => $f['q'], 'a' => $content->expand($f['a'])], $doc->faq ?? []),
             'posts' => $content->postsForCategory($category->slug, 3),
             'otherCategories' => Category::active()->whereKeyNot($category->id)
                 ->whereHas('games', fn ($q) => $q->published())->get(),
@@ -129,7 +130,7 @@ class GameListController extends Controller
     private function render(Request $request, Builder $query, array $page): View
     {
         $page += ['defaultSort' => 'popular', 'sortable' => true, 'routeParams' => [], 'searchTerm' => null, 'noindex' => false,
-            'article' => null, 'articleHtml' => null, 'posts' => [], 'otherCategories' => collect()];
+            'article' => null, 'articleHtml' => null, 'faq' => [], 'posts' => [], 'otherCategories' => collect()];
 
         $sort = in_array($request->query('sort'), self::SORTS, true) && $page['sortable']
             ? $request->query('sort')
@@ -145,6 +146,8 @@ class GameListController extends Controller
         };
 
         $games = $query->paginate(self::PER_PAGE)->withQueryString();
+        // Trang trống (thể loại chưa có game) và bản sắp xếp ?sort= (trùng nội dung trang gốc): không index
+        $page['noindex'] = $page['noindex'] || $games->isEmpty() || $request->has('sort');
 
         return view('pages.games.list', $page + ['games' => $games, 'sort' => $sort]);
     }

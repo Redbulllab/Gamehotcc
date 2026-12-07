@@ -8,7 +8,7 @@
     if (request()->routeIs('home', '*.home') && !empty($settings['title_'.$locale])) {
         $pageTitle = $fullTitle = $settings['title_'.$locale];
     }
-    $metaDescription = Str::limit(strip_tags(trim($__env->yieldContent('description')) ?: ($settings['description_'.$locale] ?? null) ?: __('website.description')), 160);
+    $metaDescription = Str::limit(strip_tags(trim($__env->yieldContent('description')) ?: ($settings['description_'.$locale] ?? null) ?: __('website.description')), 160, '…', preserveWords: true);
     $canonical = Localization::isLocalizedRoute() ? $alternates[$locale] : url()->current();
     $ogImage = trim($__env->yieldContent('og_image')) ?: (!empty($settings['share_image']) ? asset('storage/'.$settings['share_image']) : asset('images/og-default.png'));
     $adsMeta = \App\Support\Ads::client() ? [
@@ -67,9 +67,6 @@
         <link rel="canonical" href="{{ url()->current() }}">
     @endif
     <meta name="theme-color" content="#0a0a0a">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
     {!! $settings['header'] ?? '' !!}

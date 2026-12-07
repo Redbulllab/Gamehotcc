@@ -113,6 +113,24 @@ class ContentTest extends TestCase
         $this->get('/vi/the-loai/board')->assertOk()->assertDontSee('Is it free?');
     }
 
+    public function test_links_to_unpublished_games_become_plain_text(): void
+    {
+        $html = $this->get('/blog/how-to-play-chess')->assertOk()->getContent();
+        $this->assertStringContainsString('our chess', $html);
+        $this->assertStringNotContainsString('/game/co-vua"', $html);
+    }
+
+    public function test_duplicate_hosts_redirect_and_thin_lists_are_noindex(): void
+    {
+        config(['app.url' => 'https://example.test']);
+        $this->get('http://www.example.test/blog?x=1')->assertStatus(301)->assertRedirect('https://example.test/blog?x=1');
+        $this->get('https://example.test/blog')->assertOk();
+
+        Category::create(['slug' => 'empty', 'name' => ['en' => 'Empty', 'vi' => 'Trống']]);
+        $this->get('https://example.test/category/empty')->assertOk()->assertSee('noindex, follow', false);
+        $this->get('https://example.test/new?sort=new')->assertOk()->assertSee('noindex, follow', false);
+    }
+
     public function test_game_page_links_related_posts(): void
     {
         $game = $this->game(['slug' => 'co-vua']);
