@@ -1,0 +1,54 @@
+name: Test Gamehot
+on:
+  pull_request:
+    branches: [main]
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      APP_ENV: testing
+      APP_URL: http://localhost
+      GAMES_URL: http://games.localhost
+      REDIS_CLIENT: predis
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, mbstring, intl, gd, zip
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: composer install --prefer-dist --no-interaction --no-progress
+      - run: echo "APP_KEY=base64:$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+      - run: npm ci && npm run test:js && npm run build
+      - run: npm ci --prefix realtime && npm test --prefix realtime
+      - name: Laravel Feature and Unit
+        run: vendor/bin/phpunit --log-junit /tmp/phpunit.xml
+      - name: Report failing PHP tests
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree
+          report = Path('/tmp/phpunit.xml')
+          if report.exists():
+              for case in ElementTree.parse(report).iter('testcase'):
+                  for issue in case:
+                      if issue.tag in ('error', 'failure'):
+                          lines = (issue.text or '').splitlines()
+                          reason = next((s for s in lines[1:] if s.strip()), issue.tag)
+                          print(f"::error::{case.get('name')}: {reason[:400]}")
+          PY

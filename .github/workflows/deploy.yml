@@ -6,10 +6,16 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: gamehot-production
+  group: gamehot-production-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  test:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/test.yml
   deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -18,7 +24,7 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - run: npm ci && npm run test:js && npm run build
+      - run: npm ci && npm run build
       - name: Publish release bundle for cPanel
         env:
           GH_TOKEN: ${{ github.token }}
