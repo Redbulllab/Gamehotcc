@@ -1,5 +1,6 @@
 @php
     use App\Support\Localization;
+    $pageNoindex = trim($__env->yieldContent('noindex')) !== '';
     $locale = app()->getLocale();
     $settings = \App\Support\SiteSettings::current();
     $alternates = Localization::alternates();
@@ -53,7 +54,6 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="{{ config('app.name') }}">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
-    @php($pageNoindex = trim($__env->yieldContent('noindex')) !== '')
     @if ($pageNoindex || !empty($settings['hide_from_search']))
         <meta name="robots" content="noindex, follow">
     @elseif (Localization::isLocalizedRoute())
