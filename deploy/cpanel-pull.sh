@@ -4,21 +4,21 @@ set -euo pipefail
 export PATH=/opt/cpanel/ea-php83/root/usr/bin:/usr/local/bin:/usr/bin:/bin
 base="$HOME/gamehot-deploy"
 web="$HOME/gamehot"
-api=https://api.github.com/repos/Redbulllab/Gamehotcc
+api=https://api.github.com/repos/Redbulllab/Gamehtml5
 mkdir -p "$base/releases"
 exec 9>"$base/pull.lock"
 flock -n 9 || exit 0
-sha=$(curl -fsS --retry 2 "$api/git/ref/heads/main" | php -r 'echo json_decode(stream_get_contents(STDIN),true)["object"]["sha"] ?? "";')
+sha=$(curl -fsSL --retry 2 "$api/git/ref/heads/main" | php -r 'echo json_decode(stream_get_contents(STDIN),true)["object"]["sha"] ?? "";')
 [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
 [[ "$(cat "$web/deployment-revision.txt" 2>/dev/null || true)" != "$sha" ]] || exit 0
 work=$(mktemp -d "$base/releases/build-XXXXXXXX")
 trap 'if [[ -n "${work:-}" ]]; then rm -rf -- "$work"; fi' EXIT
-status=$(curl -sS -o "$work/release.json" -w '%{http_code}' "$api/releases/tags/cpanel-$sha")
+status=$(curl -sSL -o "$work/release.json" -w '%{http_code}' "$api/releases/tags/cpanel-$sha")
 [[ "$status" != 404 ]] || exit 0
 [[ "$status" == 200 ]]
 digest=$(php -r 'foreach(json_decode(file_get_contents($argv[1]),true)["assets"] as $a) if($a["name"]==="site.tar.gz") echo $a["digest"];' "$work/release.json")
 [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
-curl -fsSL --retry 2 "https://github.com/Redbulllab/Gamehotcc/releases/download/cpanel-$sha/site.tar.gz" -o "$work/site.tar.gz"
+curl -fsSL --retry 2 "https://github.com/Redbulllab/Gamehtml5/releases/download/cpanel-$sha/site.tar.gz" -o "$work/site.tar.gz"
 cd "$work"
 echo "${digest#sha256:}  site.tar.gz" | sha256sum -c -
 tar xzf site.tar.gz
