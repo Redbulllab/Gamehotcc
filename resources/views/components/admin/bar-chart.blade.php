@@ -44,7 +44,7 @@
             @if ($point['plays'] > 0)
                 {{-- Cột: bo tròn 4px ở đầu, phẳng ở đáy --}}
                 <path d="M{{ $x }},{{ $base }} V{{ $base - $h + $r }} Q{{ $x }},{{ $base - $h }} {{ $x + $r }},{{ $base - $h }} H{{ $x + $barW - $r }} Q{{ $x + $barW }},{{ $base - $h }} {{ $x + $barW }},{{ $base - $h + $r }} V{{ $base }} Z"
-                      fill="#4f6bf6" :opacity="hover === null || hover === {{ $i }} ? 1 : 0.45" />
+                      fill="#f17313" :opacity="hover === null || hover === {{ $i }} ? 1 : 0.45" />
             @endif
             {{-- Vùng rê chuột: cả cột dọc, rộng hơn cột --}}
             <rect x="{{ $padL + $i * $slot }}" y="{{ $padT }}" width="{{ $slot }}" height="{{ $plotH }}" fill="transparent"

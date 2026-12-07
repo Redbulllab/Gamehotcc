@@ -29,7 +29,7 @@ export default function registerComponents(Alpine) {
             this.light = !this.light;
             const theme = this.light ? 'light' : 'dark';
             document.documentElement.dataset.theme = theme;
-            document.querySelector('meta[name=theme-color]')?.setAttribute('content', this.light ? '#f3f5fa' : '#0f1222');
+            document.querySelector('meta[name=theme-color]')?.setAttribute('content', this.light ? '#faf6f2' : '#15110f');
             try { localStorage.setItem('wg_theme', theme); } catch (e) { /* chế độ riêng tư: chỉ đổi trong phiên */ }
         },
     }));

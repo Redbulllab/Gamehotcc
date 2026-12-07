@@ -9,16 +9,21 @@
     /* Be Vietnam Pro: hiển thị dấu tiếng Việt đẹp */
     --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
 
-    --color-brand-50: #eef4ff;
-    --color-brand-100: #dbe6fe;
-    --color-brand-400: #6b8cff;
-    --color-brand-500: #4f6bf6;
-    --color-brand-600: #3a4fe0;
-    --color-brand-700: #2f3fb5;
+    --color-brand-50: #fef7ee;
+    --color-brand-100: #fcedd7;
+    --color-brand-200: #f9d8ad;
+    --color-brand-300: #f7bb76;
+    --color-brand-400: #f28f36;
+    --color-brand-500: #f17313;
+    --color-brand-600: #e25706;
+    --color-brand-700: #ba420d;
+    --color-brand-800: #933615;
+    --color-brand-900: #753017;
+    --color-brand-950: #3e160a;
 
-    --color-ink-900: #0f1222;
-    --color-ink-800: #171b31;
-    --color-ink-700: #22284a;
+    --color-ink-900: #15110f;
+    --color-ink-800: #1f1916;
+    --color-ink-700: #2e2520;
 }
 
 [x-cloak] { display: none !important; }
@@ -36,18 +41,18 @@ html { color-scheme: dark; }
 
 html[data-theme='light'] {
     color-scheme: light;
-    --color-ink-900: #f3f5fa;
+    --color-ink-900: #faf6f2;
     --color-ink-800: #ffffff;
-    --color-ink-700: #e6e9f2;
-    --color-white: #0f1222;
+    --color-ink-700: #f0e8e1;
+    --color-white: #1c1410;
     --color-slate-100: #0f172a;
     --color-slate-200: #1e293b;
     --color-slate-300: #334155;
     --color-slate-400: #475569;
     --color-slate-500: #64748b;
     --color-slate-600: #94a3b8;
-    --color-brand-100: #2f3fb5;
-    --color-brand-400: #3a4fe0;
+    --color-brand-100: #933615;
+    --color-brand-400: #ba420d;
     --color-amber-200: #92400e;
     --color-amber-300: #b45309;
     --color-amber-400: #d97706;
@@ -65,9 +70,9 @@ html[data-theme='light'] :is(.bg-brand-500, .bg-brand-600, .bg-emerald-600, .bg-
 html[data-theme='light'] .theme-dark {
     color-scheme: dark;
     color: oklch(96.8% 0.007 247.896);
-    --color-ink-900: #0f1222;
-    --color-ink-800: #171b31;
-    --color-ink-700: #22284a;
+    --color-ink-900: #15110f;
+    --color-ink-800: #1f1916;
+    --color-ink-700: #2e2520;
     --color-white: #fff;
     --color-slate-100: oklch(96.8% 0.007 247.896);
     --color-slate-200: oklch(92.9% 0.013 255.508);
@@ -75,8 +80,8 @@ html[data-theme='light'] .theme-dark {
     --color-slate-400: oklch(70.4% 0.04 256.788);
     --color-slate-500: oklch(55.4% 0.046 257.417);
     --color-slate-600: oklch(44.6% 0.043 257.281);
-    --color-brand-100: #dbe6fe;
-    --color-brand-400: #6b8cff;
+    --color-brand-100: #fcedd7;
+    --color-brand-400: #f28f36;
     --color-amber-200: oklch(92.4% 0.12 95.746);
     --color-amber-300: oklch(87.9% 0.169 91.605);
     --color-amber-400: oklch(82.8% 0.189 84.429);
