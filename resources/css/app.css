@@ -35,6 +35,19 @@
 
 html { color-scheme: dark; }
 
+/* Trên trang chơi, chỉ mặt game mở rộng đến mép màn hình khi chưa có cột bên. */
+.wg-play-column {
+    --play-gutter: --spacing(3);
+    @variant sm { --play-gutter: --spacing(4); }
+    @variant lg { --play-gutter: 0px; }
+}
+.wg-play-column .wg-play-surface {
+    width: calc(100% + 2 * var(--play-gutter));
+    max-width: none;
+    margin-inline: calc(-1 * var(--play-gutter));
+    @variant max-lg { border-radius: 0; }
+}
+
 /* Toàn màn hình / phủ kín (cả khi mở như ứng dụng từ Màn hình chính): chừa tai thỏ và thanh Home trên iPhone.
    iframe là phần tử "thay thế": width/height auto KHÔNG tự giãn theo top/bottom mà co về 300×150
    => phải tính kích thước rõ ràng. Máy tính: các env() = 0 => phủ kín 100%. */

@@ -45,11 +45,11 @@
 --}}
 <div x-data="gameFrame(@js($config))" {{ $attributes->class('w-full') }}>
     <div x-ref="wrap"
-         class="relative mx-auto aspect-(--game-ratio) w-full max-w-(--game-max-w) overflow-hidden rounded-xl bg-black"
+         class="wg-play-surface relative mx-auto aspect-(--game-ratio) w-full max-w-(--game-max-w) overflow-hidden rounded-xl bg-black"
          {{-- "!" bắt buộc: class tĩnh relative/mx-auto/max-w… đứng sau trong CSS sẽ thắng fixed/inset nếu không có !important
               (lỗi cũ: chế độ phủ kín trên iPhone/Zalo không phủ được, khung vẫn nằm trong trang) --}}
          :class="(fullscreen || pseudo) && 'wg-fs fixed! inset-0! z-[60]! m-0! h-[100dvh]! w-full! aspect-auto! max-w-none! rounded-none!'"
-         {{-- Rộng hết cột, nhưng không cao quá màn hình (trừ header ~9rem) => không phải cuộn khi chơi --}}
+         {{-- Trang xem trước trong quản trị giới hạn khung theo chiều cao màn hình. --}}
          @style([
              '--game-ratio: '.$game->aspect_width.' / '.$game->aspect_height,
              '--game-max-w: max(360px, calc((100dvh - 9rem) * '.round($game->aspect_width / max(1, $game->aspect_height), 4).'))',
