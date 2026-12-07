@@ -37,8 +37,8 @@ class ManifestController extends Controller
             'scope' => '/',
             'display' => 'standalone',
             'orientation' => 'any',
-            'background_color' => '#15110f',
-            'theme_color' => '#15110f',
+            'background_color' => '#0a0a0a',
+            'theme_color' => '#0a0a0a',
             'categories' => ['games', 'entertainment'],
             'icons' => [
                 $icon('icon-192.png', 192),

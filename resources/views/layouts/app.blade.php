@@ -66,14 +66,14 @@
     @else
         <link rel="canonical" href="{{ url()->current() }}">
     @endif
-    <meta name="theme-color" content="#15110f">
+    <meta name="theme-color" content="#0a0a0a">
     {{-- Đặt giao diện sáng/tối TRƯỚC khi vẽ trang (tránh nháy). Mặc định: TỐI; người dùng chọn sáng thì nhớ trong localStorage. --}}
     <script>
         (function () {
             var t = 'dark';
             try { t = localStorage.getItem('wg_theme') === 'light' ? 'light' : 'dark'; } catch (e) {}
             document.documentElement.dataset.theme = t;
-            if (t === 'light') document.querySelector('meta[name=theme-color]').content = '#faf6f2';
+            if (t === 'light') document.querySelector('meta[name=theme-color]').content = '#f5f5f5';
         })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -2,7 +2,7 @@
 
 {{-- Ô game: ảnh vuông, tên hiện trên ảnh (máy tính: hiện khi rê chuột, ô nổi bật luôn hiện) --}}
 <a href="{{ $game->url() }}" {{ $attributes->class([
-    'group relative block overflow-hidden rounded-xl bg-ink-800 ring-1 ring-white/5 transition hover:ring-2 hover:ring-brand-400',
+    'group relative block overflow-hidden rounded-xl bg-ink-800 ring-1 ring-white/5 transition hover:ring-2 hover:ring-white/40',
     'col-span-2 row-span-2' => $featured,
 ]) }}>
     <x-game-thumb :game="$game" :eager="$eager" square />

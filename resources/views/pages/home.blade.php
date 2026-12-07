@@ -29,7 +29,7 @@
         <nav class="-mx-3 mb-6 flex gap-3 overflow-x-auto px-3 pb-1 [scrollbar-width:none] sm:-mx-4 sm:px-4" aria-label="{{ __('Thể loại') }}">
             @foreach ($categories as $category)
                 <a href="{{ lroute('categories.show', $category) }}"
-                   class="flex h-20 w-40 shrink-0 flex-col justify-between rounded-xl bg-ink-800 p-3 ring-1 ring-white/10 transition hover:bg-ink-700 hover:ring-brand-400">
+                   class="flex h-20 w-40 shrink-0 flex-col justify-between rounded-xl bg-ink-800 p-3 ring-1 ring-white/10 transition hover:bg-ink-700 hover:ring-white/30">
                     <span class="text-2xl leading-none" aria-hidden="true">{{ $category->icon }}</span>
                     <span class="truncate text-sm font-semibold">{{ $category->name }}</span>
                 </a>
