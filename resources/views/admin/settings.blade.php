@@ -24,6 +24,16 @@
             </section>
         @else
             <section class="space-y-4 rounded-xl bg-ink-800 p-5">
+                <h2 class="font-semibold">Hiển thị trên Google</h2>
+                <input type="hidden" name="hide_from_search" value="0">
+                <label class="flex items-start gap-2 text-sm">
+                    <input type="checkbox" name="hide_from_search" value="1" class="mt-1"
+                           @checked(old('hide_from_search', $settings['hide_from_search'] ?? false))>
+                    Ẩn website khỏi Google và các công cụ tìm kiếm
+                </label>
+                <p class="text-sm text-slate-400">Áp dụng cho cả tiếng Việt và tiếng Anh. Google cập nhật kết quả sau khi thu thập lại từng trang.</p>
+            </section>
+            <section class="space-y-4 rounded-xl bg-ink-800 p-5">
                 <h2 class="font-semibold">Hình ảnh</h2>
                 <p class="text-sm text-slate-400">PNG, JPG hoặc WebP, tối đa 2 MB mỗi ảnh.</p>
                 @foreach (['logo' => 'Logo', 'favicon' => 'Favicon', 'share_image' => 'Ảnh chia sẻ mặc định'] as $field => $label)

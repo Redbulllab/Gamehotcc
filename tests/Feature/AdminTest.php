@@ -30,6 +30,21 @@ class AdminTest extends TestCase
         $this->admin = User::factory()->admin()->create();
     }
 
+    public function test_admin_can_toggle_indexing_for_both_languages(): void
+    {
+        $this->actingAs($this->admin);
+        foreach ([1, 0] as $hidden) {
+            $this->post(route('admin.settings.update'), ['hide_from_search' => $hidden])->assertRedirect();
+            $this->post(route('admin.settings.update'), ['title_vi' => 'Trang chủ'])->assertRedirect();
+            \Illuminate\Support\Once::flush();
+            foreach (['/', '/vi'] as $url) {
+                $page = $this->get($url)->assertOk();
+                $page->assertSee('name="robots" content="'.($hidden ? 'noindex, follow"' : 'index, follow,'), false);
+                $page->assertSee('rel="canonical"', false);
+            }
+        }
+    }
+
     private function playable(): Game
     {
         $game = Game::factory()->published()->create();

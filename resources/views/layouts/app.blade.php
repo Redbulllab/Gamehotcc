@@ -53,11 +53,15 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="{{ config('app.name') }}">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
-    @hasSection('noindex')
+    @php($pageNoindex = trim($__env->yieldContent('noindex')) !== '')
+    @if ($pageNoindex || !empty($settings['hide_from_search']))
         <meta name="robots" content="noindex, follow">
     @elseif (Localization::isLocalizedRoute())
         {{-- Không có thẻ này Google vẫn hiểu là index, follow; thêm để cho phép ảnh lớn / đoạn trích dài trên kết quả tìm kiếm & Discover --}}
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    @endif
+    @unless ($pageNoindex)
+    @if (Localization::isLocalizedRoute())
         <link rel="canonical" href="{{ $alternates[$locale] }}">
         @foreach ($alternates as $code => $url)
             <link rel="alternate" hreflang="{{ $code }}" href="{{ $url }}">
@@ -66,6 +70,7 @@
     @else
         <link rel="canonical" href="{{ url()->current() }}">
     @endif
+    @endunless
     <meta name="theme-color" content="#0a0a0a">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')

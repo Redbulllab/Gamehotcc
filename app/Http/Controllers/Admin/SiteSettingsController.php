@@ -22,6 +22,7 @@ class SiteSettingsController extends Controller
     public function update(Request $request)
     {
         $rules = [
+            'hide_from_search' => 'sometimes|boolean',
             'header' => 'nullable|string|max:32000',
             'footer' => 'nullable|string|max:32000',
         ];
