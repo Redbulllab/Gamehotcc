@@ -8,51 +8,30 @@
     $minutes = intdiv($stats['seconds'] % 3600, 60);
     $nextXp = \App\Models\User::xpForLevel($user->level + 1);
     $isOwner = auth()->id() === $user->id;
-    $card = 'rounded-2xl bg-ink-800 p-5 ring-1 ring-white/5';
-    $pill = 'inline-flex items-center gap-2 rounded-full bg-ink-700 px-4 py-2 text-sm font-semibold transition hover:bg-white/10';
 @endphp
 
 @section('content')
-    {{-- Ảnh bìa (họa tiết CSS, không tải thêm ảnh) + ảnh đại diện đè lên mép dưới --}}
-    <section aria-labelledby="profile-name">
-        <div class="h-32 rounded-2xl bg-ink-800 bg-[radial-gradient(circle_at_15%_20%,rgb(242_143_54/0.45),transparent_45%),radial-gradient(circle_at_85%_30%,rgb(99_102_241/0.35),transparent_45%),radial-gradient(circle_at_50%_120%,rgb(16_185_129/0.3),transparent_55%)] ring-1 ring-white/5 sm:h-52" aria-hidden="true"></div>
-
-        <div class="flex flex-wrap items-end gap-x-5 gap-y-3 px-3 sm:px-6">
-            <div class="relative -mt-14 shrink-0 sm:-mt-20">
-                <img src="{{ $user->avatarUrl() }}" alt="{{ $user->name }}" width="160" height="160"
-                     class="size-28 rounded-2xl bg-ink-700 object-cover ring-4 ring-ink-900 sm:size-40">
-                @if ($isOwner)
-                    <a href="{{ route('account.edit') }}" aria-label="{{ __('Đổi ảnh đại diện') }}"
-                       class="absolute right-2 bottom-2 grid size-9 place-items-center rounded-full bg-white text-ink-900 shadow-lg transition hover:scale-105">
-                        <svg class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-                    </a>
-                @endif
-            </div>
-            <div class="min-w-0 flex-1 basis-48 pb-1">
-                <h1 id="profile-name" class="truncate text-2xl font-extrabold sm:text-3xl">{{ $user->name }}</h1>
-                <div class="text-sm text-slate-400">{{ '@'.$user->username }}</div>
-            </div>
-            <div class="flex flex-wrap gap-2 pb-1" x-data="{ copied: false }">
-                @if ($isOwner)
-                    <a href="{{ route('account.edit') }}" class="{{ $pill }}">
-                        <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg>
-                        {{ __('Chỉnh sửa hồ sơ') }}
-                    </a>
-                @endif
-                {{-- Chia sẻ: hộp chia sẻ của máy, không hỗ trợ thì sao chép liên kết --}}
-                <button type="button" class="{{ $pill }}"
-                        x-on:click="navigator.share ? navigator.share({ title: document.title, url: location.href }).catch(() => {}) : navigator.clipboard.writeText(location.href).then(() => { copied = true; setTimeout(() => copied = false, 2000) })">
-                    <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l7 7-7 7M21 12H9a6 6 0 0 0-6 6"/></svg>
-                    <span x-text="copied ? @js(__('Đã sao chép liên kết')) : @js(__('Chia sẻ hồ sơ'))">{{ __('Chia sẻ hồ sơ') }}</span>
-                </button>
-            </div>
-        </div>
-    </section>
+    <x-profile-header :user="$user" :avatar-href="$isOwner ? route('account.edit') : null">
+        <x-slot:actions>
+            @if ($isOwner)
+                <a href="{{ route('account.edit') }}" class="wg-chip px-4">
+                    <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg>
+                    {{ __('Chỉnh sửa hồ sơ') }}
+                </a>
+            @endif
+            {{-- Chia sẻ: hộp chia sẻ của máy, không hỗ trợ thì sao chép liên kết --}}
+            <button type="button" class="wg-chip px-4" x-data="{ copied: false }"
+                    x-on:click="navigator.share ? navigator.share({ title: document.title, url: location.href }).catch(() => {}) : navigator.clipboard.writeText(location.href).then(() => { copied = true; setTimeout(() => copied = false, 2000) })">
+                <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l7 7-7 7M21 12H9a6 6 0 0 0-6 6"/></svg>
+                <span x-text="copied ? @js(__('Đã sao chép liên kết')) : @js(__('Chia sẻ hồ sơ'))">{{ __('Chia sẻ hồ sơ') }}</span>
+            </button>
+        </x-slot:actions>
+    </x-profile-header>
 
     <div class="mt-6 grid gap-5 lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start">
         <aside class="space-y-5">
             {{-- Cấp độ --}}
-            <section class="{{ $card }}">
+            <section class="wg-card">
                 <div class="flex items-end justify-between text-sm">
                     <h2 class="font-bold text-amber-300">⭐ {{ __('Cấp :level', ['level' => $user->level]) }}</h2>
                     <span class="text-slate-400 tabular-nums">{{ number_format($user->xp, 0, ',', '.') }} / {{ number_format($nextXp, 0, ',', '.') }} XP</span>
@@ -66,7 +45,7 @@
             </section>
 
             {{-- Thống kê --}}
-            <section class="{{ $card }}">
+            <section class="wg-card">
                 <h2 class="text-lg font-bold">{{ __('Thống kê') }}</h2>
                 <dl class="mt-4 space-y-4">
                     @foreach ([
@@ -87,7 +66,7 @@
             </section>
 
             {{-- Huy hiệu --}}
-            <section class="{{ $card }}">
+            <section class="wg-card">
                 <h2 class="text-lg font-bold">🏅 {{ __('Huy hiệu') }} <span class="text-slate-500">({{ $badges->count() }})</span></h2>
                 @if ($badges->isEmpty())
                     <p class="mt-3 text-sm text-slate-400">{{ __('Chưa có huy hiệu nào.') }}</p>
@@ -108,7 +87,7 @@
         </aside>
 
         {{-- Tab: cả hai phần đều có sẵn trong HTML (công cụ tìm kiếm đọc được), JS chỉ ẩn/hiện --}}
-        <section class="{{ $card }} min-w-0" x-data="{ tab: 'recent' }">
+        <section class="wg-card min-w-0" x-data="{ tab: 'recent' }">
             <div class="flex flex-wrap gap-2" role="tablist">
                 @foreach (['recent' => __('Chơi gần đây'), 'favorites' => __('Game yêu thích')] as $key => $label)
                     <button type="button" role="tab" x-on:click="tab = '{{ $key }}'" :aria-selected="tab === '{{ $key }}'"

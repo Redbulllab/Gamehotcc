@@ -13,4 +13,7 @@
     </div>
 
     <x-game-frame :version="$version" autoplay class="wg-play-preview mx-auto mt-4 max-w-5xl" />
+    <div class="mt-2 text-center">
+        <button type="button" x-data x-on:click="$dispatch('wg:fullscreen')" class="wg-chip px-4">⛶ Toàn màn hình</button>
+    </div>
 @endsection

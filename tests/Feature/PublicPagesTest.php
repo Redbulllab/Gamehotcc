@@ -140,6 +140,21 @@ class PublicPagesTest extends TestCase
         $this->actingAs($user)->postJson(route('games.favorite', $game->id))->assertOk()->assertJson(['favorite' => false, 'count' => 0]);
     }
 
+    public function test_favorites_page_and_game_toolbar(): void
+    {
+        $game = $this->playableGame();
+        $this->get(route('account.favorites'))->assertRedirect(route('login'));
+        // Khách: nút ♥ trên header mở popup đăng nhập; trang game có thanh công cụ
+        $this->get($game->url('en'))->assertOk()->assertSee(route('login', ['redirect' => route('account.favorites')]), false)
+            ->assertSee("\$dispatch('wg:fullscreen')", false)->assertSee('toggleFavorite()', false);
+
+        $user = User::factory()->create();
+        $this->actingAs($user)->get(route('account.favorites'))->assertOk()->assertSee('No favorite games yet.');
+        $this->actingAs($user)->postJson(route('games.favorite', $game->id));
+        $this->actingAs($user)->get(route('account.favorites'))->assertOk()->assertSee($game->name)->assertSee('noindex', false);
+        $this->get('/')->assertSee('href="'.route('account.favorites').'"', false);
+    }
+
     public function test_rating_updates_average_without_double_counting(): void
     {
         $game = $this->playableGame();

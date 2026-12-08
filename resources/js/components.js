@@ -245,7 +245,7 @@ export default function registerComponents(Alpine) {
         ratingCount: cfg.ratingCount,
         busy: false,
         requireLogin() {
-            window.location.href = cfg.loginUrl;
+            window.dispatchEvent(new CustomEvent('wg:login')); // popup đăng nhập ở layout
         },
         async toggleFavorite() {
             if (!cfg.authed) return this.requireLogin();

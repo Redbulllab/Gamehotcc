@@ -13,7 +13,6 @@
 @php
     $actions = [
         'authed' => auth()->check(),
-        'loginUrl' => route('login', ['redirect' => url()->current()]),
         'favoriteUrl' => route('games.favorite', $game->id),
         'rateUrl' => route('games.rate', $game->id),
         'favorite' => $isFavorite,
@@ -49,29 +48,41 @@
         <div class="min-w-0">
             @if ($game->embed_url)
                 <iframe src="{{ $game->embed_url }}" title="{{ $game->name }}"
+                        x-data x-on:wg:fullscreen.window="document.fullscreenElement ? document.exitFullscreen() : $el.requestFullscreen?.()"
                         class="wg-play-surface block border-0"
                         style="--game-ratio: {{ (int) $game->aspect_width }} / {{ (int) $game->aspect_height }}"
                         sandbox="allow-scripts allow-pointer-lock allow-presentation"
                         allow="fullscreen; autoplay; gamepad" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-                @include('pages.games.partials.report-button')
             @else
-            <x-game-frame :version="$game->currentVersion" :game="$game" autoplay>
-                @include('pages.games.partials.report-button')
-            </x-game-frame>
+                <x-game-frame :version="$game->currentVersion" :game="$game" autoplay />
             @endif
 
-            <div x-data="gameActions(@js($actions))" class="mt-3 flex flex-wrap items-center justify-between gap-3">
-                <div>
-                    <h1 class="text-2xl font-extrabold">{{ $game->name }}</h1>
-                    <div class="mt-1 flex flex-wrap items-center gap-3 text-sm text-slate-400">
-                        <span>{{ trans_choice(':count lượt chơi|:count lượt chơi', $game->plays_count, ['count' => number_format($game->plays_count, 0, ',', '.')]) }}</span>
-                        <span x-show="ratingCount > 0">★ <span x-text="average.toFixed(1)"></span> (<span x-text="ratingCount"></span>)</span>
+            <div x-data="gameActions(@js($actions))">
+                {{-- Thanh công cụ dưới khung game: tên game + yêu thích, báo lỗi, toàn màn hình --}}
+                <div class="mt-2 flex items-center gap-3 rounded-xl bg-ink-800 px-3 py-2 ring-1 ring-white/5">
+                    <x-game-thumb :game="$game" square class="hidden w-10 shrink-0 rounded-lg sm:block" />
+                    <h1 class="min-w-0 flex-1 truncate text-lg font-extrabold sm:text-xl">{{ $game->name }}</h1>
+                    <div class="flex items-center gap-2">
+                        <button type="button" x-on:click="toggleFavorite()" :disabled="busy" :aria-pressed="favorite"
+                                class="wg-chip px-4" :class="favorite && 'bg-rose-500/20! text-rose-300!'"
+                                aria-label="{{ __('Yêu thích') }}" title="{{ __('Yêu thích') }}">
+                            <svg class="size-5" :fill="favorite ? 'currentColor' : 'none'" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.6 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.6 0 5.7 3.5 4.5 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>
+                            <span x-text="favoriteCount">{{ $game->favorites_count }}</span>
+                        </button>
+                        @include('pages.games.partials.report-button')
+                        <button type="button" x-on:click="$dispatch('wg:fullscreen')" class="wg-chip" aria-label="{{ __('Toàn màn hình') }}" title="{{ __('Toàn màn hình') }}">
+                            <svg class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+                        </button>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2">
-                    {{-- Đánh giá sao --}}
-                    <div class="flex items-center rounded-lg bg-ink-800 px-2 py-1" x-on:mouseleave="hover = 0" role="radiogroup" aria-label="{{ __('Đánh giá') }}">
+                {{-- Lượt chơi, điểm trung bình, đánh giá sao --}}
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-400">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <span>{{ trans_choice(':count lượt chơi|:count lượt chơi', $game->plays_count, ['count' => number_format($game->plays_count, 0, ',', '.')]) }}</span>
+                        <span x-show="ratingCount > 0">★ <span x-text="average.toFixed(1)"></span> (<span x-text="ratingCount"></span>)</span>
+                    </div>
+                    <div class="flex items-center rounded-full bg-white/10 px-3 py-1" x-on:mouseleave="hover = 0" role="radiogroup" aria-label="{{ __('Đánh giá') }}">
                         <template x-for="n in 5" :key="n">
                             <button type="button" x-on:click="rate(n)" x-on:mouseenter="hover = n"
                                     class="px-0.5 text-xl leading-none transition"
@@ -79,14 +90,6 @@
                                     :aria-label="n + ' {{ __('sao') }}'" role="radio" :aria-checked="myRating === n">★</button>
                         </template>
                     </div>
-                    {{-- Yêu thích --}}
-                    <button type="button" x-on:click="toggleFavorite()" :disabled="busy"
-                            class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold transition"
-                            :class="favorite ? 'bg-rose-500/20 text-rose-300' : 'bg-ink-800 hover:bg-ink-700'"
-                            :aria-pressed="favorite">
-                        <span x-text="favorite ? '♥' : '♡'"></span>
-                        <span x-text="favoriteCount"></span>
-                    </button>
                 </div>
             </div>
 

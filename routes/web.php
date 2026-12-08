@@ -115,6 +115,7 @@ Route::middleware(['auth', 'throttle:30,1'])->group(function () {
 // ---- Tài khoản ----
 Route::prefix('tai-khoan')->name('account.')->middleware('auth')->group(function () {
     Route::get('/', [Web\AccountController::class, 'edit'])->name('edit');
+    Route::get('yeu-thich', [Web\AccountController::class, 'favorites'])->name('favorites');
     Route::put('profile', [Web\AccountController::class, 'updateProfile'])->name('profile');
     Route::post('avatar', [Web\AccountController::class, 'updateAvatar'])->middleware('throttle:10,1')->name('avatar');
     Route::delete('avatar', [Web\AccountController::class, 'destroyAvatar'])->name('avatar.destroy');

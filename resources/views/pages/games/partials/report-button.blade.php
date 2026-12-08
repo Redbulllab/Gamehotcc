@@ -22,8 +22,8 @@
             this.sending = false;
         },
      }" class="relative">
-    <button type="button" x-on:click="open = true; done = ''" class="rounded-lg px-3 py-1.5 text-sm text-slate-400 hover:bg-ink-800 hover:text-white">
-        ⚠ <span class="hidden sm:inline">{{ __('Báo lỗi') }}</span>
+    <button type="button" x-on:click="open = true; done = ''" class="wg-chip" aria-label="{{ __('Báo lỗi') }}" title="{{ __('Báo lỗi') }}">
+        <svg class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg>
     </button>
 
     <div x-show="open" x-cloak x-transition.opacity class="fixed inset-0 z-[70] grid place-items-center bg-black/60 p-4" x-on:keydown.escape.window="open = false">

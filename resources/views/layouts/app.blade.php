@@ -95,7 +95,7 @@
                        x-model="q" x-on:input.debounce.250ms="fetch()" x-on:focus="open = items.length > 0"
                        x-on:keydown.down.prevent="move(1)" x-on:keydown.up.prevent="move(-1)" x-on:keydown.enter="go($event)"
                        placeholder="{{ __('Tìm game…') }}" autocomplete="off" aria-label="{{ __('Tìm game') }}"
-                       class="h-10 w-full rounded-full border border-white/10 bg-ink-900 pr-4 pl-11 text-sm placeholder:text-slate-500 transition hover:border-white/20 focus:border-brand-400/70 focus:bg-black focus:outline-none sm:h-11 sm:text-[15px] [&::-webkit-search-cancel-button]:hidden">
+                       class="h-10 w-full rounded-full bg-white/10 pr-4 pl-11 text-sm placeholder:text-slate-400 transition hover:bg-white/15 focus:bg-white/15 focus:ring-2 focus:ring-brand-400/60 focus:outline-none sm:h-11 sm:text-[15px] [&::-webkit-search-cancel-button]:hidden">
                 <svg class="pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
                 <ul x-show="open" x-cloak class="absolute inset-x-0 top-full mt-2 overflow-hidden rounded-xl border border-white/10 bg-ink-800 shadow-2xl">
                     <template x-for="(item, i) in items" :key="item.url">
@@ -109,13 +109,20 @@
                 </ul>
             </form>
 
-            <div class="flex shrink-0 items-center gap-2 text-sm sm:gap-3">
+            <div class="flex shrink-0 items-center gap-2 text-sm">
+                {{-- Game yêu thích: khách bấm thì mở popup đăng nhập --}}
+                <a href="{{ auth()->check() ? route('account.favorites') : route('login', ['redirect' => route('account.favorites')]) }}"
+                   @guest x-data x-on:click.prevent="$dispatch('wg:login')" @endguest
+                   @class(['wg-chip sm:h-11 sm:min-w-11', 'bg-white/20!' => request()->routeIs('account.favorites')])
+                   aria-label="{{ __('Game yêu thích') }}" title="{{ __('Game yêu thích') }}">
+                    <svg class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.6 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.6 0 5.7 3.5 4.5 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>
+                </a>
 
                 {{-- Chuyển ngôn ngữ --}}
                 <div x-data="{ open: false }" class="relative hidden sm:block" x-on:click.outside="open = false">
                     <button type="button" x-on:click="open = !open" :aria-expanded="open" aria-label="{{ __('Ngôn ngữ') }}"
-                            class="flex h-11 items-center gap-1.5 rounded-full border border-white/10 bg-ink-900 px-3.5 font-semibold text-slate-200 uppercase transition hover:border-white/20 hover:bg-white/5">
-                        <svg class="size-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg>
+                            class="wg-chip h-11 px-3.5 uppercase">
+                        <svg class="size-5 text-slate-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg>
                         {{ $locale }}
                     </button>
                     <div x-show="open" x-cloak x-transition.origin.top.right class="absolute right-0 mt-2 w-44 overflow-hidden rounded-2xl border border-white/10 bg-ink-800 p-1.5 shadow-2xl">
@@ -129,8 +136,8 @@
 
                 @auth
                     <div x-data="{ open: false }" class="relative" x-on:click.outside="open = false">
-                        <button type="button" x-on:click="open = !open" class="flex items-center gap-2 rounded-full ring-1 ring-white/10 transition hover:ring-white/30" aria-label="{{ auth()->user()->name }}">
-                            <img src="{{ auth()->user()->avatarUrl() }}" alt="" class="size-10 rounded-full bg-ink-700" width="40" height="40">
+                        <button type="button" x-on:click="open = !open" class="wg-chip size-10 p-0.5 sm:size-11" aria-label="{{ auth()->user()->name }}">
+                            <img src="{{ auth()->user()->avatarUrl() }}" alt="" class="size-full rounded-full object-cover" width="40" height="40">
                         </button>
                         <div x-show="open" x-cloak class="absolute right-0 mt-2 w-48 overflow-hidden rounded-lg border border-white/10 bg-ink-800 shadow-xl">
                             <div class="border-b border-white/10 px-3 py-2">

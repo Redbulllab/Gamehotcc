@@ -11,7 +11,6 @@
     "Bình luận của bạn đang chờ duyệt.": "Your comment is awaiting moderation.",
     "Bạn bình luận quá nhanh, thử lại sau ít phút.": "You're commenting too fast. Please try again in a few minutes.",
     "Bạn vẫn có thể chơi game ngay. Cần xác minh email để bình luận.": "You can start playing right away. Email verification is required to comment.",
-    "Bạn đang đăng nhập bằng Google. Đặt mật khẩu để có thể đăng nhập bằng email.": "You signed in with Google. Set a password to also log in with your email.",
     "Bản xem trước dành cho quản trị – game chưa được xuất bản.": "Admin preview – this game is not published yet.",
     "Bảng xếp hạng": "Leaderboard",
     "Bảng xếp hạng :game": ":game leaderboard",
@@ -270,5 +269,10 @@
     "Đổi ảnh đại diện": "Change avatar",
     "Chia sẻ hồ sơ": "Share profile",
     "Đã sao chép liên kết": "Link copied",
-    "Chưa có game yêu thích.": "No favorite games yet."
+    "Chưa có game yêu thích.": "No favorite games yet.",
+    "Chọn ảnh": "Choose photo",
+    "Bạn đang đăng nhập bằng Google hoặc Facebook. Đặt mật khẩu để có thể đăng nhập bằng email.": "You signed in with Google or Facebook. Set a password to also log in with your email.",
+    "Bấm ♥ trên trang game để lưu vào đây.": "Tap ♥ on a game page to save it here.",
+    "Khám phá game": "Explore games",
+    "Yêu thích": "Favorite"
 }

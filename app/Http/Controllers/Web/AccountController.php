@@ -20,6 +20,14 @@ class AccountController extends Controller
         return view('pages.account.edit', ['user' => $request->user()]);
     }
 
+    /** Game yêu thích của tôi (nút ♥ trên header) */
+    public function favorites(Request $request): View
+    {
+        return view('pages.account.favorites', [
+            'games' => $request->user()->favoriteGames()->published()->orderByDesc('favorites.created_at')->paginate(24),
+        ]);
+    }
+
     public function updateProfile(Request $request): RedirectResponse
     {
         $user = $request->user();

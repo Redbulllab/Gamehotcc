@@ -43,7 +43,8 @@
     autoplay: máy tính tải game ngay; điện thoại vẫn hiện nút "Chơi ngay" (cần cú chạm để bật toàn màn hình).
     Host bridge (resources/js/game-host.js) nhận lệnh WG SDK qua postMessage.
 --}}
-<div x-data="gameFrame(@js($config))" {{ $attributes->class('w-full') }}>
+{{-- Nút toàn màn hình nằm ngoài khung (thanh công cụ trang game): gửi sự kiện wg:fullscreen --}}
+<div x-data="gameFrame(@js($config))" x-on:wg:fullscreen.window="toggleFullscreen()" {{ $attributes->class('w-full') }}>
     <div x-ref="wrap"
          class="wg-play-surface relative overflow-hidden"
          :class="(fullscreen || pseudo) && 'wg-fs fixed! inset-0! z-[60]! m-0! h-[100dvh]! w-full! aspect-auto! rounded-none!'"
@@ -118,7 +119,7 @@
                 <div x-transition class="pointer-events-auto rounded-lg px-3 py-2 text-sm font-semibold shadow-xl backdrop-blur"
                      :class="{ 'bg-emerald-500/90 text-ink-900': t.type === 'success', 'bg-ink-800/95 text-slate-100': t.type === 'info' || t.type === 'login' }">
                     <span x-text="t.text"></span>
-                    <a x-show="t.type === 'login'" href="{{ route('login', ['redirect' => url()->current()]) }}" class="ml-1 underline">{{ __('Đăng nhập') }}</a>
+                    <a x-show="t.type === 'login'" href="{{ route('login', ['redirect' => url()->current()]) }}" x-on:click.prevent="$dispatch('wg:login')" class="ml-1 underline">{{ __('Đăng nhập') }}</a>
                 </div>
             </template>
         </div>
@@ -129,11 +130,4 @@
                 aria-label="{{ __('Thoát toàn màn hình') }}">✕</button>
     </div>
 
-    <div class="mt-2 flex items-center justify-end gap-2">
-        {{ $slot }}
-        <button type="button" x-on:click="toggleFullscreen()"
-                class="rounded-lg bg-ink-700 px-3 py-1.5 text-sm hover:bg-ink-800" aria-label="{{ __('Toàn màn hình') }}">
-            ⛶ <span class="hidden sm:inline">{{ __('Toàn màn hình') }}</span>
-        </button>
-    </div>
 </div>
