@@ -41,9 +41,8 @@ Không cần kho ứng dụng bạn vẫn có biểu tượng giống hệt app.
 **Trên Android (Chrome):**
 
 1. Mở gamehotcc bằng Chrome.
-2. Nếu thấy gợi ý "Cài ngay" hiện ở cuối màn hình, chạm vào và xác nhận.
-3. Nếu không thấy, chạm menu ⋮ ở góc trên bên phải, chọn "Thêm vào màn hình chính" hoặc "Cài đặt ứng dụng".
-4. Xác nhận, biểu tượng sẽ nằm trên màn hình chính.
+2. Chạm menu ⋮ ở góc trên bên phải, chọn "Thêm vào màn hình chính" hoặc "Cài đặt ứng dụng".
+3. Xác nhận, biểu tượng sẽ nằm trên màn hình chính.
 
 **Trên iPhone và iPad (Safari):**
 

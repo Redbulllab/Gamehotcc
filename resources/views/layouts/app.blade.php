@@ -204,14 +204,10 @@
                 <li><a href="{{ lroute('terms') }}" class="hover:text-white">{{ __('Điều khoản sử dụng') }}</a></li>
                 <li><a href="{{ lroute('sitemap.page') }}" class="hover:text-white">{{ __('Sơ đồ trang web') }}</a></li>
                 <li><button type="button" x-data x-on:click="$dispatch('wg:cookie-settings')" class="hover:text-white">{{ __('Cài đặt cookie') }}</button></li>
-                {{-- Ẩn khi đang mở như ứng dụng (html.is-standalone) --}}
-                <li class="[.is-standalone_&]:hidden"><button type="button" x-data x-on:click="window.dispatchEvent(new Event('wg:install'))" class="font-semibold text-brand-400 hover:text-white">📲 {{ __('Cài ứng dụng') }}</button></li>
             </ul>
         </div>
     </footer>
     <x-cookie-consent />
-    {{-- Không tự hiện gợi ý cài đặt ở trang chơi game (không làm phiền lúc đang chơi) --}}
-    <x-install-app :auto-show="! request()->routeIs('games.show', '*.games.show')" />
     @stack('jsonld')
     @stack('scripts')
     {!! $settings['footer'] ?? '' !!}

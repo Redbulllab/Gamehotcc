@@ -41,9 +41,8 @@ You do not need an app store to get an app-like icon. Your phone's browser can a
 **On Android (Chrome):**
 
 1. Open gamehotcc in Chrome.
-2. If you see an "Install" suggestion at the bottom of the screen, tap it and confirm.
-3. If not, tap the ⋮ menu at the top right and choose "Add to Home screen" or "Install app".
-4. Confirm, and the icon appears on your home screen.
+2. Tap the ⋮ menu at the top right and choose "Add to Home screen" or "Install app".
+3. Confirm, and the icon appears on your home screen.
 
 **On iPhone and iPad (Safari):**
 

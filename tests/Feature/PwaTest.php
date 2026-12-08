@@ -7,7 +7,7 @@ use App\Models\GameVersion;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-/** "Thêm vào Màn hình chính" / cài ứng dụng: manifest, biểu tượng, service worker, thẻ gợi ý */
+/** Tài nguyên PWA và giao diện công khai. */
 class PwaTest extends TestCase
 {
     use RefreshDatabase;
@@ -36,25 +36,26 @@ class PwaTest extends TestCase
         $this->assertSame('en', $this->get('/manifest.webmanifest?lang=xx')->json('lang'));
     }
 
-    public function test_pages_link_manifest_icons_and_install_prompt(): void
+    public function test_pages_link_manifest_and_icons(): void
     {
         $html = $this->get('/')->assertOk()->getContent();
         $this->assertStringContainsString('rel="manifest" href="'.route('manifest', ['lang' => 'en']).'"', $html);
         $this->assertStringContainsString('rel="apple-touch-icon"', $html);
         $this->assertStringContainsString('apple-mobile-web-app-capable', $html);
-        $this->assertStringContainsString('installApp({ autoShow: true })', $html);
 
         $this->assertFileExists(public_path('sw.js'));
         $this->assertFileExists(public_path('offline.html'));
         $this->assertFileExists(public_path('icons/apple-touch-icon.png'));
     }
 
-    public function test_install_prompt_does_not_auto_show_on_game_page(): void
+    public function test_public_pages_omit_the_install_dialog_and_footer_trigger(): void
     {
         $game = Game::factory()->published()->create();
         $v = GameVersion::create(['game_id' => $game->id, 'version_number' => 1, 'disk' => 'games', 'path' => 'x', 'status' => 'ready']);
         $game->forceFill(['current_version_id' => $v->id])->save();
 
-        $this->get($game->fresh()->url())->assertOk()->assertSee('installApp({ autoShow: false })', false);
+        foreach (['/', route('login'), $game->fresh()->url()] as $url) {
+            $this->get($url)->assertOk()->assertDontSee('installApp(', false)->assertDontSee('wg:install', false);
+        }
     }
 }
