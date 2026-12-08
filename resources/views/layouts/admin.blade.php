@@ -11,6 +11,7 @@
         ['admin.stats', 'Thống kê', null, 'admin.stats'],
         ['admin.games.index', 'Game', null, 'admin.games.*|admin.versions.*'],
         ['admin.catalog.index', 'Danh mục & tag', null, 'admin.catalog.*'],
+        ['admin.pages.index', 'Trang nội dung', null, 'admin.pages.*'],
         ['admin.scores.index', 'Điểm số', $todo['scores'], 'admin.scores.*'],
         ['admin.users.index', 'Người dùng', null, 'admin.users.*'],
         ['admin.comments.index', 'Bình luận', $todo['comments'], 'admin.comments.*'],

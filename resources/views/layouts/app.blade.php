@@ -90,13 +90,13 @@
 
             {{-- Tìm kiếm có gợi ý --}}
             <form x-data="searchBox('{{ route('search.suggest') }}', '{{ $locale }}')" action="{{ lroute('search') }}" method="GET"
-                  class="relative mx-auto w-full min-w-0 max-w-md" x-on:click.outside="open = false" role="search">
+                  class="relative mx-auto w-full min-w-0 max-w-xl" x-on:click.outside="open = false" role="search">
                 <input type="search" name="q" value="{{ request()->routeIs('search', '*.search') ? request('q') : '' }}"
                        x-model="q" x-on:input.debounce.250ms="fetch()" x-on:focus="open = items.length > 0"
                        x-on:keydown.down.prevent="move(1)" x-on:keydown.up.prevent="move(-1)" x-on:keydown.enter="go($event)"
                        placeholder="{{ __('Tìm game…') }}" autocomplete="off" aria-label="{{ __('Tìm game') }}"
-                       class="w-full rounded-full border border-white/10 bg-ink-900 px-4 py-2 pl-10 text-sm placeholder:text-slate-500 focus:border-brand-500 focus:outline-none">
-                <svg class="pointer-events-none absolute top-2.5 left-3.5 size-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                       class="h-10 w-full rounded-full border border-white/10 bg-ink-900 pr-4 pl-11 text-sm placeholder:text-slate-500 transition hover:border-white/20 focus:border-brand-400/70 focus:bg-black focus:outline-none sm:h-11 sm:text-[15px] [&::-webkit-search-cancel-button]:hidden">
+                <svg class="pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
                 <ul x-show="open" x-cloak class="absolute inset-x-0 top-full mt-2 overflow-hidden rounded-xl border border-white/10 bg-ink-800 shadow-2xl">
                     <template x-for="(item, i) in items" :key="item.url">
                         <li><a :href="item.url" class="flex items-center gap-3 px-3 py-2 text-sm hover:bg-white/5" :class="i === active && 'bg-white/10'">
@@ -113,18 +113,24 @@
 
                 {{-- Chuyển ngôn ngữ --}}
                 <div x-data="{ open: false }" class="relative hidden sm:block" x-on:click.outside="open = false">
-                    <button type="button" x-on:click="open = !open" class="rounded-md px-2 py-1 font-semibold text-slate-300 uppercase hover:bg-white/5" aria-label="{{ __('Ngôn ngữ') }}">{{ $locale }}</button>
-                    <div x-show="open" x-cloak class="absolute right-0 mt-2 w-40 overflow-hidden rounded-lg border border-white/10 bg-ink-800 shadow-xl">
+                    <button type="button" x-on:click="open = !open" :aria-expanded="open" aria-label="{{ __('Ngôn ngữ') }}"
+                            class="flex h-11 items-center gap-1.5 rounded-full border border-white/10 bg-ink-900 px-3.5 font-semibold text-slate-200 uppercase transition hover:border-white/20 hover:bg-white/5">
+                        <svg class="size-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg>
+                        {{ $locale }}
+                    </button>
+                    <div x-show="open" x-cloak x-transition.origin.top.right class="absolute right-0 mt-2 w-44 overflow-hidden rounded-2xl border border-white/10 bg-ink-800 p-1.5 shadow-2xl">
                         @foreach (config('worldgame.locales') as $code => $info)
-                            <a href="{{ $alternates[$code] }}" hreflang="{{ $code }}" class="block px-3 py-2 hover:bg-white/5 {{ $code === $locale ? 'text-brand-400' : '' }}">{{ $info['name'] }}</a>
+                            <a href="{{ $alternates[$code] }}" hreflang="{{ $code }}" @class(['flex items-center justify-between rounded-xl px-3 py-2 hover:bg-white/5', 'text-brand-400' => $code === $locale])>
+                                {{ $info['name'] }}<span class="text-xs font-semibold text-slate-500 uppercase">{{ $code }}</span>
+                            </a>
                         @endforeach
                     </div>
                 </div>
 
                 @auth
                     <div x-data="{ open: false }" class="relative" x-on:click.outside="open = false">
-                        <button type="button" x-on:click="open = !open" class="flex items-center gap-2">
-                            <img src="{{ auth()->user()->avatarUrl() }}" alt="" class="size-8 rounded-full bg-ink-700" width="32" height="32">
+                        <button type="button" x-on:click="open = !open" class="flex items-center gap-2 rounded-full ring-1 ring-white/10 transition hover:ring-white/30" aria-label="{{ auth()->user()->name }}">
+                            <img src="{{ auth()->user()->avatarUrl() }}" alt="" class="size-10 rounded-full bg-ink-700" width="40" height="40">
                         </button>
                         <div x-show="open" x-cloak class="absolute right-0 mt-2 w-48 overflow-hidden rounded-lg border border-white/10 bg-ink-800 shadow-xl">
                             <div class="border-b border-white/10 px-3 py-2">
@@ -142,7 +148,9 @@
                         </div>
                     </div>
                 @else
-                    <a href="{{ route('login', ['redirect' => url()->current()]) }}" class="rounded-full bg-brand-500 px-4 py-1.5 font-semibold hover:bg-brand-600">{{ __('Đăng nhập') }}</a>
+                    {{-- Có JS: mở popup; không có JS: sang trang đăng nhập --}}
+                    <a href="{{ route('login', ['redirect' => url()->current()]) }}" x-data x-on:click.prevent="$dispatch('wg:login')"
+                       class="flex h-10 items-center rounded-full bg-brand-400 px-4 font-bold whitespace-nowrap text-ink-900 transition hover:brightness-110 sm:h-11 sm:px-5">{{ __('Đăng nhập') }}</a>
                 @endauth
             </div>
         </div>
@@ -151,7 +159,7 @@
     {{-- Danh mục dọc: cố định bên trái trên máy tính, ngăn kéo trên điện thoại --}}
     <div x-show="nav" x-cloak x-on:click="nav = false" class="fixed inset-0 z-40 bg-black/60 lg:hidden" aria-hidden="true"></div>
     <nav id="site-nav" aria-label="{{ __('Danh mục') }}"
-         class="fixed top-0 bottom-0 left-0 z-50 w-56 -translate-x-full overflow-y-auto border-r border-white/10 bg-ink-800 px-2 py-3 text-sm transition-transform [scrollbar-width:thin] lg:top-[57px] lg:z-30 lg:translate-x-0"
+         class="fixed top-0 bottom-0 left-0 z-50 w-56 -translate-x-full overflow-y-auto border-r border-white/10 bg-ink-800 px-2 py-3 text-sm transition-transform [scrollbar-width:thin] lg:top-[61px] lg:z-30 lg:translate-x-0"
          :class="nav && 'translate-x-0!'">
         @php
             $navLink = 'flex items-center gap-3 rounded-lg px-3 py-2 font-semibold text-slate-300 hover:bg-white/5 hover:text-white';
@@ -207,6 +215,11 @@
             </ul>
         </div>
     </footer>
+    @guest
+        @unless (request()->routeIs('login', 'register', 'password.*'))
+            @include('auth.partials.login-modal')
+        @endunless
+    @endguest
     <x-cookie-consent />
     @stack('jsonld')
     @stack('scripts')

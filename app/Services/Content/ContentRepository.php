@@ -9,20 +9,19 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 /**
- * Nội dung viết tay dạng Markdown trong resources/content (quản lý bằng git, deploy cùng code):
- *   blog/<key>.<locale>.md         bài blog (front matter: slug, title, description, date, cover, games, categories)
- *   categories/<slug>.<locale>.md  bài giới thiệu dài + FAQ cho trang danh mục (front matter: intro, title)
- *   pages/<name>.<locale>.md       trang tĩnh (giới thiệu…)
+ * Nội dung Markdown:
+ *   resources/content/blog/<key>.<locale>.md  bài blog (front matter: slug, title, description, date, cover, games, categories)
+ *   bài giới thiệu + FAQ danh mục, trang tĩnh: nhập ở quản trị (lưu DB), hiển thị qua markdown()
  *
  * Liên kết nội bộ viết dạng [chữ](game:slug) [chữ](category:slug) [chữ](post:key) [chữ](page:about)
  * -> tự thành URL đúng ngôn ngữ. Đoạn chỉ có {{games:a,b,c}} -> hàng thẻ game.
  * Bài có date ở tương lai được tự đăng khi tới ngày (lên lịch đăng bài).
  *
- * Kết quả phân tích được cache; khoá cache đổi khi bất kỳ file nào đổi (tên + thời gian sửa).
+ * Kết quả phân tích được cache; khoá cache đổi khi file blog đổi (tên + thời gian sửa) hoặc nội dung nhập ở quản trị đổi.
  */
 class ContentRepository
 {
-    private const TYPES = ['blog', 'categories', 'pages'];
+    private const TYPES = ['blog'];
 
     private const PAGE_ROUTES = [
         'about' => 'about', 'blog' => 'blog.index', 'new' => 'games.new', 'popular' => 'games.popular',
@@ -122,14 +121,21 @@ class ContentRepository
 
     // ---------------------------------------------------------- danh mục / trang
 
-    public function category(string $slug, ?string $locale = null): ?ContentDoc
+    /**
+     * Markdown nhập ở quản trị -> ContentDoc (cache theo nội dung). $faq: các câu hỏi dạng "### Câu hỏi" + câu trả lời.
+     * Không có nội dung => null.
+     */
+    public function markdown(string $type, string $key, ?string $body, ?string $faq = null, array $meta = [], ?string $locale = null): ?ContentDoc
     {
-        return $this->load()['categories'][$slug][$locale ?? app()->getLocale()] ?? null;
-    }
+        if (blank($body) && blank($faq)) {
+            return null;
+        }
+        $locale ??= app()->getLocale();
+        $postSlugs = $this->postSlugs();
+        $hash = md5(serialize([$type, $key, $locale, $meta, $body, $faq, $postSlugs]));
 
-    public function page(string $name, ?string $locale = null): ?ContentDoc
-    {
-        return $this->load()['pages'][$name][$locale ?? app()->getLocale()] ?? null;
+        return Cache::remember("content:md:{$hash}", now()->addWeek(),
+            fn () => $this->parse($type, $key, $locale, $meta, (string) $body, (string) $faq, $postSlugs));
     }
 
     // ---------------------------------------------------------- hiển thị
@@ -187,7 +193,7 @@ class ContentRepository
             if (! preg_match('/^(.+)\.([a-z]{2})\.md$/', basename($file), $n) || ! in_array($n[2], Localization::locales(), true)) {
                 continue;
             }
-            [$meta, $body] = $this->splitFrontMatter((string) file_get_contents($file));
+            [$meta, $body] = self::splitFrontMatter((string) file_get_contents($file));
             $raw[] = [$type, $n[1], $n[2], $meta, $body];
         }
         $postSlugs = [];
@@ -200,26 +206,46 @@ class ContentRepository
         // Lượt 2: Markdown -> HTML
         $docs = [];
         foreach ($raw as [$type, $key, $locale, $meta, $body]) {
-            [$main, $faqMd] = array_pad(preg_split('/^<!--\s*faq\s*-->\s*$/mi', $body, 2), 2, '');
-            $html = $this->render($main, $locale, $postSlugs);
-            [$html, $toc] = $this->headingIds($html);
-            $faq = [];
-            foreach (preg_split('/^###\s+/m', trim($faqMd)) as $chunk) {
-                if (trim($chunk) === '') {
-                    continue;
-                }
-                [$q, $a] = array_pad(explode("\n", $chunk, 2), 2, '');
-                $faq[] = ['q' => trim($q), 'a' => $this->render(trim($a), $locale, $postSlugs)];
-            }
-            $words = str_word_count(strip_tags($html.implode(' ', array_column($faq, 'a'))), 0, 'àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ0123456789');
-            $docs[$type][$key][$locale] = new ContentDoc($type, $key, $locale, $meta, $html, $toc, $faq, $words);
+            [$main, $faq] = array_pad(preg_split('/^<!--\s*faq\s*-->\s*$/mi', $body, 2), 2, '');
+            $docs[$type][$key][$locale] = $this->parse($type, $key, $locale, $meta, $main, $faq, $postSlugs);
         }
 
         return $docs;
     }
 
-    /** @return array{0: array<string,string>, 1: string} */
-    private function splitFrontMatter(string $text): array
+    /** slug bài blog để đổi link post:key @return array<string, array<string,string>> locale => key => slug */
+    private function postSlugs(): array
+    {
+        $slugs = [];
+        foreach ($this->load()['blog'] ?? [] as $key => $byLocale) {
+            foreach ($byLocale as $locale => $doc) {
+                $slugs[$locale][$key] = $doc->slug();
+            }
+        }
+
+        return $slugs;
+    }
+
+    /** @param array<string, array<string,string>> $postSlugs */
+    private function parse(string $type, string $key, string $locale, array $meta, string $main, string $faqMd, array $postSlugs): ContentDoc
+    {
+        $html = $this->render($main, $locale, $postSlugs);
+        [$html, $toc] = $this->headingIds($html);
+        $faq = [];
+        foreach (preg_split('/^###\s+/m', trim(str_replace("\r\n", "\n", $faqMd))) as $chunk) {
+            if (trim($chunk) === '') {
+                continue;
+            }
+            [$q, $a] = array_pad(explode("\n", $chunk, 2), 2, '');
+            $faq[] = ['q' => trim($q), 'a' => $this->render(trim($a), $locale, $postSlugs)];
+        }
+        $words = str_word_count(strip_tags($html.implode(' ', array_column($faq, 'a'))), 0, 'àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ0123456789');
+
+        return new ContentDoc($type, $key, $locale, $meta, $html, $toc, $faq, $words);
+    }
+
+    /** Tách front matter "--- key: value ---" khỏi thân bài @return array{0: array<string,string>, 1: string} */
+    public static function splitFrontMatter(string $text): array
     {
         $text = str_replace("\r\n", "\n", ltrim($text, "\u{FEFF}"));
         if (! preg_match('/^---\n(.*?)\n---\n?(.*)$/s', $text, $m)) {

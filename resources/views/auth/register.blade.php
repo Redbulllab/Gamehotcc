@@ -5,9 +5,7 @@
 
 @section('content')
     <x-auth-card :title="__('Tạo tài khoản')" :subtitle="__('Miễn phí. Lưu điểm lên bảng xếp hạng, nhận huy hiệu và lên cấp.')">
-        @if (\App\Http\Controllers\Auth\GoogleController::enabled())
-            @include('auth.partials.google-button')
-        @endif
+        @include('auth.partials.social-buttons')
 
         <form method="POST" action="{{ route('register') }}" class="space-y-4"
               x-data="{ name: @js(old('name', '')), username: @js(old('username', '')), touched: {{ old('username') ? 'true' : 'false' }} }">

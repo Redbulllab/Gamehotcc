@@ -22,6 +22,16 @@
                 <x-field :name="'description_'.$tab" label="Mô tả mặc định" type="textarea" maxlength="500"
                          :value="$settings['description_'.$tab] ?? null" :placeholder="__('website.description', [], $tab)" />
             </section>
+            <section class="space-y-4 rounded-xl bg-ink-800 p-5">
+                <div>
+                    <h2 class="font-semibold">Đoạn giới thiệu cuối trang chủ</h2>
+                    <p class="mt-1 text-sm text-slate-400"><code>:app</code> = tên website, <code>:count</code> = số game đang hiện. Xóa trắng rồi lưu để quay về nội dung mặc định.</p>
+                </div>
+                <x-field :name="'home_heading_'.$tab" label="Tiêu đề" maxlength="200"
+                         :value="($settings['home_heading_'.$tab] ?? null) ?: __('website.home_heading', [], $tab)" />
+                <x-field :name="'home_intro_'.$tab" label="Nội dung" type="textarea" maxlength="3000" class="min-h-32"
+                         :value="($settings['home_intro_'.$tab] ?? null) ?: __('website.home_intro', [], $tab)" />
+            </section>
         @else
             <section class="space-y-4 rounded-xl bg-ink-800 p-5">
                 <h2 class="font-semibold">Hiển thị trên Google</h2>

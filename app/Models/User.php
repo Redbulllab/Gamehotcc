@@ -18,10 +18,10 @@ class User extends Authenticatable implements MustVerifyEmail
     use HasFactory, Notifiable;
 
     protected $fillable = [
-        'name', 'username', 'email', 'password', 'google_id', 'avatar_path', 'bio', 'locale',
+        'name', 'username', 'email', 'password', 'google_id', 'facebook_id', 'avatar_path', 'bio', 'locale',
     ];
 
-    protected $hidden = ['password', 'remember_token', 'google_id'];
+    protected $hidden = ['password', 'remember_token', 'google_id', 'facebook_id'];
 
     protected function casts(): array
     {

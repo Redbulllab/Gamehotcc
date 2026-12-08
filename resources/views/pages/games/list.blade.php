@@ -47,7 +47,7 @@
         @endif
     </div>
 
-    {{-- Bài giới thiệu thể loại + FAQ (resources/content/categories) – chỉ ở trang 1 --}}
+    {{-- Bài giới thiệu thể loại + FAQ (sửa ở Quản trị › Danh mục) – chỉ ở trang 1 --}}
     @if ($article)
         <section class="mt-12 grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
             <div class="rounded-3xl bg-ink-800 p-6 shadow-sm ring-1 ring-white/5 sm:p-8">

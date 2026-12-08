@@ -9,6 +9,8 @@ use App\Models\Tag;
 use App\Services\Media\ImageProcessor;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -25,7 +27,7 @@ class CatalogController extends Controller
     public function index(): View
     {
         return view('admin.catalog.index', [
-            'categories' => Category::withCount('games')->orderBy('sort_order')->get(),
+            'categories' => Category::withCount('games')->with('article')->orderBy('sort_order')->get(),
             'tags' => Tag::withCount('games')->orderBy('slug')->get(),
         ]);
     }
@@ -82,6 +84,7 @@ class CatalogController extends Controller
     private function saveCategory(Request $request, Category $category): Category
     {
         $data = $this->categoryData($request, $category);
+        $article = Arr::pull($data, 'article');
         $old = $category->icon_path;
         $uploaded = null;
         if ($file = $request->file('icon_file')) {
@@ -95,7 +98,13 @@ class CatalogController extends Controller
         }
 
         try {
-            $category->fill($data)->save();
+            DB::transaction(function () use ($category, $data, $article) {
+                $category->fill($data)->save();
+                // Chỉ tạo bản ghi bài viết khi có nội dung
+                if ($category->article || array_filter(Arr::flatten($article))) {
+                    $category->article()->updateOrCreate([], $article);
+                }
+            });
         } catch (\Throwable $error) {
             $this->images->delete($uploaded);
             throw $error;
@@ -120,15 +129,22 @@ class CatalogController extends Controller
             'icon_file' => ['nullable', 'file', 'mimes:svg,png,jpg,jpeg', 'max:1024'],
             'remove_icon' => ['sometimes', 'boolean'],
             'sort_order' => ['nullable', 'integer', 'between:0,999'],
+            'body_vi' => ['nullable', 'string', 'max:50000'],
+            'body_en' => ['nullable', 'string', 'max:50000'],
+            'faq_vi' => ['nullable', 'string', 'max:20000'],
+            'faq_en' => ['nullable', 'string', 'max:20000'],
         ]);
+        // Đủ 2 ngôn ngữ (ô để trống = null) để xóa được bản dịch cũ
+        $translations = fn (string $field) => ['vi' => $data[$field.'_vi'] ?? null, 'en' => $data[$field.'_en'] ?? null];
 
         return [
             'slug' => $data['slug'],
-            'name' => array_filter(['vi' => $data['name_vi'], 'en' => $data['name_en'] ?? null]),
-            'description' => array_filter(['vi' => $data['description_vi'] ?? null, 'en' => $data['description_en'] ?? null]) ?: null,
+            'name' => array_filter($translations('name')),
+            'description' => $translations('description'),
             'icon' => $data['icon'] ?? null,
             'sort_order' => (int) ($data['sort_order'] ?? 0),
             'is_active' => $request->boolean('is_active', true),
+            'article' => ['body' => $translations('body'), 'faq' => $translations('faq')],
         ];
     }
 

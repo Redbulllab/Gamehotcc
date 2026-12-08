@@ -71,6 +71,12 @@ html { color-scheme: dark; }
 }
 
 /* Bài viết (blog, giới thiệu, nội dung danh mục) */
+/* Ô nhập & nhãn trong form quản trị (lớp components: tiện ích như w-24, font-mono vẫn ghi đè được) */
+@layer components {
+    .wg-input { @apply w-full rounded-lg border border-white/10 bg-ink-900 px-3 py-2 text-sm placeholder:text-slate-600 focus:border-brand-400 focus:outline-none; }
+    .wg-label { @apply mb-1 block text-xs font-medium text-slate-400; }
+}
+
 .wg-prose { color: var(--color-slate-300); line-height: 1.75; font-size: 1.02rem; }
 .wg-prose > * + * { margin-top: 1rem; }
 .wg-prose h2 { margin-top: 2.2rem; font-size: 1.4rem; line-height: 1.3; font-weight: 800; color: var(--color-slate-100); scroll-margin-top: 7rem; }

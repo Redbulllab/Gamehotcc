@@ -114,24 +114,24 @@ class AuthTest extends TestCase
         $this->assertGuest();
     }
 
-    private function fakeGoogle(string $id, string $email, bool $verified = true, string $name = 'Trần Bình'): void
+    private function fakeSocial(string $provider, string $id, ?string $email, bool $verified = true, string $name = 'Trần Bình'): void
     {
-        config(['services.google.client_id' => 'x', 'services.google.client_secret' => 'y']);
+        config(["services.$provider.client_id" => 'x', "services.$provider.client_secret" => 'y']);
 
-        $google = (new SocialiteUser)->setRaw(['email_verified' => $verified])->map([
-            'id' => $id, 'name' => $name, 'email' => $email, 'avatar' => 'https://lh3.googleusercontent.com/a/x',
+        $social = (new SocialiteUser)->setRaw(['email_verified' => $verified])->map([
+            'id' => $id, 'name' => $name, 'email' => $email, 'avatar' => 'https://example.com/a.png',
         ]);
-        $provider = Mockery::mock(Provider::class);
-        $provider->shouldReceive('user')->once()->andReturn($google);
-        // once(): gọi fakeGoogle lần 2 trong cùng test sẽ dùng kỳ vọng mới
-        Socialite::shouldReceive('driver')->with('google')->once()->andReturn($provider);
+        $driver = Mockery::mock(Provider::class);
+        $driver->shouldReceive('user')->once()->andReturn($social);
+        // once(): gọi fakeSocial lần 2 trong cùng test sẽ dùng kỳ vọng mới
+        Socialite::shouldReceive('driver')->with($provider)->once()->andReturn($driver);
     }
 
     public function test_google_login_creates_verified_account(): void
     {
-        $this->fakeGoogle('g-1', 'binh@gmail.com');
+        $this->fakeSocial('google', 'g-1', 'binh@gmail.com');
 
-        $this->get(route('auth.google.callback'))->assertRedirect(route('home'));
+        $this->get(route('auth.social.callback', 'google'))->assertRedirect(route('home'));
 
         $user = User::where('google_id', 'g-1')->firstOrFail();
         $this->assertAuthenticatedAs($user);
@@ -144,22 +144,61 @@ class AuthTest extends TestCase
     {
         $existing = User::factory()->create(['email' => 'link@gmail.com']);
 
-        $this->fakeGoogle('g-2', 'link@gmail.com', verified: false);
-        $this->get(route('auth.google.callback'))->assertRedirect(route('login'));
+        $this->fakeSocial('google', 'g-2', 'link@gmail.com', verified: false);
+        $this->get(route('auth.social.callback', 'google'))->assertRedirect(route('login'));
         $this->assertGuest();
         $this->assertNull($existing->fresh()->google_id);
 
-        $this->fakeGoogle('g-2', 'link@gmail.com', verified: true);
-        $this->get(route('auth.google.callback'));
+        $this->fakeSocial('google', 'g-2', 'link@gmail.com', verified: true);
+        $this->get(route('auth.social.callback', 'google'));
         $this->assertAuthenticatedAs($existing);
         $this->assertSame('g-2', $existing->fresh()->google_id);
     }
 
-    public function test_google_routes_hidden_when_not_configured(): void
+    public function test_facebook_login_creates_and_links_accounts(): void
     {
-        config(['services.google.client_id' => null]);
-        $this->get(route('auth.google'))->assertNotFound();
-        $this->get(route('login'))->assertDontSee('Google');
+        // Không có email (đăng ký Facebook bằng số điện thoại) => không tạo tài khoản
+        $this->fakeSocial('facebook', 'f-0', null);
+        $this->get(route('auth.social.callback', 'facebook'))->assertRedirect(route('login'))->assertSessionHasErrors('email');
+        $this->assertGuest();
+
+        $this->fakeSocial('facebook', 'f-1', 'an@example.com', name: 'Lê An');
+        $this->get(route('auth.social.callback', 'facebook'))->assertRedirect(route('home'));
+        $user = User::where('facebook_id', 'f-1')->firstOrFail();
+        $this->assertAuthenticatedAs($user);
+        $this->assertTrue($user->hasVerifiedEmail());
+
+        // Tài khoản email sẵn có được liên kết (Facebook chỉ trả email đã xác nhận)
+        $this->post(route('logout'));
+        $existing = User::factory()->create(['email' => 'cu@example.com']);
+        $this->fakeSocial('facebook', 'f-2', 'cu@example.com');
+        $this->get(route('auth.social.callback', 'facebook'));
+        $this->assertAuthenticatedAs($existing);
+        $this->assertSame('f-2', $existing->fresh()->facebook_id);
+    }
+
+    public function test_social_routes_hidden_when_not_configured(): void
+    {
+        config(['services.google.client_id' => null, 'services.facebook.client_id' => null]);
+        $this->get(route('auth.social', 'google'))->assertNotFound();
+        $this->get(route('auth.social', 'facebook'))->assertNotFound();
+        $this->get('/auth/twitter')->assertNotFound();
+        $this->get(route('login'))->assertDontSee('Google')->assertDontSee('Facebook');
+
+        config(['services.facebook.client_id' => 'x', 'services.facebook.client_secret' => 'y']);
+        $this->get(route('login'))->assertSee('Continue with Facebook')->assertDontSee('Google');
+    }
+
+    public function test_guest_header_opens_login_popup_that_returns_to_current_page(): void
+    {
+        $this->get('/')->assertSee('wg:login')->assertSee('login-modal-title', false)
+            ->assertSee('name="redirect" value="'.url('/').'"', false);
+        $this->get(route('login'))->assertDontSee('login-modal-title', false);
+
+        $user = User::factory()->create(['password' => 'matkhau123']);
+        $this->post(route('login'), ['email' => $user->email, 'password' => 'matkhau123', 'redirect' => url('/vi')])
+            ->assertRedirect(url('/vi'));
+        $this->get('/')->assertDontSee('login-modal-title', false);
     }
 
     public function test_auth_pages_follow_last_visited_language(): void

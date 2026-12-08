@@ -134,8 +134,8 @@ Route::middleware('guest')->group(function () {
     Route::get('reset-password/{token}', [Auth\PasswordResetController::class, 'edit'])->name('password.reset');
     Route::post('reset-password', [Auth\PasswordResetController::class, 'update'])->middleware('throttle:10,1')->name('password.update');
 
-    Route::get('auth/google', [Auth\GoogleController::class, 'redirect'])->name('auth.google');
-    Route::get('auth/google/callback', [Auth\GoogleController::class, 'callback'])->name('auth.google.callback');
+    Route::get('auth/{provider}', [Auth\SocialLoginController::class, 'redirect'])->whereIn('provider', array_keys(Auth\SocialLoginController::PROVIDERS))->name('auth.social');
+    Route::get('auth/{provider}/callback', [Auth\SocialLoginController::class, 'callback'])->whereIn('provider', array_keys(Auth\SocialLoginController::PROVIDERS))->name('auth.social.callback');
 });
 
 Route::middleware('auth')->group(function () {
@@ -185,6 +185,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::post('tags', [Admin\CatalogController::class, 'storeTag'])->name('tags.store');
     Route::put('tags/{tag:id}', [Admin\CatalogController::class, 'updateTag'])->name('tags.update');
     Route::delete('tags/{tag:id}', [Admin\CatalogController::class, 'destroyTag'])->name('tags.destroy');
+
+    // Trang nội dung (chân trang)
+    Route::get('pages', [Admin\PageController::class, 'index'])->name('pages.index');
+    Route::get('pages/{page:key}/edit', [Admin\PageController::class, 'edit'])->name('pages.edit');
+    Route::put('pages/{page:key}', [Admin\PageController::class, 'update'])->name('pages.update');
 
     // Điểm & người dùng
     Route::get('scores', [Admin\ScoreController::class, 'index'])->name('scores.index');

@@ -2,11 +2,6 @@
 
 @section('title', 'Danh mục & tag')
 
-@php
-    $input = 'w-full rounded-lg border border-white/10 bg-ink-900 px-3 py-2 text-sm placeholder:text-slate-600 focus:border-brand-400 focus:outline-none';
-    $label = 'mb-1 block text-xs font-medium text-slate-400';
-@endphp
-
 @section('content')
     <h1 class="text-3xl font-bold tracking-tight">Danh mục & tag</h1>
     <p class="mt-1 text-sm text-slate-400">Tên và mô tả hiện trên website theo ngôn ngữ người xem. Bấm vào một dòng để sửa.</p>
@@ -40,11 +35,11 @@
                     @if ($tag) @method('PUT') @endif
                     <input type="hidden" name="_form" value="{{ $form }}">
                     <input name="name_vi" value="{{ $value('name_vi', $tag?->getTranslation('name', 'vi', false)) }}" required maxlength="40"
-                           aria-label="Tên tiếng Việt" placeholder="{{ $tag ? 'Tên tiếng Việt' : 'Tag mới (tiếng Việt)' }}" class="{{ $input }}">
+                           aria-label="Tên tiếng Việt" placeholder="{{ $tag ? 'Tên tiếng Việt' : 'Tag mới (tiếng Việt)' }}" class="wg-input">
                     <input name="name_en" value="{{ $value('name_en', $tag?->getTranslation('name', 'en', false)) }}" maxlength="40"
-                           aria-label="Tên tiếng Anh" placeholder="Tên tiếng Anh" class="{{ $input }}">
+                           aria-label="Tên tiếng Anh" placeholder="Tên tiếng Anh" class="wg-input">
                     <input name="slug" value="{{ $value('slug', $tag?->slug) }}" maxlength="80"
-                           aria-label="Slug" placeholder="Tự tạo" class="{{ $input }}">
+                           aria-label="Slug" placeholder="Tự tạo" class="wg-input">
                     <span class="text-sm text-slate-400 tabular-nums">{{ $tag ? $tag->games_count.' game' : '' }}</span>
                     <div class="flex items-center justify-end gap-2">
                         @if ($tag && $tag->games_count === 0)

@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', $page->title())
-@section('description', $page->get('description'))
+@section('title', $page->title)
+@section('description', $page->description)
 
 @push('jsonld')
     {!! jsonld([
         '@type' => 'AboutPage',
-        'name' => $page->title(),
+        'name' => $page->title,
         'url' => lroute('about'),
         'inLanguage' => app()->getLocale(),
         'mainEntity' => array_filter([
@@ -14,7 +14,7 @@
             'name' => config('app.name'),
             'url' => lroute('home'),
             'logo' => asset('icons/icon-512.png'),
-            'description' => $page->get('description'),
+            'description' => $page->description,
             'email' => str_contains((string) config('worldgame.legal.email'), 'example.com') ? null : config('worldgame.legal.email'),
         ]),
     ]) !!}
@@ -24,8 +24,8 @@
     <div class="mx-auto max-w-3xl">
         <div class="flex flex-col items-center text-center">
             <x-brand-image width="96" height="96" class="size-24 drop-shadow-lg" />
-            <h1 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">{{ $page->title() }}</h1>
-            @if ($lead = $page->get('lead'))
+            <h1 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">{{ $page->title }}</h1>
+            @if ($lead = $page->lead)
                 <p class="mt-3 max-w-2xl text-lg text-slate-400">{{ $lead }}</p>
             @endif
         </div>

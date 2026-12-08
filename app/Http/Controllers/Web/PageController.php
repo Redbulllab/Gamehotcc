@@ -6,33 +6,32 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\ContactMessage;
 use App\Models\Game;
+use App\Models\Page;
 use App\Services\Content\ContentRepository;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-/** Trang tĩnh: giới thiệu, chính sách bảo mật, điều khoản, liên hệ */
+/** Trang nội dung (sửa ở Quản trị › Trang nội dung): giới thiệu, chính sách bảo mật, điều khoản, liên hệ */
 class PageController extends Controller
 {
-    public function privacy(): View
+    public function privacy(ContentRepository $content): View
     {
-        return $this->legal('privacy');
+        return $this->legal($content, 'privacy');
     }
 
-    public function terms(): View
+    public function terms(ContentRepository $content): View
     {
-        return $this->legal('terms');
+        return $this->legal($content, 'terms');
     }
 
-    /** Giới thiệu (nội dung: resources/content/pages/about.<locale>.md) */
     public function about(ContentRepository $content): View
     {
-        $page = $content->page('about');
-        abort_unless($page, 404);
+        $page = Page::findKey('about');
 
         return view('pages.about', [
             'page' => $page,
-            'body' => $content->expand($page->html),
+            'body' => $this->body($content, $page),
             'stats' => [
                 'games' => Game::published()->count(),
                 'categories' => Category::active()->whereHas('games', fn ($q) => $q->published())->count(),
@@ -41,9 +40,11 @@ class PageController extends Controller
         ]);
     }
 
-    public function contact(): View
+    public function contact(ContentRepository $content): View
     {
-        return view('pages.contact');
+        $page = Page::findKey('contact');
+
+        return view('pages.contact', ['page' => $page, 'body' => $this->body($content, $page)]);
     }
 
     public function sendContact(Request $request): RedirectResponse
@@ -65,11 +66,18 @@ class PageController extends Controller
         return back()->with('status', __('Cảm ơn bạn! Chúng tôi sẽ phản hồi sớm.'));
     }
 
-    private function legal(string $page): View
+    private function legal(ContentRepository $content, string $key): View
     {
-        $locale = app()->getLocale();
-        $view = view()->exists("pages.legal.{$page}-{$locale}") ? "pages.legal.{$page}-{$locale}" : "pages.legal.{$page}-vi";
+        $page = Page::findKey($key);
 
-        return view($view, ['legal' => config('worldgame.legal')]);
+        return view('pages.legal', ['page' => $page, 'body' => $this->body($content, $page)]);
+    }
+
+    /** Nội dung Markdown (nhập ở quản trị) -> HTML; thiếu bản ngôn ngữ đang xem thì dùng bản dự phòng (fallback_locale) */
+    private function body(ContentRepository $content, Page $page): string
+    {
+        $doc = $content->markdown('pages', $page->key, $page->body);
+
+        return $doc ? $content->expand($doc->html) : '';
     }
 }

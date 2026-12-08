@@ -11,18 +11,14 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
-/** Đăng nhập bằng email + mật khẩu (Giai đoạn 5 bổ sung đăng ký, Google, quên mật khẩu) */
+/** Đăng nhập bằng email + mật khẩu (đăng nhập Google/Facebook ở SocialLoginController) */
 class LoginController extends Controller
 {
     public function show(Request $request): View
     {
-        // ?redirect=<url cùng website> => quay lại đúng trang (ví dụ game đang chơi) sau khi đăng nhập
-        $redirect = (string) $request->query('redirect', '');
-        if ($redirect !== '' && parse_url($redirect, PHP_URL_HOST) === parse_url(config('app.url'), PHP_URL_HOST)) {
-            $request->session()->put('url.intended', $redirect);
-        }
+        $this->rememberRedirect($request);
 
-        return view('auth.login', ['googleEnabled' => GoogleController::enabled()]);
+        return view('auth.login');
     }
 
     public function store(Request $request): RedirectResponse
@@ -52,6 +48,7 @@ class LoginController extends Controller
         }
 
         $request->session()->regenerate();
+        $this->rememberRedirect($request); // form đăng nhập trong popup gửi kèm trang đang xem
 
         return redirect()->intended('/');
     }

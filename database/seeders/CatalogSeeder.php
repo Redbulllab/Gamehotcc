@@ -22,7 +22,8 @@ class CatalogSeeder extends Seeder
             ['3d', '🧊', 'Game 3D', '3D Games'],
         ];
         foreach ($categories as $i => [$slug, $icon, $vi, $en]) {
-            Category::updateOrCreate(['slug' => $slug], [
+            // firstOrCreate: chạy lại không ghi đè tên, mô tả đã sửa ở quản trị
+            Category::firstOrCreate(['slug' => $slug], [
                 'icon' => $icon,
                 'name' => ['vi' => $vi, 'en' => $en],
                 'description' => ['vi' => "Tuyển tập game $vi miễn phí, chơi ngay trên trình duyệt.", 'en' => "Free $en games to play instantly in your browser."],
@@ -43,5 +44,8 @@ class CatalogSeeder extends Seeder
         foreach ($tags as [$slug, $vi, $en]) {
             Tag::updateOrCreate(['slug' => $slug], ['name' => ['vi' => $vi, 'en' => $en]]);
         }
+
+        // Bài giới thiệu + FAQ ban đầu của các danh mục (bỏ qua danh mục đã có bài)
+        (new ContentSeeder)->categories();
     }
 }

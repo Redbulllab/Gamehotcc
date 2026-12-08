@@ -29,6 +29,8 @@ class SiteSettingsController extends Controller
         foreach (Localization::locales() as $locale) {
             $rules["title_$locale"] = 'nullable|string|max:250';
             $rules["description_$locale"] = 'nullable|string|max:500';
+            $rules["home_heading_$locale"] = 'nullable|string|max:200';
+            $rules["home_intro_$locale"] = 'nullable|string|max:3000';
         }
         $images = ['logo', 'favicon', 'share_image'];
         foreach ($images as $field) {

@@ -5,12 +5,14 @@ namespace Tests\Feature;
 use App\Models\Category;
 use App\Models\Game;
 use App\Models\GameVersion;
+use App\Models\Page;
 use App\Services\Content\ContentRepository;
+use Database\Seeders\ContentSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
 use Tests\TestCase;
 
-/** Nội dung Markdown: blog, trang giới thiệu, bài giới thiệu danh mục + FAQ */
+/** Nội dung Markdown: blog (file), trang giới thiệu + bài giới thiệu danh mục + FAQ (nhập ở quản trị) */
 class ContentTest extends TestCase
 {
     use RefreshDatabase;
@@ -26,9 +28,6 @@ class ContentTest extends TestCase
             'blog/chess.vi.md' => "---\nslug: cach-choi-co-vua\ntitle: Cách chơi cờ vua\ndescription: Luật cờ vua.\ndate: 2026-01-10\ncover: co-vua\ngames: co-vua\ncategories: board\n---\nXem [cờ caro](post:gomoku).\n",
             'blog/gomoku.en.md' => "---\nslug: gomoku-rules\ntitle: Gomoku Rules\ndescription: Five in a row.\ndate: 2026-01-05\ngames: co-vua\ncategories: board\n---\nText.\n",
             'blog/future.en.md' => "---\nslug: future-post\ntitle: Future\ndescription: Later.\ndate: 2099-01-01\n---\nSoon.\n",
-            'categories/board.en.md' => "---\nintro: Play board games free.\n---\n## Board games online\nBody text.\n\n<!-- faq -->\n### Is it free?\nYes, **100%** free.\n\n### Phone?\nYes.\n",
-            'pages/about.en.md' => "---\ntitle: About Us\ndescription: Who we are.\nlead: We make games.\n---\n## Who we are\nA small studio. [Blog](page:blog)\n",
-            'pages/about.vi.md' => "---\ntitle: Giới thiệu\ndescription: Chúng tôi là ai.\n---\nXin chào.\n",
         ];
         foreach ($files as $path => $text) {
             File::ensureDirectoryExists(dirname("{$this->root}/{$path}"));
@@ -90,26 +89,45 @@ class ContentTest extends TestCase
 
     public function test_about_page(): void
     {
+        Page::findKey('about')->update([
+            'title' => ['en' => 'About Us', 'vi' => 'Giới thiệu'],
+            'lead' => ['en' => 'We make games.'],
+            'body' => ['en' => "## Who we are\r\nA small studio. [Blog](page:blog)", 'vi' => 'Xin chào.'],
+        ]);
+
         $this->get('/about')->assertOk()->assertSee('About Us')->assertSee('We make games.')
+            ->assertSee('<h2 id="who-we-are">', false)
             ->assertSee('"@type":"AboutPage"', false)->assertSee('href="'.url('/blog').'"', false);
-        $this->get('/vi/gioi-thieu')->assertOk()->assertSee('Giới thiệu');
+        $this->get('/vi/gioi-thieu')->assertOk()->assertSee('Giới thiệu')->assertSee('Xin chào.');
         $this->get('/gioi-thieu')->assertRedirect('/vi/gioi-thieu');
+    }
+
+    private function boardCategory(): Category
+    {
+        $category = Category::create(['slug' => 'board', 'name' => ['en' => 'Board', 'vi' => 'Cờ'], 'description' => ['en' => 'Play board games free.']]);
+        $category->article()->create([
+            'body' => ['en' => "## Board games online\nBody text."],
+            'faq' => ['en' => "### Is it free?\nYes, **100%** free.\n\n### Phone?\nYes."],
+        ]);
+        $this->game()->categories()->attach($category->id, ['is_primary' => true]);
+
+        return $category;
     }
 
     public function test_category_page_shows_article_faq_and_related_posts(): void
     {
-        $category = Category::create(['slug' => 'board', 'name' => ['en' => 'Board', 'vi' => 'Cờ']]);
-        $this->game()->categories()->attach($category->id, ['is_primary' => true]);
+        $this->boardCategory();
 
         $this->get('/category/board')->assertOk()
             ->assertSee('Play board games free.')
             ->assertSee('Board games online')
             ->assertSee('Is it free?')
+            ->assertSee('<strong>100%</strong>', false)
             ->assertSee('"@type":"FAQPage"', false)
             ->assertSee('How to Play Chess');
         // Trang 2 không lặp lại bài giới thiệu
         $this->get('/category/board?page=2')->assertOk()->assertDontSee('Board games online');
-        // Chưa có bản tiếng Việt => trang vẫn chạy với mô tả mặc định
+        // Chưa có bản tiếng Việt => trang vẫn chạy, không hiện bài tiếng Anh
         $this->get('/vi/the-loai/board')->assertOk()->assertDontSee('Is it free?');
     }
 
@@ -150,8 +168,7 @@ class ContentTest extends TestCase
     /** Blade (Laravel 12) coi "@context" là directive => JSON-LD hỏng. Mọi khối JSON-LD phải là JSON hợp lệ có @context */
     public function test_structured_data_is_valid_json(): void
     {
-        Category::create(['slug' => 'board', 'name' => ['en' => 'Board']]);
-        $this->game()->categories()->attach(Category::first()->id, ['is_primary' => true]);
+        $this->boardCategory();
 
         foreach (['/', '/blog', '/blog/how-to-play-chess', '/about', '/category/board'] as $url) {
             preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $this->get($url)->getContent(), $m);
@@ -176,8 +193,35 @@ class ContentTest extends TestCase
             }
             $this->assertStringNotContainsString('](game:', $post->html);
         }
-        $this->assertNotNull($repo->page('about', 'en'));
-        $this->assertNotNull($repo->page('about', 'vi'));
-        $this->assertNotEmpty($repo->category('action', 'vi')?->faq);
+    }
+
+    /** Nội dung gốc (database/content) được chuyển nguyên vẹn vào DB: trang chân trang + bài giới thiệu danh mục */
+    public function test_original_content_is_imported(): void
+    {
+        foreach (array_keys(Page::KEYS) as $key) {
+            $page = Page::findKey($key);
+            $this->assertNotEmpty($page->getTranslation('title', 'vi', false), $key);
+            $this->assertNotEmpty($page->getTranslation('title', 'en', false), $key);
+        }
+        $this->assertStringContainsString(config('worldgame.legal.owner'), Page::findKey('privacy')->getTranslation('body', 'vi'));
+        $this->assertStringNotContainsString(':app', Page::findKey('terms')->getTranslation('body', 'en'));
+        $this->get('/privacy-policy')->assertOk()->assertSee('Last updated: Nov 14, 2026')->assertSee('<h2 id="1-data-we-collect">', false);
+        $this->get('/vi/lien-he')->assertOk()->assertSee('Góp ý, báo lỗi hay hợp tác');
+
+        // Danh mục đã có => nhận bài viết + FAQ + mô tả; danh mục chưa có => bỏ qua
+        $action = Category::create(['slug' => 'action', 'name' => ['vi' => 'Hành động', 'en' => 'Action']]);
+        (new ContentSeeder)->categories();
+        $action->refresh();
+        $this->assertStringStartsWith('Game hành động miễn phí', $action->getTranslation('description', 'vi'));
+        $this->assertStringStartsWith('## ', $action->article->getTranslation('body', 'vi'));
+        $doc = app(ContentRepository::class)->markdown('categories', 'action', $action->article->getTranslation('body', 'vi'), $action->article->getTranslation('faq', 'vi'), locale: 'vi');
+        $this->assertNotEmpty($doc->faq);
+        $this->assertStringNotContainsString('](game:', $doc->html);
+        $this->assertNull(Category::firstWhere('slug', 'strategy'));
+
+        // Chạy lại không ghi đè nội dung đã sửa
+        $action->article->update(['body' => ['vi' => 'Đã sửa']]);
+        (new ContentSeeder)->run();
+        $this->assertSame('Đã sửa', $action->article->fresh()->getTranslation('body', 'vi'));
     }
 }

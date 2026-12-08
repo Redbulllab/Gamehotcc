@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Spatie\Translatable\HasTranslations;
 
 class Category extends Model
@@ -40,6 +41,12 @@ class Category extends Model
     public function games(): BelongsToMany
     {
         return $this->belongsToMany(Game::class)->withPivot('is_primary');
+    }
+
+    /** Bài giới thiệu + FAQ (bảng riêng, chỉ trang danh mục và quản trị cần) */
+    public function article(): HasOne
+    {
+        return $this->hasOne(CategoryArticle::class);
     }
 
     public function scopeActive(Builder $q): Builder

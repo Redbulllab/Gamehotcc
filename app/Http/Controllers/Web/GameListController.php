@@ -28,8 +28,12 @@ class GameListController extends Controller
 
         $query = Game::whereHas('categories', fn ($q) => $q->whereKey($category->id));
 
+        // Bài giới thiệu + FAQ (sửa ở quản trị) chỉ ở trang 1, tránh trùng nội dung giữa các trang phân trang
         $content = app(ContentRepository::class);
-        $doc = $content->category($category->slug);
+        $locale = app()->getLocale();
+        $article = $request->integer('page', 1) <= 1 && ($a = $category->article)
+            ? $content->markdown('categories', $category->slug, $a->getTranslation('body', $locale, false), $a->getTranslation('faq', $locale, false))
+            : null;
 
         // Tiêu đề có từ khoá: "Game Hành động miễn phí – Chơi online ngay" / "Free Action Games – Play Online Now"
         $name = $category->name;
@@ -38,16 +42,15 @@ class GameListController extends Controller
             : __('Game :name miễn phí – Chơi online ngay', ['name' => $name]);
 
         return $this->render($request, $query, [
-            'title' => $doc?->get('title') ?? $title,
+            'title' => $title,
             'heading' => $category->name,
             'category' => $category,
-            'description' => $doc?->get('intro') ?? ($category->description ?: __('Chơi game :name miễn phí trên trình duyệt: không cần tải, chơi ngay trên máy tính và điện thoại. Cập nhật game mới liên tục.', ['name' => mb_strtolower($name)])),
+            'description' => $category->description ?: __('Chơi game :name miễn phí trên trình duyệt: không cần tải, chơi ngay trên máy tính và điện thoại. Cập nhật game mới liên tục.', ['name' => mb_strtolower($name)]),
             'routeName' => 'categories.show',
             'routeParams' => $category,
-            // Bài giới thiệu thể loại chỉ ở trang 1 (tránh trùng nội dung giữa các trang phân trang)
-            'article' => $doc && $request->integer('page', 1) <= 1 ? $doc : null,
-            'articleHtml' => $doc ? $content->expand($doc->html) : null,
-            'faq' => array_map(fn ($f) => ['q' => $f['q'], 'a' => $content->expand($f['a'])], $doc->faq ?? []),
+            'article' => $article,
+            'articleHtml' => $article ? $content->expand($article->html) : null,
+            'faq' => array_map(fn ($f) => ['q' => $f['q'], 'a' => $content->expand($f['a'])], $article->faq ?? []),
             'posts' => $content->postsForCategory($category->slug, 3),
             'otherCategories' => Category::active()->whereKeyNot($category->id)
                 ->whereHas('games', fn ($q) => $q->published())->get(),

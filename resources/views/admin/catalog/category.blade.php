@@ -4,6 +4,7 @@
     $failed = old('_form') === $form;
     $value = fn (string $field, $saved = null) => $failed ? old($field) : $saved;
     $text = fn (string $attr, string $locale) => $value($attr.'_'.$locale, $category?->getTranslation($attr, $locale, false));
+    $article = fn (string $attr, string $locale) => $value($attr.'_'.$locale, $category?->article?->getTranslation($attr, $locale, false));
 @endphp
 
 <details @if ($failed) open @endif
@@ -38,7 +39,7 @@
         <div class="grid gap-4 lg:grid-cols-[10rem_minmax(0,1fr)_minmax(0,1fr)]">
             {{-- Icon: ảnh tải lên, không có ảnh thì dùng emoji --}}
             <div class="space-y-2">
-                <span class="{{ $label }}">Icon</span>
+                <span class="wg-label">Icon</span>
                 <label class="grid aspect-square w-28 cursor-pointer place-items-center rounded-xl border border-dashed border-white/15 bg-ink-900 transition hover:border-brand-400/60 lg:w-full">
                     <img x-cloak x-show="preview || (saved && !remove)" :src="preview || saved" alt="" class="size-16 object-contain">
                     <span x-show="!preview && (!saved || remove)" class="text-center">
@@ -57,40 +58,44 @@
                     </label>
                 @endif
                 <label class="block w-28 lg:w-full">
-                    <span class="{{ $label }}">Emoji dự phòng</span>
-                    <input name="icon" x-model="emoji" maxlength="20" placeholder="🎮" class="{{ $input }}">
+                    <span class="wg-label">Emoji dự phòng</span>
+                    <input name="icon" x-model="emoji" maxlength="20" placeholder="🎮" class="wg-input">
                 </label>
             </div>
 
             {{-- Nội dung theo ngôn ngữ, hai cột cạnh nhau để đối chiếu bản dịch --}}
-            @foreach (['vi' => 'Tiếng Việt', 'en' => 'English'] as $locale => $language)
-                <div class="space-y-3 rounded-lg bg-ink-900/60 p-4 ring-1 ring-white/5">
-                    <div class="flex items-center gap-2 text-sm font-semibold">
-                        <span class="rounded bg-white/10 px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-slate-300">{{ $locale }}</span>
-                        {{ $language }}
-                        @if ($locale === 'en')<span class="text-xs font-normal text-slate-500">· không bắt buộc</span>@endif
-                    </div>
+            @foreach (['vi', 'en'] as $locale)
+                <x-admin.locale-panel :locale="$locale" :optional="$locale === 'en'">
                     <label class="block">
-                        <span class="{{ $label }}">Tên @if ($locale === 'vi')<span class="text-rose-400">*</span>@endif</span>
+                        <span class="wg-label">Tên @if ($locale === 'vi')<span class="text-rose-400">*</span>@endif</span>
                         <input name="name_{{ $locale }}" value="{{ $text('name', $locale) }}" maxlength="60" @required($locale === 'vi')
-                               placeholder="{{ $locale === 'vi' ? 'Ví dụ: Hành động' : 'e.g. Action' }}" class="{{ $input }}">
+                               placeholder="{{ $locale === 'vi' ? 'Ví dụ: Hành động' : 'e.g. Action' }}" class="wg-input">
                     </label>
                     <label class="block">
-                        <span class="{{ $label }}">Mô tả SEO <span class="text-slate-500">· tối đa 300 ký tự</span></span>
-                        <textarea name="description_{{ $locale }}" rows="3" maxlength="300" class="{{ $input }} resize-y">{{ $text('description', $locale) }}</textarea>
+                        <span class="wg-label">Mô tả ngắn <span class="text-slate-500">· hiện dưới tên danh mục, dùng làm mô tả SEO · tối đa 300 ký tự</span></span>
+                        <textarea name="description_{{ $locale }}" rows="3" maxlength="300" class="wg-input resize-y">{{ $text('description', $locale) }}</textarea>
                     </label>
-                </div>
+                    <label class="block">
+                        <span class="wg-label">Bài giới thiệu <span class="text-slate-500">· Markdown, hiện cuối trang danh mục</span></span>
+                        <textarea name="body_{{ $locale }}" rows="10" maxlength="50000" class="wg-input resize-y font-mono text-xs leading-relaxed">{{ $article('body', $locale) }}</textarea>
+                    </label>
+                    <label class="block">
+                        <span class="wg-label">Câu hỏi thường gặp <span class="text-slate-500">· mỗi câu hỏi bắt đầu bằng ###</span></span>
+                        <textarea name="faq_{{ $locale }}" rows="6" maxlength="20000" placeholder="### Câu hỏi?&#10;Câu trả lời." class="wg-input resize-y font-mono text-xs leading-relaxed">{{ $article('faq', $locale) }}</textarea>
+                    </label>
+                </x-admin.locale-panel>
             @endforeach
         </div>
+        @include('admin.partials.markdown-help')
 
         <div class="mt-4 flex flex-wrap items-end gap-4 border-t border-white/10 pt-4">
             <label class="block w-full sm:w-60">
-                <span class="{{ $label }}">Slug (đường dẫn)</span>
-                <input name="slug" value="{{ $value('slug', $category?->slug) }}" maxlength="80" placeholder="Tự tạo từ tên tiếng Việt" class="{{ $input }}">
+                <span class="wg-label">Slug (đường dẫn)</span>
+                <input name="slug" value="{{ $value('slug', $category?->slug) }}" maxlength="80" placeholder="Tự tạo từ tên tiếng Việt" class="wg-input">
             </label>
             <label class="block w-24">
-                <span class="{{ $label }}">Thứ tự</span>
-                <input type="number" name="sort_order" min="0" max="999" value="{{ $value('sort_order', $category?->sort_order ?? 0) }}" class="{{ $input }}">
+                <span class="wg-label">Thứ tự</span>
+                <input type="number" name="sort_order" min="0" max="999" value="{{ $value('sort_order', $category?->sort_order ?? 0) }}" class="wg-input">
             </label>
             <input type="hidden" name="is_active" value="0">
             <label class="flex items-center gap-2 pb-2.5 text-sm">

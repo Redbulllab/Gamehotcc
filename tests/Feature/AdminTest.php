@@ -58,12 +58,14 @@ class AdminTest extends TestCase
     {
         $game = $this->playable();
         $pages = ['admin.dashboard', 'admin.stats', 'admin.games.index', 'admin.games.create', 'admin.catalog.index',
-            'admin.scores.index', 'admin.users.index', 'admin.comments.index', 'admin.reports.index', 'admin.messages.index'];
+            'admin.scores.index', 'admin.users.index', 'admin.comments.index', 'admin.reports.index', 'admin.messages.index',
+            'admin.pages.index', 'admin.settings.edit'];
 
         foreach ($pages as $name) {
             $this->actingAs($this->admin)->get(route($name))->assertOk();
         }
         $this->actingAs($this->admin)->get(route('admin.games.edit', $game->id))->assertOk();
+        $this->actingAs($this->admin)->get(route('admin.pages.edit', 'privacy'))->assertOk()->assertSee('Privacy Policy');
 
         $this->actingAs(User::factory()->create())->get(route('admin.dashboard'))->assertForbidden();
     }
@@ -108,6 +110,49 @@ class AdminTest extends TestCase
         $this->assertDatabaseHas('categories', ['slug' => 'ban-sung']);
         $this->actingAs($this->admin)->post(route('admin.tags.store'), ['name_vi' => 'Nhiều người'])->assertSessionHas('success');
         $this->assertDatabaseHas('tags', ['slug' => 'nhieu-nguoi']);
+    }
+
+    public function test_category_article_and_faq_are_edited_in_both_languages(): void
+    {
+        $this->actingAs($this->admin)->post(route('admin.categories.store'), [
+            'name_vi' => 'Đua xe', 'name_en' => 'Racing', 'description_vi' => 'Mô tả ngắn', 'description_en' => 'Short intro',
+            'body_vi' => "## Đua xe online\nNội dung.", 'faq_vi' => "### Miễn phí?\nCó.", 'body_en' => "## Racing online\nText.",
+        ])->assertSessionHas('success');
+        $category = Category::firstWhere('slug', 'dua-xe');
+        $this->playable()->categories()->attach($category->id);
+
+        $this->get('/vi/the-loai/dua-xe')->assertOk()->assertSee('Mô tả ngắn')->assertSee('Đua xe online')->assertSee('Miễn phí?');
+        $this->get('/category/dua-xe')->assertOk()->assertSee('Short intro')->assertSee('Racing online');
+
+        // Xóa trắng bản tiếng Anh => bài và mô tả tiếng Anh biến mất, bản tiếng Việt giữ nguyên
+        $this->put(route('admin.categories.update', $category->id), [
+            'name_vi' => 'Đua xe', 'name_en' => 'Racing', 'slug' => 'dua-xe', 'description_vi' => 'Mô tả ngắn',
+            'body_vi' => "## Đua xe online\nNội dung.", 'faq_vi' => "### Miễn phí?\nCó.",
+        ])->assertSessionHas('success');
+        $this->get('/category/dua-xe')->assertOk()->assertDontSee('Racing online')->assertDontSee('Short intro');
+        $this->get('/vi/the-loai/dua-xe')->assertOk()->assertSee('Đua xe online');
+
+        // Danh mục không có bài viết thì không tạo bản ghi rỗng
+        $this->post(route('admin.categories.store'), ['name_vi' => 'Trống']);
+        $this->assertNull(Category::firstWhere('slug', 'trong')->article);
+    }
+
+    public function test_footer_pages_and_home_intro_are_editable(): void
+    {
+        $this->actingAs($this->admin)->put(route('admin.pages.update', 'terms'), [
+            'title_vi' => 'Điều khoản mới', 'body_vi' => "## Mục 1\nNội dung **mới**.", 'title_en' => 'New terms', 'body_en' => 'English text.',
+        ])->assertSessionHas('success');
+        $this->get('/vi/dieu-khoan-su-dung')->assertOk()->assertSee('Điều khoản mới')->assertSee('<strong>mới</strong>', false);
+        $this->get('/terms-of-service')->assertOk()->assertSee('New terms')->assertSee('English text.');
+        $this->put(route('admin.pages.update', 'terms'), ['title_vi' => ''])->assertSessionHasErrors('title_vi');
+        $this->put(route('admin.pages.update', 'missing'), ['title_vi' => 'x'])->assertNotFound();
+
+        $this->playable(); // trang chủ chỉ có đoạn giới thiệu khi đã có game
+        $this->get('/')->assertSee('Free online games – play instantly in your browser');
+        $this->post(route('admin.settings.update'), ['home_heading_en' => 'Play :count games', 'home_intro_en' => "Line one\nLine two on :app"])->assertRedirect();
+        \Illuminate\Support\Once::flush();
+        $this->get('/')->assertSee('Play 1 games')->assertSee('Line two on '.config('app.name'));
+        $this->get('/vi')->assertSee('Game online miễn phí – chơi ngay trên trình duyệt');
     }
 
     public function test_category_icon_upload_replace_and_remove(): void

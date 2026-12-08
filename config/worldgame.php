@@ -154,12 +154,12 @@ return [
     // Proxy/CDN tin cậy: "*" | "ip1,ip2" | trống (xem App\Http\Middleware\TrustProxies)
     'trusted_proxies' => env('TRUSTED_PROXIES', ''),
 
-    // Thông tin hiển thị trên trang pháp lý / liên hệ – ĐIỀN THÔNG TIN THẬT trước khi chạy chính thức
+    // Email liên hệ (trang Liên hệ, Giới thiệu). owner/address/email chỉ điền vào chính sách, điều khoản
+    // khi tạo trang lần đầu (ContentSeeder); sau đó sửa nội dung trang ở quản trị.
     'legal' => [
         'owner' => env('LEGAL_OWNER', '[Tên cá nhân/doanh nghiệp]'),
         'email' => env('LEGAL_EMAIL', 'support@example.com'),
         'address' => env('LEGAL_ADDRESS', '[Địa chỉ liên hệ]'),
-        'updated_at' => '2026-11-14',
     ],
 
 ];

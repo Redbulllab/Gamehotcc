@@ -1,10 +1,13 @@
 @extends('layouts.app')
 
-@section('title', __('Liên hệ'))
-@section('description', __('Liên hệ :site: góp ý, báo lỗi, hợp tác.', ['site' => config('app.name')]))
+@section('title', $page->title)
+@section('description', $page->description)
 
 @section('content')
-    <x-auth-card :title="__('Liên hệ')" :subtitle="__('Góp ý, báo lỗi hay hợp tác – chúng tôi luôn sẵn lòng lắng nghe.')">
+    <x-auth-card :title="$page->title" :subtitle="$page->lead">
+        @if ($body)
+            <div class="wg-prose mb-6 text-sm">{!! $body !!}</div>
+        @endif
         <form method="POST" action="{{ route('contact.send') }}" class="space-y-4">
             @csrf
             {{-- Bẫy bot: người dùng thật không thấy trường này --}}
