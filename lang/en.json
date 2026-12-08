@@ -136,7 +136,6 @@
     "Reset Password": "Reset Password",
     "Reset Password Notification": "Reset Password Notification",
     "Sắp xếp": "Sort",
-    "Tham gia :date": "Joined :date",
     "Theo tổng điểm kinh nghiệm (XP)": "By total experience points (XP)",
     "This password reset link will expire in :count minutes.": "This password reset link will expire in :count minutes.",
     "Thiết bị": "Devices",
@@ -265,5 +264,11 @@
     "Tiếp tục với :provider": "Continue with :provider",
     "Đăng nhập :provider thất bại, vui lòng thử lại.": ":provider sign-in failed. Please try again.",
     "Tài khoản :provider chưa có email. Hãy đăng ký bằng email.": "Your :provider account has no email address. Please sign up with email.",
-    "Cập nhật lần cuối: :date": "Last updated: :date"
+    "Cập nhật lần cuối: :date": "Last updated: :date",
+    "Thành viên từ": "Member since",
+    "Thống kê": "Stats",
+    "Đổi ảnh đại diện": "Change avatar",
+    "Chia sẻ hồ sơ": "Share profile",
+    "Đã sao chép liên kết": "Link copied",
+    "Chưa có game yêu thích.": "No favorite games yet."
 }

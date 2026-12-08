@@ -32,7 +32,11 @@ class ProfileAccountTest extends TestCase
         $this->get('/u/caothu')->assertOk()
             ->assertSee('Cao Thủ')->assertSee('Cấp 5')->assertSee('Thích game giải đố')
             ->assertSee('Xếp gạch')->assertSee('1.234')->assertSee('1h 5m')
-            ->assertSee('<link rel="canonical" href="'.url('/u/caothu').'">', false);
+            ->assertSee('<link rel="canonical" href="'.url('/u/caothu').'">', false)
+            ->assertDontSee('Chỉnh sửa hồ sơ');
+        // Chủ hồ sơ thấy nút chỉnh sửa và đổi ảnh đại diện
+        $this->actingAs($user)->get('/u/caothu')->assertSee('Chỉnh sửa hồ sơ')->assertSee(route('account.edit'), false);
+        auth()->logout();
 
         $user->forceFill(['banned_at' => now()])->save();
         $this->get('/u/caothu')->assertNotFound();
