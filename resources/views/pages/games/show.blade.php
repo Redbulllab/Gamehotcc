@@ -130,7 +130,7 @@
             {{-- Danh mục & tag --}}
             <div class="mt-5 flex flex-wrap gap-2 text-sm">
                 @foreach ($game->categories as $category)
-                    <a href="{{ lroute('categories.show', $category) }}" class="rounded-full bg-brand-500/15 px-3 py-1 text-brand-100 hover:bg-brand-500/30">{{ $category->icon }} {{ $category->name }}</a>
+                    <a href="{{ lroute('categories.show', $category) }}" class="rounded-full bg-brand-500/15 px-3 py-1 text-brand-100 hover:bg-brand-500/30"><x-category-icon :category="$category" /> {{ $category->name }}</a>
                 @endforeach
                 @foreach ($game->tags as $tag)
                     <a href="{{ lroute('tags.show', $tag) }}" class="rounded-full bg-ink-800 px-3 py-1 text-slate-300 hover:bg-ink-700">#{{ $tag->name }}</a>

@@ -172,7 +172,7 @@
             <div class="mt-3 border-t border-white/10 px-3 pt-3 pb-1 text-xs font-bold tracking-wide text-slate-500 uppercase">{{ __('Thể loại') }}</div>
             <ul class="space-y-0.5">
                 @foreach ($navCategories as $navCategory)
-                    <li><a href="{{ lroute('categories.show', $navCategory) }}" @class([$navLink, $navActive => request()->route('category')?->is($navCategory)])><span class="w-5 text-center" aria-hidden="true">{{ $navCategory->icon }}</span>{{ $navCategory->name }}</a></li>
+                    <li><a href="{{ lroute('categories.show', $navCategory) }}" @class([$navLink, $navActive => request()->route('category')?->is($navCategory)])><span class="w-5 text-center" aria-hidden="true"><x-category-icon :category="$navCategory" /></span>{{ $navCategory->name }}</a></li>
                 @endforeach
             </ul>
         @endif

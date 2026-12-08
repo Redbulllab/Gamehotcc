@@ -13,7 +13,7 @@ class Category extends Model
 
     public array $translatable = ['name', 'description'];
 
-    protected $fillable = ['slug', 'name', 'description', 'icon', 'sort_order', 'is_active'];
+    protected $fillable = ['slug', 'name', 'description', 'icon', 'icon_path', 'sort_order', 'is_active'];
 
     protected function casts(): array
     {
@@ -29,6 +29,12 @@ class Category extends Model
     public function getRouteKeyName(): string
     {
         return 'slug';
+    }
+
+    /** URL ảnh icon đã tải lên (null => dùng emoji trong cột icon) */
+    public function iconUrl(): ?string
+    {
+        return $this->icon_path ? asset('storage/'.$this->icon_path) : null;
     }
 
     public function games(): BelongsToMany

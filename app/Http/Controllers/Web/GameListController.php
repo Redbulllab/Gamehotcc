@@ -39,7 +39,8 @@ class GameListController extends Controller
 
         return $this->render($request, $query, [
             'title' => $doc?->get('title') ?? $title,
-            'heading' => trim($category->icon.' '.$category->name),
+            'heading' => $category->name,
+            'category' => $category,
             'description' => $doc?->get('intro') ?? ($category->description ?: __('Chơi game :name miễn phí trên trình duyệt: không cần tải, chơi ngay trên máy tính và điện thoại. Cập nhật game mới liên tục.', ['name' => mb_strtolower($name)])),
             'routeName' => 'categories.show',
             'routeParams' => $category,
@@ -130,7 +131,7 @@ class GameListController extends Controller
     private function render(Request $request, Builder $query, array $page): View
     {
         $page += ['defaultSort' => 'popular', 'sortable' => true, 'routeParams' => [], 'searchTerm' => null, 'noindex' => false,
-            'article' => null, 'articleHtml' => null, 'faq' => [], 'posts' => [], 'otherCategories' => collect()];
+            'article' => null, 'articleHtml' => null, 'faq' => [], 'posts' => [], 'otherCategories' => collect(), 'category' => null];
 
         $sort = in_array($request->query('sort'), self::SORTS, true) && $page['sortable']
             ? $request->query('sort')

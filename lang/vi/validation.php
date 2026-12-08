@@ -120,5 +120,12 @@ return [
         'label' => 'nhãn',
         'changelog' => 'ghi chú thay đổi',
         'terms' => 'điều khoản',
+        'name_vi' => 'tên tiếng Việt',
+        'name_en' => 'tên tiếng Anh',
+        'description_vi' => 'mô tả tiếng Việt',
+        'description_en' => 'mô tả tiếng Anh',
+        'icon' => 'emoji',
+        'icon_file' => 'ảnh icon',
+        'sort_order' => 'thứ tự',
     ],
 ];

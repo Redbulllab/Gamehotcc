@@ -7,7 +7,7 @@
 @section('content')
     <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
-            <h1 class="text-2xl font-extrabold">{{ $heading }}</h1>
+            <h1 class="text-2xl font-extrabold">@if ($category)<x-category-icon :category="$category" /> @endif{{ $heading }}</h1>
             @if ($description)
                 <p class="mt-1 text-sm text-slate-400">{{ $description }}</p>
             @endif
@@ -92,7 +92,7 @@
                         <h2 class="font-bold">🗂️ {{ __('Thể loại khác') }}</h2>
                         <div class="mt-3 flex flex-wrap gap-2 text-sm">
                             @foreach ($otherCategories as $other)
-                                <a href="{{ lroute('categories.show', $other) }}" class="rounded-full bg-ink-700 px-3 py-1 hover:bg-brand-500 hover:text-white">{{ $other->icon }} {{ $other->name }}</a>
+                                <a href="{{ lroute('categories.show', $other) }}" class="rounded-full bg-ink-700 px-3 py-1 hover:bg-brand-500 hover:text-white"><x-category-icon :category="$other" /> {{ $other->name }}</a>
                             @endforeach
                         </div>
                     </div>

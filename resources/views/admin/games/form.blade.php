@@ -145,7 +145,7 @@
                     @foreach ($categories as $category)
                         <div class="flex items-center gap-2 rounded-lg bg-ink-900 px-3 py-2 text-sm">
                             <input type="checkbox" name="categories[]" value="{{ $category->id }}" id="cat-{{ $category->id }}" @checked(in_array($category->id, $selectedCategories))>
-                            <label for="cat-{{ $category->id }}" class="flex-1">{{ $category->icon }} {{ $category->getTranslation('name', 'vi') }}</label>
+                            <label for="cat-{{ $category->id }}" class="flex-1"><x-category-icon :category="$category" /> {{ $category->getTranslation('name', 'vi') }}</label>
                             <input type="radio" name="primary_category" value="{{ $category->id }}" title="Danh mục chính" @checked($primaryCategory === $category->id)>
                         </div>
                     @endforeach

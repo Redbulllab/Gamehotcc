@@ -34,7 +34,7 @@
             <div class="mt-3 grid gap-4 sm:grid-cols-2">
                 @foreach ($categories as $category)
                     <div>
-                        <a href="{{ lroute('categories.show', $category) }}" class="font-semibold hover:text-brand-400">{{ $category->icon }} {{ $category->name }}</a>
+                        <a href="{{ lroute('categories.show', $category) }}" class="font-semibold hover:text-brand-400"><x-category-icon :category="$category" /> {{ $category->name }}</a>
                         <span class="text-xs text-slate-500">({{ $category->games->count() }})</span>
                         <ul class="mt-1 space-y-0.5 border-l border-white/10 pl-3 text-sm">
                             @foreach ($category->games as $game)

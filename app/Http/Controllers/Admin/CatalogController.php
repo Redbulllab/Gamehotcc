@@ -6,16 +6,21 @@ use App\Http\Controllers\Admin\Concerns\LogsAdminActions;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Tag;
+use App\Services\Media\ImageProcessor;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use RuntimeException;
 
 /** Danh mục & tag (cùng một trang) */
 class CatalogController extends Controller
 {
     use LogsAdminActions;
+
+    public function __construct(private readonly ImageProcessor $images) {}
 
     public function index(): View
     {
@@ -27,7 +32,7 @@ class CatalogController extends Controller
 
     public function storeCategory(Request $request): RedirectResponse
     {
-        $category = Category::create($this->categoryData($request));
+        $category = $this->saveCategory($request, new Category);
         $this->logAction($request, 'category.create', $category);
 
         return back()->with('success', 'Đã thêm danh mục.');
@@ -35,7 +40,7 @@ class CatalogController extends Controller
 
     public function updateCategory(Request $request, Category $category): RedirectResponse
     {
-        $category->update($this->categoryData($request, $category));
+        $this->saveCategory($request, $category);
         $this->logAction($request, 'category.update', $category);
 
         return back()->with('success', 'Đã lưu danh mục.');
@@ -45,6 +50,7 @@ class CatalogController extends Controller
     {
         $this->logAction($request, 'category.delete', $category, ['slug' => $category->slug]);
         $category->delete();
+        $this->images->delete($category->icon_path);
 
         return back()->with('success', 'Đã xóa danh mục.');
     }
@@ -72,7 +78,36 @@ class CatalogController extends Controller
         return back()->with('success', 'Đã xóa tag.');
     }
 
-    private function categoryData(Request $request, ?Category $category = null): array
+    /** Lưu danh mục + ảnh icon: ảnh mới chỉ thay ảnh cũ khi lưu DB thành công */
+    private function saveCategory(Request $request, Category $category): Category
+    {
+        $data = $this->categoryData($request, $category);
+        $old = $category->icon_path;
+        $uploaded = null;
+        if ($file = $request->file('icon_file')) {
+            try {
+                $data['icon_path'] = $uploaded = $this->images->icon($file, 'categories');
+            } catch (RuntimeException) {
+                throw ValidationException::withMessages(['icon_file' => 'Ảnh icon không đọc được hoặc không hợp lệ.']);
+            }
+        } elseif ($request->boolean('remove_icon')) {
+            $data['icon_path'] = null;
+        }
+
+        try {
+            $category->fill($data)->save();
+        } catch (\Throwable $error) {
+            $this->images->delete($uploaded);
+            throw $error;
+        }
+        if (array_key_exists('icon_path', $data) && $old !== $data['icon_path']) {
+            $this->images->delete($old);
+        }
+
+        return $category;
+    }
+
+    private function categoryData(Request $request, Category $category): array
     {
         $request->merge(['slug' => Str::slug($request->input('slug') ?: $request->input('name_vi'))]);
         $data = $request->validate([
@@ -80,8 +115,10 @@ class CatalogController extends Controller
             'name_en' => ['nullable', 'string', 'max:60'],
             'description_vi' => ['nullable', 'string', 'max:300'],
             'description_en' => ['nullable', 'string', 'max:300'],
-            'slug' => ['required', 'regex:/^[a-z0-9-]+$/', 'max:80', Rule::unique('categories', 'slug')->ignore($category?->id)],
+            'slug' => ['required', 'regex:/^[a-z0-9-]+$/', 'max:80', Rule::unique('categories', 'slug')->ignore($category->id)],
             'icon' => ['nullable', 'string', 'max:20'],
+            'icon_file' => ['nullable', 'file', 'mimes:svg,png,jpg,jpeg', 'max:1024'],
+            'remove_icon' => ['sometimes', 'boolean'],
             'sort_order' => ['nullable', 'integer', 'between:0,999'],
         ]);
 

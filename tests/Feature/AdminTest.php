@@ -110,6 +110,51 @@ class AdminTest extends TestCase
         $this->assertDatabaseHas('tags', ['slug' => 'nhieu-nguoi']);
     }
 
+    public function test_category_icon_upload_replace_and_remove(): void
+    {
+        Storage::fake('public');
+        $this->actingAs($this->admin)->post(route('admin.categories.store'), [
+            'name_vi' => 'Đua xe', 'icon' => '🏎️', 'icon_file' => UploadedFile::fake()->image('i.png', 600, 300),
+        ])->assertSessionHas('success');
+        $category = Category::firstWhere('slug', 'dua-xe');
+        $png = $category->icon_path;
+        Storage::disk('public')->assertExists($png);
+        $this->assertSame([256, 128], array_slice(getimagesize(Storage::disk('public')->path($png)), 0, 2));
+
+        $svg = '<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24" onload="alert(1)">'
+            .'<script>alert(2)</script><foreignObject><div>x</div></foreignObject>'
+            .'<a href="javascript:alert(3)"><text>x</text></a><circle r="4" fill="url(#g)"/><use xlink:href="https://evil.test/x.svg#a"/>'
+            .'<style>@import url(https://evil.test/a.css);</style><defs><linearGradient id="g"><stop offset="0"/></linearGradient></defs><path d="M0 0h24v24H0z"/></svg>';
+        $update = fn (array $data) => $this->actingAs($this->admin)->put(route('admin.categories.update', $category->id), ['name_vi' => 'Đua xe', 'slug' => 'dua-xe'] + $data);
+
+        $update(['icon_file' => UploadedFile::fake()->createWithContent('i.svg', $svg)])->assertSessionHas('success');
+        $stored = $category->refresh()->icon_path;
+        Storage::disk('public')->assertMissing($png);
+        $clean = Storage::disk('public')->get($stored);
+        $this->assertStringEndsWith('.svg', $stored);
+        $this->assertStringContainsString('<path d="M0 0h24v24H0z"/>', $clean);
+        $this->assertStringContainsString('fill="url(#g)"', $clean);
+        foreach (['onload', '<script', 'foreignObject', 'javascript:', 'evil.test', '<a', '<style'] as $bad) {
+            $this->assertStringNotContainsString($bad, $clean);
+        }
+
+        $update(['icon_file' => UploadedFile::fake()->createWithContent('bad.svg', '<!DOCTYPE svg [<!ENTITY x "y">]><svg xmlns="http://www.w3.org/2000/svg">&x;</svg>')])
+            ->assertSessionHasErrors('icon_file');
+        $this->assertSame($stored, $category->refresh()->icon_path);
+
+        $this->get(route('categories.show', $category))->assertSee($category->iconUrl(), false);
+
+        $update(['remove_icon' => '1', 'icon' => '🏁'])->assertSessionHas('success');
+        $this->assertNull($category->refresh()->icon_path);
+        $this->assertSame('🏁', $category->icon);
+        Storage::disk('public')->assertMissing($stored);
+
+        $update(['icon_file' => UploadedFile::fake()->image('i.jpg')]);
+        $last = $category->refresh()->icon_path;
+        $this->actingAs($this->admin)->delete(route('admin.categories.destroy', $category->id))->assertSessionHas('success');
+        Storage::disk('public')->assertMissing($last);
+    }
+
     public function test_score_moderation_updates_leaderboard(): void
     {
         $game = $this->playable();

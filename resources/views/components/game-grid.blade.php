@@ -1,4 +1,4 @@
-@props(['games', 'title' => null, 'icon' => null, 'moreUrl' => null, 'eager' => 0, 'featured' => false])
+@props(['games', 'title' => null, 'icon' => null, 'category' => null, 'moreUrl' => null, 'eager' => 0, 'featured' => false])
 
 {{-- Lưới ô game vuông. featured: ô đầu tiên chiếm 2×2 --}}
 @if ($games->isNotEmpty())
@@ -6,7 +6,7 @@
         @if ($title)
             <div class="mb-3 flex items-center justify-between gap-3">
                 <h2 class="flex min-w-0 items-center gap-2 text-lg font-bold tracking-tight sm:text-xl">
-                    @if ($icon)<span aria-hidden="true">{{ $icon }}</span>@endif
+                    @if ($category)<span aria-hidden="true"><x-category-icon :category="$category" /></span>@elseif ($icon)<span aria-hidden="true">{{ $icon }}</span>@endif
                     <span class="truncate">{{ $title }}</span>
                 </h2>
                 @if ($moreUrl)

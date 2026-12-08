@@ -30,7 +30,7 @@
             @foreach ($categories as $category)
                 <a href="{{ lroute('categories.show', $category) }}"
                    class="flex h-20 w-40 shrink-0 flex-col justify-between rounded-xl bg-ink-800 p-3 ring-1 ring-white/10 transition hover:bg-ink-700 hover:ring-white/30">
-                    <span class="text-2xl leading-none" aria-hidden="true">{{ $category->icon }}</span>
+                    <span class="text-2xl leading-none" aria-hidden="true"><x-category-icon :category="$category" /></span>
                     <span class="truncate text-sm font-semibold">{{ $category->name }}</span>
                 </a>
             @endforeach
@@ -44,7 +44,7 @@
     <x-game-grid :games="$new" icon="✨" :title="__('Game mới ra mắt')" :more-url="lroute('games.new')" class="mt-10" />
 
     @foreach ($categoryRows as $row)
-        <x-game-grid :games="$row['games']" :icon="$row['category']->icon" :title="$catTitle($row['category'])"
+        <x-game-grid :games="$row['games']" :category="$row['category']" :title="$catTitle($row['category'])"
                      :more-url="lroute('categories.show', $row['category'])" class="mt-10" />
     @endforeach
 
