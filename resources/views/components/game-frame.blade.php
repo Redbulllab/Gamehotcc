@@ -47,7 +47,7 @@
 <div x-data="gameFrame(@js($config))" x-on:wg:fullscreen.window="toggleFullscreen()" {{ $attributes->class('w-full') }}>
     <div x-ref="wrap"
          class="wg-play-surface relative overflow-hidden"
-         :class="(fullscreen || pseudo) && 'wg-fs fixed! inset-0! z-[60]! m-0! h-[100dvh]! w-full! aspect-auto! rounded-none!'"
+         :class="(fullscreen || pseudo) && 'wg-fs fixed! inset-0! z-[60]! m-0! h-[100dvh]! w-full! aspect-auto! max-h-none! rounded-none!'"
          style="--game-ratio: {{ (int) $game->aspect_width }} / {{ (int) $game->aspect_height }}">
 
         <iframe x-ref="frame"
