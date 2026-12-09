@@ -101,3 +101,54 @@ html { color-scheme: dark; }
 .wg-prose th, .wg-prose td { border: 1px solid color-mix(in oklab, var(--color-white) 12%, transparent); padding: .5rem .7rem; text-align: left; vertical-align: top; }
 .wg-prose th { background: var(--color-ink-700); color: var(--color-slate-100); font-weight: 700; }
 .wg-prose .wg-games a { text-decoration: none; font-weight: inherit; color: inherit; }
+
+/* Icon SVG tải lên: tô theo màu chữ hiện tại */
+.wg-svg-icon {
+    background-color: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+/* Thẻ danh mục trang chủ: nền chuyển màu, icon góc phải, tên góc trái dưới; màu xoay vòng theo thứ tự */
+.wg-cat-strip {
+    @apply relative -mx-3 mb-6 sm:-mx-4;
+}
+.wg-cat-track {
+    @apply flex gap-3 overflow-x-auto px-3 pb-1 sm:px-4;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    &::-webkit-scrollbar { display: none; }
+}
+.wg-cat-card {
+    --cat: #60c5f1;
+    @apply relative flex h-28 w-52 shrink-0 items-end overflow-hidden rounded-2xl p-4 transition duration-200 sm:h-32 sm:w-60;
+    scroll-snap-align: start;
+    color: var(--cat);
+    background:
+        linear-gradient(120deg, color-mix(in oklab, var(--cat) 32%, var(--color-ink-800)) 0%, var(--color-ink-800) 95%);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--cat) 12%, transparent);
+
+    &:nth-child(6n + 2) { --cat: #ec5fa6; }
+    &:nth-child(6n + 3) { --cat: #8ee6c9; }
+    &:nth-child(6n + 4) { --cat: #e7d65e; }
+    &:nth-child(6n + 5) { --cat: #b5ec5b; }
+    &:nth-child(6n + 6) { --cat: #a98bf5; }
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--cat) 40%, transparent),
+                    0 8px 24px -8px color-mix(in oklab, var(--cat) 45%, transparent);
+    }
+    &:focus-visible { @apply outline-2 outline-offset-2; outline-color: var(--cat); }
+}
+.wg-cat-icon {
+    @apply absolute top-3 right-4 text-[2.5rem] leading-none transition-transform duration-200 sm:text-5xl;
+    .wg-cat-card:hover & { transform: scale(1.08) rotate(-4deg); }
+}
+.wg-cat-name {
+    @apply truncate text-base font-semibold sm:text-lg;
+}
+.wg-cat-next {
+    @apply absolute top-1/2 right-3 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-ink-900/90 text-white ring-1 ring-white/15 backdrop-blur transition hover:bg-ink-700 sm:right-4 sm:size-12;
+    & svg { @apply size-5; }
+}
