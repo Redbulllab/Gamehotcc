@@ -27,22 +27,13 @@
 
     {{-- Thẻ thể loại: cuộn ngang --}}
     @if ($categories->isNotEmpty())
-        <nav class="wg-cat-strip" aria-label="{{ __('Thể loại') }}"
-             x-data="{ more: false, check() { const s = $refs.track; this.more = s.scrollLeft + s.clientWidth < s.scrollWidth - 4 } }"
-             x-init="check()" x-on:resize.window.debounce.150ms="check()">
-            <div class="wg-cat-track" x-ref="track" x-on:scroll.debounce.50ms="check()">
-                @foreach ($categories as $category)
-                    <a href="{{ lroute('categories.show', $category) }}" class="wg-cat-card">
-                        <span class="wg-cat-icon" aria-hidden="true"><x-category-icon :category="$category" /></span>
-                        <span class="wg-cat-name">{{ $category->name }}</span>
-                    </a>
-                @endforeach
-            </div>
-            <button type="button" class="wg-cat-next" x-show="more" x-cloak x-transition.opacity
-                    x-on:click="$refs.track.scrollBy({ left: $refs.track.clientWidth * 0.8, behavior: 'smooth' })"
-                    aria-label="{{ __('Xem thêm danh mục') }}">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-            </button>
+        <nav class="wg-cat-grid" aria-label="{{ __('Thể loại') }}">
+            @foreach ($categories as $category)
+                <a href="{{ lroute('categories.show', $category) }}" class="wg-cat-card">
+                    <span class="wg-cat-icon" aria-hidden="true"><x-category-icon :category="$category" /></span>
+                    <span class="wg-cat-name">{{ $category->name }}</span>
+                </a>
+            @endforeach
         </nav>
     @endif
 

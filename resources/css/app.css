@@ -109,20 +109,13 @@ html { color-scheme: dark; }
     mask: var(--icon) center / contain no-repeat;
 }
 
-/* Thẻ danh mục trang chủ: nền chuyển màu, icon góc phải, tên góc trái dưới; màu xoay vòng theo thứ tự */
-.wg-cat-strip {
-    @apply relative -mx-3 mb-6 sm:-mx-4;
-}
-.wg-cat-track {
-    @apply flex gap-3 overflow-x-auto px-3 pb-1 sm:px-4;
-    scrollbar-width: none;
-    scroll-snap-type: x proximity;
-    &::-webkit-scrollbar { display: none; }
+/* Thẻ danh mục trang chủ: lưới tối đa 6 cột, nhiều thì xuống dòng; nền chuyển màu, icon góc phải, tên góc trái dưới; màu xoay vòng theo thứ tự */
+.wg-cat-grid {
+    @apply mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6;
 }
 .wg-cat-card {
     --cat: #60c5f1;
-    @apply relative flex h-28 w-52 shrink-0 items-end overflow-hidden rounded-2xl p-4 transition duration-200 sm:h-32 sm:w-60;
-    scroll-snap-align: start;
+    @apply relative flex h-24 min-w-0 items-end overflow-hidden rounded-2xl p-3 transition duration-200 sm:h-28 sm:p-4;
     color: var(--cat);
     background:
         linear-gradient(120deg, color-mix(in oklab, var(--cat) 32%, var(--color-ink-800)) 0%, var(--color-ink-800) 95%);
@@ -142,13 +135,9 @@ html { color-scheme: dark; }
     &:focus-visible { @apply outline-2 outline-offset-2; outline-color: var(--cat); }
 }
 .wg-cat-icon {
-    @apply absolute top-3 right-4 text-[2.5rem] leading-none transition-transform duration-200 sm:text-5xl;
+    @apply absolute top-3 right-3 sm:right-4 text-[2rem] leading-none transition-transform duration-200 sm:text-[2.5rem];
     .wg-cat-card:hover & { transform: scale(1.08) rotate(-4deg); }
 }
 .wg-cat-name {
-    @apply truncate text-base font-semibold sm:text-lg;
-}
-.wg-cat-next {
-    @apply absolute top-1/2 right-3 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-ink-900/90 text-white ring-1 ring-white/15 backdrop-blur transition hover:bg-ink-700 sm:right-4 sm:size-12;
-    & svg { @apply size-5; }
+    @apply truncate pr-1 text-sm font-semibold sm:text-base;
 }
