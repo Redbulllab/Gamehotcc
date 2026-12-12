@@ -104,11 +104,12 @@ class GameImportTest extends TestCase
     public function test_reader_normalizes_manifest(): void
     {
         $warnings = [];
-        $m = app(GameManifestReader::class)->normalize($this->manifest(), $warnings);
+        $m = app(GameManifestReader::class)->normalize($this->manifest(['meta_title' => ['vi' => 'Đêm Zombie | GameHot', 'en' => 'Zombie Night']]), $warnings);
 
         $this->assertSame('dem-zombie', $m['slug']);
         $this->assertSame("WASD: di chuyển\nChuột: bắn", $m['instructions']['vi']);
         $this->assertSame('Mô tả SEO', $m['meta_description']['vi']);
+        $this->assertSame(['vi' => 'Đêm Zombie', 'en' => 'Zombie Night'], $m['meta_title']);   // bỏ hậu tố thương hiệu
         $this->assertSame([16, 9], [$m['aspect_width'], $m['aspect_height']]);
         $this->assertSame('landscape', $m['orientation']);
         $this->assertSame(150, $m['leaderboard']['max_per_second']);

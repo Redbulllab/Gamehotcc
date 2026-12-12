@@ -1,20 +1,41 @@
 # gamehotcc
 
-> gamehotcc is a free browser game studio and portal: original HTML5/WebGL games you can play instantly on PC and mobile, with no download and no install, in English and Vietnamese. Guests can play without an account; a free account saves progress, XP, levels and badges.
+> gamehotcc is a free browser game portal: HTML5/WebGL games you can play instantly on PC and mobile, with no download and no install, in English and Vietnamese. Guests can play without an account; a free account saves progress, XP, levels and badges. The catalogue spans 14 categories.
 
 English is served at the site root and Vietnamese under /vi. Games run in modern desktop and mobile browsers with keyboard, mouse or touch controls. The site is supported by ads.
 
-## Games
-- [Starcore Maze](https://gamehot.cc/game/me-cung-loi-sao): 3D maze tower defense on floating isles. Build stone towers into a maze and stop the Shadow Mites before they reach the Starcore.
-- [Bunny Rush 3D](https://gamehot.cc/game/dan-tho-huc-xe): 3D crowd runner with multiply and add gates. Grow your bunny crowd, dodge foxes and logs, topple a giant cart.
-- [Tidewright](https://gamehot.cc/game/tidewright): painterly 3D sailing adventure. Relight five lighthouses and the Heartlight across a stormy night sea.
-- [Saltline](https://gamehot.cc/game/saltline): 3D first-person shooter in a rain-soaked night port. Cut three uplink relays and reach the boat.
+## Game categories
+- [3D Games](https://gamehot.cc/category/3d)
+- [Action](https://gamehot.cc/category/action)
+- [Adventure](https://gamehot.cc/category/adventure)
+- [Arcade](https://gamehot.cc/category/arcade)
+- [Casual](https://gamehot.cc/category/casual)
+- [Chess and board games](https://gamehot.cc/category/co)
+- [Horror](https://gamehot.cc/category/horror)
+- [Platformer](https://gamehot.cc/category/platformer)
+- [Puzzle](https://gamehot.cc/category/puzzle)
+- [Racing](https://gamehot.cc/category/racing)
+- [Shooting](https://gamehot.cc/category/shooter)
+- [Sports](https://gamehot.cc/category/sports)
+- [Story](https://gamehot.cc/category/story)
+- [Strategy](https://gamehot.cc/category/strategy)
+
+## Featured games (from the Popular list)
+- [Starcore Maze](https://gamehot.cc/game/me-cung-loi-sao): 3D maze tower defense on floating isles.
+- [Bunny Rush 3D](https://gamehot.cc/game/dan-tho-huc-xe): 3D crowd runner with multiply and add gates.
+- [Zuma Marble Blast](https://gamehot.cc/game/og-zuma-marble-blast): puzzle game; shoot colored marbles into rolling chains to make match-3 combos.
+- [Zombie Siege 3D](https://gamehot.cc/game/og-zombie-siege-3d)
+- [Zen Tile Triple](https://gamehot.cc/game/og-zen-tile-triple)
+- [Yarnglen](https://gamehot.cc/game/og-yarnglen): casual puzzle adventure across seven stitched islands.
+- [Tidewright](https://gamehot.cc/game/tidewright): painterly 3D sailing adventure.
+- [Saltline](https://gamehot.cc/game/saltline): 3D first-person shooter in a night port.
 
 ## Browse
+- [All popular games](https://gamehot.cc/popular)
 - [New games](https://gamehot.cc/new)
-- [Most played](https://gamehot.cc/popular)
 - [Leaderboards](https://gamehot.cc/leaderboard)
 - [Guides and articles](https://gamehot.cc/blog)
+- [Site map](https://gamehot.cc/site-map)
 
 ## About and policies
 - [About gamehotcc](https://gamehot.cc/about)

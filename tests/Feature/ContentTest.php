@@ -78,6 +78,18 @@ class ContentTest extends TestCase
         $this->assertStringContainsString('href="'.url('/vi/blog').'"', $this->get('/vi/blog/cach-choi-co-vua')->assertOk()->getContent());
     }
 
+    public function test_post_without_live_games_shows_games_from_its_categories(): void
+    {
+        // Bài "gomoku" nhắc co-vua (chưa đăng), danh mục "board" => slug thật "co"
+        $category = Category::create(['slug' => 'co', 'name' => ['en' => 'Board', 'vi' => 'Cờ']]);
+        $game = $this->game(['slug' => 'og-chinese-chess', 'name' => ['en' => 'Chinese Chess', 'vi' => 'Cờ tướng']]);
+        $game->categories()->attach($category->id, ['is_primary' => true]);
+        $this->game(['slug' => 'other-game', 'name' => ['en' => 'Unrelated Racer', 'vi' => 'Đua xe']]);
+
+        $this->get('/blog/gomoku-rules')->assertOk()
+            ->assertSee('Related games')->assertSee('Chinese Chess')->assertDontSee('Unrelated Racer');
+    }
+
     public function test_slug_of_other_language_redirects_and_unknown_is_404(): void
     {
         $this->get('/vi/blog/how-to-play-chess')->assertRedirect(url('/vi/blog/cach-choi-co-vua'))->assertStatus(301);

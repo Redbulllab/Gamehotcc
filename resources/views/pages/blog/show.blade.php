@@ -71,7 +71,7 @@
         <x-ad-slot name="game_below" class="mt-8" :min-height="90" />
     </article>
 
-    <x-game-grid :games="$games" :title="'🎮 '.__('Game trong bài viết')" class="mx-auto mt-12! max-w-5xl [&_.grid]:xl:grid-cols-4" />
+    <x-game-grid :games="$games" :title="'🎮 '.$gamesTitle" class="mx-auto mt-12! max-w-5xl [&_.grid]:xl:grid-cols-4" />
 
     @if ($related)
         <section class="mx-auto mt-12 max-w-5xl">

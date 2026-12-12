@@ -143,7 +143,8 @@ class GameManifestReader
             'name' => $name,
             'description' => $tr($j['description'] ?? null, 5000),
             'instructions' => $tr($j['instructions'] ?? $j['controls'] ?? null, 5000),
-            'meta_title' => $tr($j['meta_title'] ?? null, 70),
+            // Bỏ hậu tố thương hiệu: layout đã tự thêm " · tên site"
+            'meta_title' => array_map(fn ($t) => $t === null ? null : (trim(preg_replace('/\s*[|\-–·]\s*GameHot\s*$/iu', '', $t)) ?: null), $tr($j['meta_title'] ?? null, 70)),
             'meta_description' => $tr($j['meta_description'] ?? $j['short_description'] ?? null, 170),
             'categories' => $categories,
             'primary_category' => is_string($j['primary_category'] ?? null) ? Str::slug($j['primary_category']) : ($categories[0] ?? null),
