@@ -13,7 +13,14 @@
             'target' => ['@type' => 'EntryPoint', 'urlTemplate' => lroute('search').'?q={search_term_string}'],
             'query-input' => 'required name=search_term_string',
         ],
-        'publisher' => ['@type' => 'Organization', 'name' => config('app.name'), 'url' => url('/'), 'logo' => asset('icons/icon-512.png')],
+        'publisher' => [
+            '@type' => 'Organization',
+            '@id' => url('/').'#organization',
+            'name' => config('app.name'),
+            'url' => url('/'),
+            'logo' => ['@type' => 'ImageObject', 'url' => asset('icons/icon-512.png'), 'width' => 512, 'height' => 512],
+            'contactPoint' => ['@type' => 'ContactPoint', 'contactType' => 'customer support', 'url' => lroute('contact'), 'availableLanguage' => ['en', 'vi']],
+        ],
     ]) !!}
 @endpush
 

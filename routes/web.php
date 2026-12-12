@@ -92,6 +92,10 @@ Route::get('games/{game:id}/leaderboard', [Web\LeaderboardController::class, 'js
 // ---- SEO ----
 Route::get('sitemap.xml', [Web\SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('robots.txt', [Web\SeoController::class, 'robots']);
+// Trình duyệt/crawler luôn gọi /favicon.ico: chuyển tới favicon quản trị đã tải lên (đổi được nên dùng 302)
+Route::get('favicon.ico', fn () => redirect(
+    ($path = \App\Support\SiteSettings::current()['favicon'] ?? null) ? asset('storage/'.$path) : asset('icons/icon-192.png')
+));
 Route::get('ads.txt', [Web\SeoController::class, 'adsTxt']);
 // Khoá IndexNow (chứng minh sở hữu tên miền): /{INDEXNOW_KEY}.txt
 Route::get('{indexNowKey}.txt', [Web\SeoController::class, 'indexNowKey'])->where('indexNowKey', '[A-Za-z0-9-]{8,128}');

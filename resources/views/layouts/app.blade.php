@@ -4,12 +4,14 @@
     $locale = app()->getLocale();
     $settings = \App\Support\SiteSettings::current();
     $alternates = Localization::alternates();
-    $pageTitle = trim($__env->yieldContent('title'));
+    // Section dạng chuỗi (section title/description 2 tham số) đã escape sẵn: giải mã 1 lần để khi in ra không bị escape lần 2 (&amp;amp;)
+    $section = fn (string $name) => html_entity_decode(trim($__env->yieldContent($name)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $pageTitle = $section('title');
     $fullTitle = $pageTitle ? $pageTitle.' · '.config('app.name') : __('website.title', ['name' => config('app.name')]);
     if (request()->routeIs('home', '*.home') && !empty($settings['title_'.$locale])) {
         $pageTitle = $fullTitle = $settings['title_'.$locale];
     }
-    $metaDescription = Str::limit(strip_tags(trim($__env->yieldContent('description')) ?: ($settings['description_'.$locale] ?? null) ?: __('website.description')), 160, '…', preserveWords: true);
+    $metaDescription = Str::limit(strip_tags($section('description') ?: ($settings['description_'.$locale] ?? null) ?: __('website.description')), 160, '…', preserveWords: true);
     $canonical = Localization::isLocalizedRoute() ? $alternates[$locale] : url()->current();
     $ogImage = trim($__env->yieldContent('og_image')) ?: (!empty($settings['share_image']) ? asset('storage/'.$settings['share_image']) : asset('images/og-default.png'));
     $adsMeta = \App\Support\Ads::client() ? [

@@ -1,0 +1,27 @@
+# gamehotcc
+
+> gamehotcc is a free browser game studio and portal: original HTML5/WebGL games you can play instantly on PC and mobile, with no download and no install, in English and Vietnamese. Guests can play without an account; a free account saves progress, XP, levels and badges.
+
+English is served at the site root and Vietnamese under /vi. Games run in modern desktop and mobile browsers with keyboard, mouse or touch controls. The site is supported by ads.
+
+## Games
+- [Starcore Maze](https://gamehot.cc/game/me-cung-loi-sao): 3D maze tower defense on floating isles. Build stone towers into a maze and stop the Shadow Mites before they reach the Starcore.
+- [Bunny Rush 3D](https://gamehot.cc/game/dan-tho-huc-xe): 3D crowd runner with multiply and add gates. Grow your bunny crowd, dodge foxes and logs, topple a giant cart.
+- [Tidewright](https://gamehot.cc/game/tidewright): painterly 3D sailing adventure. Relight five lighthouses and the Heartlight across a stormy night sea.
+- [Saltline](https://gamehot.cc/game/saltline): 3D first-person shooter in a rain-soaked night port. Cut three uplink relays and reach the boat.
+
+## Browse
+- [New games](https://gamehot.cc/new)
+- [Most played](https://gamehot.cc/popular)
+- [Leaderboards](https://gamehot.cc/leaderboard)
+- [Guides and articles](https://gamehot.cc/blog)
+
+## About and policies
+- [About gamehotcc](https://gamehot.cc/about)
+- [Contact](https://gamehot.cc/contact)
+- [Privacy policy](https://gamehot.cc/privacy-policy)
+- [Terms of service](https://gamehot.cc/terms-of-service)
+
+## Optional
+- [Vietnamese version](https://gamehot.cc/vi)
+- [XML sitemap](https://gamehot.cc/sitemap.xml)

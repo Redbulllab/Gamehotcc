@@ -12,6 +12,9 @@ class Tag extends Model
 
     public array $translatable = ['name'];
 
+    /** Tag có ít game hơn số này: trang mỏng => noindex, không đưa vào sitemap */
+    public const MIN_INDEXABLE_GAMES = 3;
+
     protected $fillable = ['slug', 'name'];
 
     protected static function booted(): void

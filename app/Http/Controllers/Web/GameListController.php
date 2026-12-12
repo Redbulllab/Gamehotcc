@@ -60,11 +60,14 @@ class GameListController extends Controller
     public function tag(Request $request, Tag $tag): View
     {
         $query = Game::whereHas('tags', fn ($q) => $q->whereKey($tag->id));
+        $names = $tag->games()->published()->orderByDesc('plays_count')->limit(3)->get()->map(fn (Game $g) => $g->name);
 
         return $this->render($request, $query, [
             'title' => __('Game :tag', ['tag' => $tag->name]),
             'heading' => '#'.$tag->name,
-            'description' => null,
+            'description' => $names->isEmpty() ? null : __('Game :tag miễn phí trên :site: :games. Chơi ngay trên trình duyệt, không cần tải.',
+                ['tag' => $tag->name, 'site' => config('app.name'), 'games' => $names->implode(', ')]),
+            'minGames' => Tag::MIN_INDEXABLE_GAMES,
             'routeName' => 'tags.show',
             'routeParams' => $tag,
         ]);
@@ -134,7 +137,7 @@ class GameListController extends Controller
     private function render(Request $request, Builder $query, array $page): View
     {
         $page += ['defaultSort' => 'popular', 'sortable' => true, 'routeParams' => [], 'searchTerm' => null, 'noindex' => false,
-            'article' => null, 'articleHtml' => null, 'faq' => [], 'posts' => [], 'otherCategories' => collect(), 'category' => null];
+            'article' => null, 'articleHtml' => null, 'faq' => [], 'posts' => [], 'otherCategories' => collect(), 'category' => null, 'minGames' => 1];
 
         $sort = in_array($request->query('sort'), self::SORTS, true) && $page['sortable']
             ? $request->query('sort')
@@ -149,8 +152,8 @@ class GameListController extends Controller
         };
 
         $games = $query->paginate(self::PER_PAGE)->withQueryString();
-        // Trang trống (thể loại chưa có game) và bản sắp xếp ?sort= (trùng nội dung trang gốc): không index
-        $page['noindex'] = $page['noindex'] || $games->isEmpty() || $request->has('sort');
+        // Trang quá ít game (tag mỏng, thể loại trống) và bản sắp xếp ?sort= (trùng nội dung trang gốc): không index
+        $page['noindex'] = $page['noindex'] || $games->isEmpty() || $games->total() < $page['minGames'] || $request->has('sort');
 
         return view('pages.games.list', $page + ['games' => $games, 'sort' => $sort]);
     }
