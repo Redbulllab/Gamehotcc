@@ -5,7 +5,7 @@ intro: Free adventure games online to play in your browser, no download. Explore
 
 Adventure games are about the journey: stepping into the unknown, choosing a path, finding loot and facing whatever waits at the end. Our adventure games are free, made in-house in HTML5 and play instantly in your browser, with no download or install, on desktop and mobile.
 
-This category is new and still small. Right now it holds one game, and we add more as the site grows every week. Keep an eye on [new games](page:new) so you do not miss the next one.
+We add new adventure games regularly. Keep an eye on [new games](page:new) so you do not miss the next one.
 
 ## What makes a good adventure game
 

@@ -14,7 +14,7 @@
         'operatingSystem' => 'Any',
         'playMode' => 'SinglePlayer',
         'isAccessibleForFree' => true,
-        'offers' => ['@type' => 'Offer', 'price' => 0, 'priceCurrency' => 'VND', 'availability' => 'https://schema.org/InStock'],
+        'offers' => ['@type' => 'Offer', 'price' => 0, 'priceCurrency' => app()->getLocale() === 'vi' ? 'VND' : 'USD', 'availability' => 'https://schema.org/InStock'],
         'publisher' => ['@type' => 'Organization', 'name' => config('app.name'), 'url' => url('/')],
         'author' => ['@type' => 'Organization', 'name' => config('app.name')],
         'datePublished' => $game->published_at?->toDateString(),

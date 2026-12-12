@@ -64,6 +64,16 @@ foreach (L::segments('vi') as $key => $viSegment) {
     }
 }
 
+// Site cũ "Game Hot 24h": /game-category/{slug tiếng Việt} => thể loại tương ứng (bản tiếng Việt)
+Route::get('game-category/{slug}', function (string $slug) {
+    $map = ['dua-xe' => 'racing', 'ban-sung' => 'shooter', 'hanh-dong' => 'action', 'phieu-luu' => 'adventure',
+        'giai-do' => 'puzzle', 'tri-tue' => 'puzzle', 'the-thao' => 'sports', 'chien-thuat' => 'strategy',
+        'kinh-di' => 'horror', 'game-3d' => '3d', 'co-tuong' => 'co', 'co-vua' => 'co', 'game-co' => 'co'];
+    $category = \App\Models\Category::active()->where('slug', $map[$slug] ?? $slug)->firstOrFail();
+
+    return redirect(lroute('categories.show', ['category' => $category->slug], 'vi'), 301);
+})->where('slug', '[a-z0-9-]+');
+
 // Web App Manifest ("Thêm vào Màn hình chính") – ngôn ngữ qua ?lang=
 Route::get('manifest.webmanifest', Web\ManifestController::class)->name('manifest');
 

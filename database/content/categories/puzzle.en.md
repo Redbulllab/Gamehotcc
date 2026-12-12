@@ -5,7 +5,7 @@ intro: Free puzzle games online to play in your browser, no download. Chess, gom
 
 Puzzle games reward thinking over button-mashing: spotting the pattern, reading two moves ahead, finding the one rotation that makes everything click. All the puzzle games on gamehotcc are free and play instantly in your browser. There is nothing to download or install, and every one of them works on both desktop and mobile.
 
-Our puzzle collection is small but varied on purpose. You will find two classic board games with real AI opponents, a sweet match-3, a relaxing pipe puzzle and a physics maze, so you can pick between deep strategy and a calm ten-minute brain break.
+The puzzle collection has grown a lot: screw and bolt puzzles, color sorting, match-3 and tile matching, 2048-style number merges, plus classic board games with real AI opponents, so you can pick between deep strategy and a calm ten-minute brain break.
 
 ## Our puzzle games
 

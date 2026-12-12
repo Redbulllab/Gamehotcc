@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Spatie\Translatable\HasTranslations;
@@ -66,7 +67,16 @@ class Game extends Model
                 ->implode(' ');
         });
 
-        static::saved(fn () => CatalogCache::flush());
+        static::saved(function (Game $game) {
+            // Đổi slug => slug cũ chuyển hướng 301 sang slug mới; slug được dùng lại thì bỏ chuyển hướng cũ
+            if ($game->wasRecentlyCreated || $game->wasChanged('slug')) {
+                DB::table('game_slug_redirects')->where('old_slug', $game->slug)->delete();
+            }
+            if (! $game->wasRecentlyCreated && $game->wasChanged('slug')) {
+                DB::table('game_slug_redirects')->updateOrInsert(['old_slug' => $game->getOriginal('slug')], ['game_id' => $game->id]);
+            }
+            CatalogCache::flush();
+        });
         static::deleted(fn () => CatalogCache::flush());
 
         // IndexNow: xuất bản / sửa nội dung hiển thị / gỡ game => báo Bing, Yandex… (không gửi khi chỉ đổi lượt chơi, điểm…)

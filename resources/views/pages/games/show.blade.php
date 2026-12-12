@@ -79,7 +79,9 @@
                 {{-- Lượt chơi, điểm trung bình, đánh giá sao --}}
                 <div class="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-400">
                     <div class="flex flex-wrap items-center gap-3">
-                        <span>{{ trans_choice(':count lượt chơi|:count lượt chơi', $game->plays_count, ['count' => number_format($game->plays_count, 0, ',', '.')]) }}</span>
+                        @if ($game->plays_count > 0)
+                            <span>{{ trans_choice(':count lượt chơi|:count lượt chơi', $game->plays_count, ['count' => number_format($game->plays_count, 0, ',', '.')]) }}</span>
+                        @endif
                         <span x-show="ratingCount > 0">★ <span x-text="average.toFixed(1)"></span> (<span x-text="ratingCount"></span>)</span>
                     </div>
                     <div class="flex items-center rounded-full bg-white/10 px-3 py-1" x-on:mouseleave="hover = 0" role="radiogroup" aria-label="{{ __('Đánh giá') }}">

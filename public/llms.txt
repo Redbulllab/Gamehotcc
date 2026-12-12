@@ -23,10 +23,10 @@ English is served at the site root and Vietnamese under /vi. Games run in modern
 ## Featured games (from the Popular list)
 - [Starcore Maze](https://gamehot.cc/game/me-cung-loi-sao): 3D maze tower defense on floating isles.
 - [Bunny Rush 3D](https://gamehot.cc/game/dan-tho-huc-xe): 3D crowd runner with multiply and add gates.
-- [Zuma Marble Blast](https://gamehot.cc/game/og-zuma-marble-blast): puzzle game; shoot colored marbles into rolling chains to make match-3 combos.
-- [Zombie Siege 3D](https://gamehot.cc/game/og-zombie-siege-3d)
-- [Zen Tile Triple](https://gamehot.cc/game/og-zen-tile-triple)
-- [Yarnglen](https://gamehot.cc/game/og-yarnglen): casual puzzle adventure across seven stitched islands.
+- [Zuma Marble Blast](https://gamehot.cc/game/zuma-marble-blast): puzzle game; shoot colored marbles into rolling chains to make match-3 combos.
+- [Zombie Siege 3D](https://gamehot.cc/game/zombie-siege-3d)
+- [Zen Tile Triple](https://gamehot.cc/game/zen-tile-triple)
+- [Yarnglen](https://gamehot.cc/game/yarnglen): casual puzzle adventure across seven stitched islands.
 - [Tidewright](https://gamehot.cc/game/tidewright): painterly 3D sailing adventure.
 - [Saltline](https://gamehot.cc/game/saltline): 3D first-person shooter in a night port.
 

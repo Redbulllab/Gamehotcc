@@ -21,7 +21,7 @@ Muốn đu dây qua thành phố 3D thì có [Anh Hùng Phố Thị](game:anh-hu
 
 Trên máy tính: **WASD** hoặc phím mũi tên để di chuyển, chuột để ngắm, chuột trái để tấn công. Với game 3D góc nhìn thứ nhất, bấm vào màn hình để khoá chuột. P hoặc Esc tạm dừng, M tắt tiếng.
 
-Trên điện thoại, nửa trái màn hình thường là joystick ảo, nửa phải là các nút đánh, nhảy, lướt, tung chiêu; nhiều game có hỗ trợ ngắm khi chơi cảm ứng. Riêng [Kho Hoang](game:kho-hoang) cần bàn phím và chuột nên chỉ chơi trên máy tính.
+Trên điện thoại, nửa trái màn hình thường là joystick ảo, nửa phải là các nút đánh, nhảy, lướt, tung chiêu; nhiều game có hỗ trợ ngắm khi chơi cảm ứng. Một số game được làm cho bàn phím và chuột, hãy xem phần điều khiển trên trang game trước khi chơi trên điện thoại.
 
 ## Mẹo chơi game hành động hay hơn
 
@@ -44,7 +44,7 @@ Có. Mọi game hành động đều chơi miễn phí ngay trên trình duyệt
 Không cần. Game viết bằng HTML5, mở là chơi trên Chrome, Edge, Firefox hay Safari, không có bộ cài và không cần tải ứng dụng.
 
 ### Chơi game hành động trên điện thoại được không?
-Hầu hết đều được, với joystick và nút bấm cảm ứng trên màn hình. Ngoại lệ là Kho Hoang, game này cần bàn phím và chuột nên chỉ chơi trên máy tính.
+Hầu hết đều được, với joystick và nút bấm cảm ứng trên màn hình. Một số game được làm cho bàn phím và chuột, hãy xem phần điều khiển trên trang game trước.
 
 ### Người mới nên chơi game hành động nào trước?
 Bầy Đàn Bóng Đêm là lựa chọn dễ nhất vì vũ khí tự bắn, bạn chỉ cần di chuyển. Đêm Zombie và Đấu Trường Xe Tăng cũng dễ làm quen và chơi lại rất nhanh.

@@ -5,7 +5,7 @@ intro: Game phiêu lưu miễn phí chơi online trên trình duyệt, không c�
 
 Game phiêu lưu là hành trình: bước vào vùng đất lạ, tự chọn lối đi, nhặt kho báu và đối mặt với thứ đang chờ ở cuối đường. Game phiêu lưu trên gamehotcc hoàn toàn miễn phí, chơi ngay trên trình duyệt, không cần tải, không cần cài đặt, trên cả máy tính lẫn điện thoại.
 
-Đây là danh mục mới nên hiện mới có một game, và sẽ có thêm khi kho game của chúng tôi lớn dần mỗi tuần. Hãy ghé mục [game mới](page:new) để không bỏ lỡ.
+Chúng tôi thường xuyên thêm game phiêu lưu mới. Hãy ghé mục [game mới](page:new) để không bỏ lỡ.
 
 ## Điều gì làm nên một game phiêu lưu hay
 

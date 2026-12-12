@@ -177,4 +177,29 @@ class PublicPagesTest extends TestCase
 
         $this->get($game->url())->assertOk()->assertSee('Tay Đua')->assertSee('1:23.456')->assertDontSee('1:30.000');
     }
+
+    public function test_renamed_game_slug_redirects_permanently(): void
+    {
+        $game = $this->playableGame(['slug' => 'og-snake-hunt']);
+        $game->update(['slug' => 'snake-hunt']);
+
+        $this->get('/game/og-snake-hunt?ref=x')->assertStatus(301)->assertRedirect(url('/game/snake-hunt?ref=x'));
+        $this->get('/vi/game/og-snake-hunt')->assertStatus(301)->assertRedirect(url('/vi/game/snake-hunt'));
+        $this->get('/game/snake-hunt')->assertOk()->assertHeader('X-Content-Type-Options', 'nosniff');
+        $this->get('/game/no-such-game')->assertNotFound();
+
+        // Slug cũ được game khác dùng lại => không chuyển hướng nữa
+        $other = $this->playableGame(['slug' => 'other']);
+        $other->update(['slug' => 'og-snake-hunt']);
+        $this->get('/game/og-snake-hunt')->assertOk();
+    }
+
+    public function test_legacy_game_category_urls_redirect_to_category(): void
+    {
+        Category::create(['slug' => 'racing', 'name' => ['vi' => 'Đua xe', 'en' => 'Racing']]);
+
+        $this->get('/game-category/dua-xe')->assertStatus(301)->assertRedirect(url('/vi/the-loai/racing'));
+        $this->get('/game-category/puzzle')->assertStatus(301)->assertRedirect(url('/vi/the-loai/puzzle'));
+        $this->get('/game-category/khong-co')->assertNotFound();
+    }
 }

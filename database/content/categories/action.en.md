@@ -22,7 +22,7 @@ If you prefer guns, [Neon Rush Strike](game:toc-chien-neon), [Breach Squad](game
 
 On a computer, most of our action games use the familiar layout: **WASD** or arrow keys to move, the mouse to aim or look, left click to attack. For first-person 3D games, click the game once to lock the mouse. P or Esc pauses almost everywhere, and M mutes.
 
-On phones and tablets, the left side of the screen usually becomes a virtual joystick, and the right side has big buttons for attack, jump, dash or skill. Several games add aim assist or auto-lock on touch screens. One exception: [Abandoned Warehouse](game:kho-hoang) needs a keyboard and mouse, so play it on desktop.
+On phones and tablets, the left side of the screen usually becomes a virtual joystick, and the right side has big buttons for attack, jump, dash or skill. Several games add aim assist or auto-lock on touch screens. A few games are built for keyboard and mouse, so check the controls on the game page before you play on a phone.
 
 ## Tips to get better faster
 
@@ -45,7 +45,7 @@ Yes. Every action game on gamehotcc is free to play in your browser. The site is
 No. All games are HTML5 and run instantly in a modern browser such as Chrome, Edge, Firefox or Safari. There is no installer and no app to download.
 
 ### Can I play action games on my phone?
-Almost all of them, yes, with on-screen joysticks and buttons. Abandoned Warehouse is the exception: it is designed for keyboard and mouse on desktop.
+Most of them, yes, with on-screen joysticks and buttons. A few are built for keyboard and mouse, so check the controls on the game page first.
 
 ### Which action game is best for beginners?
 Night Swarm is a great first pick because your weapons fire automatically and you only need to move. Zombie Night and Tank Arena are also easy to learn and quick to replay.

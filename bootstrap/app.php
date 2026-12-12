@@ -45,6 +45,23 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo(fn () => route('home'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Game đã đổi slug: /game/slug-cũ (và /leaderboard/slug-cũ) => 301 sang slug mới
+        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\NotFoundHttpException $e, \Illuminate\Http\Request $request) {
+            $route = $request->route();
+            $old = $route?->parameter('game');
+            if (! $e->getPrevious() instanceof \Illuminate\Database\Eloquent\ModelNotFoundException || ! $request->isMethod('GET')
+                || ! is_string($old) || ! $route->getName()) {
+                return null;
+            }
+            $id = \Illuminate\Support\Facades\DB::table('game_slug_redirects')->where('old_slug', $old)->value('game_id');
+            $slug = $id ? \App\Models\Game::whereKey($id)->value('slug') : null;
+            if (! $slug) {
+                return null;
+            }
+            $query = $request->getQueryString();
+
+            return redirect(route($route->getName(), ['game' => $slug] + $route->parameters()).($query ? "?{$query}" : ''), 301);
+        });
         // API của SDK: lỗi HTTP trả về {"error": "<mã>"} để host bridge xử lý thống nhất
         $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\HttpExceptionInterface $e, \Illuminate\Http\Request $request) {
             if ($request->is('api/play/*')) {

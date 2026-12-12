@@ -8,6 +8,7 @@ use App\Services\Games\GameManifestReader;
 use App\Services\Games\InvalidGamePackageException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -65,6 +66,8 @@ class GameImportController extends Controller
         $warnings = $result['warnings'];
         if ($manifest['slug'] && Game::withTrashed()->where('slug', $manifest['slug'])->exists()) {
             $warnings[] = "Slug \"{$manifest['slug']}\" đã có game khác dùng – hãy đổi slug, hoặc tải ZIP này lên trang Phiên bản của game đó.";
+        } elseif ($manifest['slug'] && ($moved = Game::whereKey(DB::table('game_slug_redirects')->where('old_slug', $manifest['slug'])->value('game_id'))->value('slug'))) {
+            $warnings[] = "Slug \"{$manifest['slug']}\" là slug cũ của game \"{$moved}\" – nếu đây là bản mới của game đó, hãy tải ZIP lên trang Phiên bản của game \"{$moved}\".";
         }
 
         $relative = fn (?string $abs) => $abs ? $dir.'/images/'.basename($abs) : null;
