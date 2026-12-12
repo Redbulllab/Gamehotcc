@@ -58,7 +58,7 @@
                         x-data x-on:wg:fullscreen.window="document.fullscreenElement ? document.exitFullscreen() : $el.requestFullscreen?.()"
                         class="wg-play-surface block border-0"
                         style="--game-ratio: {{ (int) $game->aspect_width }} / {{ (int) $game->aspect_height }}"
-                        sandbox="allow-scripts allow-pointer-lock allow-presentation{{ $isGameHotLibrary ? ' allow-same-origin' : '' }}"
+                        sandbox="allow-scripts allow-pointer-lock allow-presentation{{ $isGameHotLibrary ? ' allow-same-origin allow-forms' : '' }}"
                         allow="fullscreen; autoplay; gamepad" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
             @else
                 <x-game-frame :version="$game->currentVersion" :game="$game" autoplay />
