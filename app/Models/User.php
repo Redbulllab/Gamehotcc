@@ -42,29 +42,9 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->belongsToMany(Game::class, 'favorites')->withPivot('created_at');
     }
 
-    public function ratings(): HasMany
-    {
-        return $this->hasMany(Rating::class);
-    }
-
-    public function comments(): HasMany
-    {
-        return $this->hasMany(Comment::class);
-    }
-
     public function scores(): HasMany
     {
         return $this->hasMany(Score::class);
-    }
-
-    public function gameSessions(): HasMany
-    {
-        return $this->hasMany(GameSession::class);
-    }
-
-    public function gameSaves(): HasMany
-    {
-        return $this->hasMany(GameSave::class);
     }
 
     public function gameStats(): HasMany
@@ -75,11 +55,6 @@ class User extends Authenticatable implements MustVerifyEmail
     public function badges(): BelongsToMany
     {
         return $this->belongsToMany(Badge::class, 'user_badges')->withPivot('awarded_at');
-    }
-
-    public function xpTransactions(): HasMany
-    {
-        return $this->hasMany(XpTransaction::class);
     }
 
     public function getRouteKeyName(): string

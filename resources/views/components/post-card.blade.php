@@ -1,9 +1,9 @@
-@props(['post', 'cover' => null, 'eager' => false])
+@props(['post', 'cover' => null])
 {{-- Thẻ bài viết blog --}}
 <a href="{{ $post->url() }}" {{ $attributes->class('group flex flex-col overflow-hidden rounded-2xl bg-ink-800 shadow-sm ring-1 ring-white/5 transition hover:-translate-y-1 hover:shadow-xl hover:ring-brand-500/60') }}>
     @if ($cover)
         <div class="aspect-video overflow-hidden bg-ink-700">
-            <img src="{{ $cover }}" alt="" @if (! $eager) loading="lazy" @endif class="size-full object-cover transition duration-500 group-hover:scale-105">
+            <img src="{{ $cover }}" alt="" loading="lazy" class="size-full object-cover transition duration-500 group-hover:scale-105">
         </div>
     @endif
     <div class="flex flex-1 flex-col p-4">

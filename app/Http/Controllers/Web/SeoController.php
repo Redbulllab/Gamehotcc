@@ -84,7 +84,7 @@ class SeoController extends Controller
         $data = CatalogCache::remember('sitemap-page', 3600, fn () => [
             'categories' => Category::active()->whereHas('games', fn ($q) => $q->published())
                 ->with(['games' => fn ($q) => $q->published()->orderBy('slug')])->get(),
-            'games' => Game::published()->with('categories')->orderBy('slug')->get(),
+            'games' => Game::published()->orderBy('slug')->get(),
             'tags' => Tag::whereHas('games', fn ($q) => $q->published())->orderBy('slug')->get(),
         ]);
 

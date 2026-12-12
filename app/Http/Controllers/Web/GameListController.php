@@ -140,13 +140,12 @@ class GameListController extends Controller
             ? $request->query('sort')
             : $page['defaultSort'];
 
-        $query->published()->with('categories');
+        $query->published();
 
         match ($sort) {
             'new' => $query->orderByDesc('games.published_at'),
             'rating' => $query->orderByRaw('CASE WHEN games.rating_count = 0 THEN 0 ELSE games.rating_sum / games.rating_count END DESC'),
-            'relevance' => $query->orderByDesc('games.plays_count'), // sau điểm MATCH đã đặt trong GameSearch
-            default => $query->orderByDesc('games.plays_count'),
+            default => $query->orderByDesc('games.plays_count'), // 'relevance': sau điểm MATCH đã đặt trong GameSearch
         };
 
         $games = $query->paginate(self::PER_PAGE)->withQueryString();

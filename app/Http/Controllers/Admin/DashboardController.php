@@ -30,11 +30,13 @@ class DashboardController extends Controller
         $today = CarbonImmutable::now($tz);
         [$from] = $this->stats->range($today);
 
+        $sessions = DB::table('game_sessions')->where('started_at', '>=', $from)
+            ->selectRaw('COUNT(*) AS plays, COUNT(DISTINCT COALESCE(user_id, guest_id)) AS players')->first();
+
         return view('admin.dashboard', [
             'today' => [
-                'plays' => DB::table('game_sessions')->where('started_at', '>=', $from)->count(),
-                'players' => (int) DB::table('game_sessions')->where('started_at', '>=', $from)
-                    ->selectRaw('COUNT(DISTINCT COALESCE(user_id, guest_id)) as n')->value('n'),
+                'plays' => (int) $sessions->plays,
+                'players' => (int) $sessions->players,
                 'new_users' => User::where('created_at', '>=', $from)->count(),
             ],
             'todo' => [

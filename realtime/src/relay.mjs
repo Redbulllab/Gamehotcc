@@ -193,7 +193,6 @@ export class Relay {
     this.queues.set(key, q);
     // 2 tab cùng tài khoản không tự đấu với nhau
     if (q.some((o) => o.user.uid === c.user.uid)) {
-      if (!q.length) this.queues.delete(key);
       return this._err(c, 'busy');
     }
     // Những người chờ lâu nhất, khác tài khoản nhau

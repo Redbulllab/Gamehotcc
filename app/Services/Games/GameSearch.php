@@ -3,7 +3,6 @@
 namespace App\Services\Games;
 
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 /**
@@ -27,7 +26,7 @@ class GameSearch
             ->filter(fn ($w) => mb_strlen($w) >= self::MIN_FULLTEXT_LENGTH)
             ->values();
 
-        if (DB::connection($query->getModel()->getConnectionName())->getDriverName() === 'mysql' && $words->isNotEmpty()) {
+        if ($query->getConnection()->getDriverName() === 'mysql' && $words->isNotEmpty()) {
             $boolean = $words->map(fn ($w) => '+'.$w.'*')->implode(' ');
 
             return $query

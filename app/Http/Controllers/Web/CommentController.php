@@ -88,8 +88,8 @@ class CommentController extends Controller
             || $user->created_at->gt(now()->subHours($cfg['new_account_hours']));
     }
 
-    private function back(Game $game): RedirectResponse
+    private function back(?Game $game): RedirectResponse
     {
-        return redirect()->to(url()->previous($game->url()).'#comments');
+        return redirect()->to(url()->previous($game?->url() ?? '/').'#comments');
     }
 }

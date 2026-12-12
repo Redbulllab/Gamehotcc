@@ -79,7 +79,7 @@ export function showRewarded({ onPrompt }) {
  * Quảng cáo xen giữa qua adBreak(). Resolve true nếu quảng cáo đã được xem.
  * Google tự quyết định có chiếu hay không (tần suất, có quảng cáo phù hợp...).
  */
-export function showInterstitial({ onStart, onEnd } = {}) {
+export function showInterstitial() {
     return new Promise((resolve) => {
         if (typeof window.adBreak !== 'function') {
             resolve(false);
@@ -90,7 +90,6 @@ export function showInterstitial({ onStart, onEnd } = {}) {
             if (done) return;
             done = true;
             clearTimeout(timer);
-            onEnd?.();
             resolve(shown);
         };
         // An toàn: không để game kẹt nếu adBreakDone không được gọi
@@ -98,11 +97,7 @@ export function showInterstitial({ onStart, onEnd } = {}) {
         window.adBreak({
             type: 'next',
             name: 'wg-interstitial',
-            beforeAd: () => {
-                clearTimeout(timer);
-                onStart?.();
-            },
-            afterAd: () => onEnd?.(),
+            beforeAd: () => clearTimeout(timer),
             adBreakDone: (info) => finish(info?.breakStatus === 'viewed'),
         });
     });

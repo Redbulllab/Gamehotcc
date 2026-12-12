@@ -133,7 +133,6 @@ class LeaderboardService
      */
     public function rebuild(Game $game): void
     {
-        $tz = config('worldgame.leaderboard.timezone');
         $now = $this->now();
         $ranges = [
             'all' => null,

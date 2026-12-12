@@ -49,17 +49,17 @@ class XpService
     /** XP cho 1 phiên chơi đủ lâu, có trần mỗi ngày */
     public function awardForPlay(GameSession $session): ?array
     {
-        if ($session->xp_awarded || ! $session->user_id) {
+        // Đánh dấu nguyên tử: 2 heartbeat đến cùng lúc thì chỉ 1 cái được cộng XP
+        if (! $session->user_id || ! GameSession::whereKey($session->id)->where('xp_awarded', false)->update(['xp_awarded' => true])) {
             return null;
         }
+        $session->xp_awarded = true;
 
         $user = $session->user;
         $cap = (int) config('worldgame.xp.per_play_daily_cap');
         $today = (int) XpTransaction::where('user_id', $user->id)->where('reason', 'play')
             ->where('created_at', '>=', today())->sum('amount');
         $amount = min((int) config('worldgame.xp.per_play'), max(0, $cap - $today));
-
-        $session->forceFill(['xp_awarded' => true])->save();
 
         return $amount > 0 ? $this->award($user, $amount, 'play', $session) : null;
     }

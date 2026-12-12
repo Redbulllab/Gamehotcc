@@ -1,7 +1,6 @@
 @php
     // Schema.org VideoGame + BreadcrumbList – giúp Google hiểu trang là game chơi trên web
     $schema = [
-        '@context' => 'https://schema.org',
         '@type' => 'VideoGame',
         'name' => $game->name,
         'url' => $game->url(),
@@ -38,10 +37,9 @@
     }
     $crumbs[] = ['name' => $game->name, 'item' => $game->url()];
     $breadcrumb = [
-        '@context' => 'https://schema.org',
         '@type' => 'BreadcrumbList',
-        'itemListElement' => collect($crumbs)->values()->map(fn ($c, $i) => ['@type' => 'ListItem', 'position' => $i + 1] + $c)->all(),
+        'itemListElement' => collect($crumbs)->map(fn ($c, $i) => ['@type' => 'ListItem', 'position' => $i + 1] + $c)->all(),
     ];
 @endphp
-<script type="application/ld+json">{!! json_encode(array_filter($schema, fn ($v) => $v !== null && $v !== ''), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
-<script type="application/ld+json">{!! json_encode($breadcrumb, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
+{!! jsonld(array_filter($schema, fn ($v) => $v !== null && $v !== '')) !!}
+{!! jsonld($breadcrumb) !!}

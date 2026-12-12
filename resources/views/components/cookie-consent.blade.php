@@ -5,7 +5,7 @@
     "Đồng ý tất cả": quảng cáo cá nhân hóa. "Chỉ cần thiết": quảng cáo không cá nhân hóa.
     Mở lại từ liên kết "Cài đặt cookie" ở chân trang (sự kiện wg:cookie-settings).
 --}}
-<div x-data="cookieConsent({ chosen: @js(Ads::consent()), client: @js(Ads::client()), h5: @js((bool) config('worldgame.ads.h5_games')), test: @js((bool) config('worldgame.ads.test_mode')) })"
+<div x-data="cookieConsent({ chosen: @js(Ads::consent()) })"
      x-on:wg:cookie-settings.window="open = true"
      x-show="open" x-cloak x-transition.opacity
      class="fixed inset-x-0 bottom-0 z-50 p-3 sm:p-4" role="dialog" aria-live="polite" aria-label="{{ __('Thông báo cookie') }}">

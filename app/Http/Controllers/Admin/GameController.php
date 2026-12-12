@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\GameStatus;
+use App\Http\Controllers\Admin\Concerns\LogsAdminActions;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\GameRequest;
-use App\Models\AdminLog;
 use App\Models\Category;
 use App\Models\Game;
 use App\Models\GameScreenshot;
@@ -23,6 +23,8 @@ use Illuminate\View\View;
 
 class GameController extends Controller
 {
+    use LogsAdminActions;
+
     public function __construct(
         private readonly ImageProcessor $images,
         private readonly GameVersionManager $versions,
@@ -78,7 +80,7 @@ class GameController extends Controller
             return $game;
         });
         $this->storeMedia($game, $request);
-        $this->log($request, 'game.create', $game, $import ? ['from_zip' => $import['file_name']] : []);
+        $this->logAction($request, 'game.create', $game, $import ? ['from_zip' => $import['file_name']] : []);
 
         if ($game->embed_url) {
             return redirect()->route('admin.games.edit', $game->id)
@@ -137,7 +139,7 @@ class GameController extends Controller
             $this->syncRelations($game, $request);
         });
         $this->storeMedia($game, $request);
-        $this->log($request, 'game.update', $game);
+        $this->logAction($request, 'game.update', $game);
 
         return back()->with('success', 'Đã lưu.');
     }
@@ -145,7 +147,7 @@ class GameController extends Controller
     public function destroy(Request $request, Game $game): RedirectResponse
     {
         $game->delete(); // soft delete: giữ điểm, phiên chơi, file phiên bản
-        $this->log($request, 'game.delete', $game);
+        $this->logAction($request, 'game.delete', $game);
 
         return redirect()->route('admin.games.index')->with('success', 'Đã xóa game (có thể khôi phục trong CSDL).');
     }
@@ -163,7 +165,7 @@ class GameController extends Controller
             'status' => $status,
             'published_at' => $status === GameStatus::Published ? ($game->published_at ?? now()) : $game->published_at,
         ])->save();
-        $this->log($request, 'game.status', $game, ['status' => $status->value]);
+        $this->logAction($request, 'game.status', $game, ['status' => $status->value]);
 
         return back()->with('success', 'Đã cập nhật trạng thái.');
     }
@@ -219,8 +221,11 @@ class GameController extends Controller
         ]);
 
         $categories = Category::whereIn('slug', $m['categories'])->pluck('id', 'slug');
-        foreach (array_diff($m['categories'], $categories->keys()->all()) as $slug) {
-            $warnings[] = "Danh mục \"{$slug}\" không tồn tại – có: ".Category::orderBy('sort_order')->pluck('slug')->implode(', ').'.';
+        if ($missing = array_diff($m['categories'], $categories->keys()->all())) {
+            $known = Category::orderBy('sort_order')->pluck('slug')->implode(', ');
+            foreach ($missing as $slug) {
+                $warnings[] = "Danh mục \"{$slug}\" không tồn tại – có: {$known}.";
+            }
         }
         if ($categories->isEmpty()) {
             $warnings[] = 'Chưa chọn được danh mục nào – hãy chọn ở tab "Phân loại & hiển thị".';
@@ -316,14 +321,5 @@ class GameController extends Controller
                 'sort_order' => ++$order,
             ]);
         }
-    }
-
-    private function log(Request $request, string $action, Game $game, array $meta = []): void
-    {
-        AdminLog::create([
-            'admin_id' => $request->user()->id, 'action' => $action,
-            'subject_type' => $game->getMorphClass(), 'subject_id' => $game->id,
-            'meta' => $meta ?: null, 'ip' => $request->ip(),
-        ]);
     }
 }

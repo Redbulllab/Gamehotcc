@@ -1,5 +1,4 @@
 {
-    ":count game|:count game": ":count game|:count games",
     ":count lượt chơi|:count lượt chơi": ":count play|:count plays",
     ":count người chơi|:count người chơi": ":count player|:count players",
     ":name – Chơi miễn phí": ":name – Play free online",
@@ -26,7 +25,6 @@
     "Chơi gần đây": "Recently played",
     "Chơi ngay": "Play now",
     "Chơi nhiều": "Popular",
-    "Chơi nhiều nhất": "Most played",
     "Chơi được trên điện thoại": "Playable on mobile",
     "Chưa chơi game nào.": "No games played yet.",
     "Chưa có ai ghi điểm. Hãy là người đầu tiên!": "No scores yet. Be the first!",

@@ -61,15 +61,13 @@
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     @endif
     @unless ($pageNoindex)
-    @if (Localization::isLocalizedRoute())
-        <link rel="canonical" href="{{ $alternates[$locale] }}">
-        @foreach ($alternates as $code => $url)
-            <link rel="alternate" hreflang="{{ $code }}" href="{{ $url }}">
-        @endforeach
-        <link rel="alternate" hreflang="x-default" href="{{ $alternates[Localization::default()] }}">
-    @else
-        <link rel="canonical" href="{{ url()->current() }}">
-    @endif
+        <link rel="canonical" href="{{ $canonical }}">
+        @if (Localization::isLocalizedRoute())
+            @foreach ($alternates as $code => $url)
+                <link rel="alternate" hreflang="{{ $code }}" href="{{ $url }}">
+            @endforeach
+            <link rel="alternate" hreflang="x-default" href="{{ $alternates[Localization::default()] }}">
+        @endif
     @endunless
     <meta name="theme-color" content="#0a0a0a">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -200,7 +198,8 @@
     </nav>
 
     <main class="wg-page-main mx-auto w-full @yield('main_width', 'max-w-7xl') py-5">
-        @if (session('status') && ! request()->routeIs('login', 'register', 'password.*', 'verification.*', 'account.*'))
+        @if (session('status') && ! request()->routeIs('login', 'register', 'password.*', 'verification.*', 'account.*', 'contact', '*.contact'))
+            {{-- Các trang trên tự hiện thông báo trong khung của mình --}}
             <div class="mb-4 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">{{ session('status') }}</div>
         @endif
         @if (session('error'))

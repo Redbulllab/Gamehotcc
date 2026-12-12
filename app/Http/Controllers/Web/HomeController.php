@@ -20,7 +20,7 @@ class HomeController extends Controller
     public function __invoke(): View
     {
         $data = CatalogCache::remember('home:v3', 300, function () {
-            $base = fn () => Game::published()->with('categories');
+            $base = fn () => Game::published();
 
             // Ô 2×2 đầu lưới (= 4 ô) + 8 ô nhỏ = 12 ô: game nổi bật mới nhất, chưa có thì game chơi nhiều nhất
             $featured = $base()->featured()->orderByDesc('published_at')->first();
@@ -39,9 +39,9 @@ class HomeController extends Controller
             // Mỗi danh mục 1 lưới: game chơi nhiều nhất của danh mục đó
             $rows = $categories->map(fn (Category $c) => [
                 'category' => $c,
-                'games' => $c->games()->published()->with('categories')
+                'games' => $c->games()->published()
                     ->orderByDesc('plays_count')->limit(self::PER_ROW)->get(),
-            ])->filter(fn ($row) => $row['games']->isNotEmpty())->values();
+            ]);
 
             return [
                 'popular' => $popular,

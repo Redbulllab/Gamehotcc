@@ -1,8 +1,9 @@
 @php
-    $todo = [
-        'comments' => \App\Models\Comment::where('status', 'pending')->count(),
-        'scores' => \App\Models\Score::where('status', 'flagged')->count(),
-        'reports' => \App\Models\GameReport::where('status', 'open')->count(),
+    // Dashboard đã truyền sẵn $todo => không đếm lại
+    $todo ??= [
+        'comments' => \App\Models\Comment::where('status', \App\Enums\CommentStatus::Pending)->count(),
+        'scores' => \App\Models\Score::where('status', \App\Enums\ScoreStatus::Flagged)->count(),
+        'reports' => \App\Models\GameReport::where('status', \App\Enums\ReportStatus::Open)->count(),
         'messages' => \App\Models\ContactMessage::whereNull('read_at')->count(),
     ];
     $nav = [

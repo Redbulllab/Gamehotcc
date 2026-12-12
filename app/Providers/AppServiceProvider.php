@@ -19,7 +19,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(ZipInspector::class, fn () => ZipInspector::fromConfig());
         $this->app->singleton(SessionToken::class, fn () => SessionToken::fromConfig());
         $this->app->singleton(MatchTicket::class, fn () => MatchTicket::fromConfig());
-        $this->app->singleton(ContentRepository::class, fn () => new ContentRepository);
+        $this->app->singleton(ContentRepository::class);
     }
 
     public function boot(): void

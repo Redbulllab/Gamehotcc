@@ -3,8 +3,8 @@
 // json = {uid, name, username, avatar, gid, exp}
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
-const b64url = (buf) => Buffer.from(buf).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-const unb64url = (s) => Buffer.from(String(s).replace(/-/g, '+').replace(/_/g, '/'), 'base64');
+const b64url = (buf) => Buffer.from(buf).toString('base64url');
+const unb64url = (s) => Buffer.from(String(s), 'base64url');
 
 /** Bí mật dùng chung với Laravel: MP_SECRET, hoặc suy ra từ GAME_SESSION_SECRET (không cần cấu hình thêm) */
 export function deriveSecret(env) {

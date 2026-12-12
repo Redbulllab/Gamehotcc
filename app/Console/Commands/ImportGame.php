@@ -2,7 +2,6 @@
 
 namespace App\Console\Commands;
 
-use App\Enums\GameStatus;
 use App\Models\Game;
 use App\Services\Games\GameVersionManager;
 use App\Services\Games\InvalidGamePackageException;
@@ -76,9 +75,11 @@ class ImportGame extends Command
             $this->info('✔ Đã kích hoạt');
         }
 
-        if ($this->option('publish') && $game->refresh()->current_version_id) {
-            $game->forceFill(['status' => GameStatus::Published, 'published_at' => $game->published_at ?? now()])->save();
-            $this->info('✔ Đã xuất bản');
+        if ($this->option('publish')) {
+            $manager->publish($game);
+            if ($game->current_version_id) {
+                $this->info('✔ Đã xuất bản');
+            }
         }
 
         $this->line('URL: '.$version->entryUrl());

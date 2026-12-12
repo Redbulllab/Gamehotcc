@@ -155,7 +155,7 @@ class ContentRepository
             return $html;
         }
         $slugs = array_unique(array_merge(...array_map(fn ($s) => explode(',', $s), $m[1])));
-        $games = Game::published()->whereIn('slug', $slugs)->with('categories')->get()->keyBy('slug');
+        $games = Game::published()->whereIn('slug', $slugs)->get()->keyBy('slug');
 
         return preg_replace_callback('/<!--wg-games:([a-z0-9,-]+)-->/', function ($match) use ($games) {
             $list = collect(explode(',', $match[1]))->map(fn ($s) => $games->get($s))->filter()->values();

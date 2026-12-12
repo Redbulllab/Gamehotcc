@@ -86,7 +86,7 @@ class GameplayService
 
         if ($added > 0 && $session->user_id) {
             UserGameStat::where('user_id', $session->user_id)->where('game_id', $session->game_id)
-                ->update(['total_seconds' => DB::raw("total_seconds + {$added}"), 'last_played_at' => $now]);
+                ->increment('total_seconds', $added, ['last_played_at' => $now]);
         }
 
         $result = ['active_seconds' => $session->active_seconds];

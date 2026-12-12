@@ -44,7 +44,7 @@ class BlogController extends Controller
         Localization::setAlternates(array_map(fn (ContentDoc $d) => $d->url(), $this->content->translations($post->key)));
 
         $related = $this->content->related($post, 3);
-        $games = Game::published()->whereIn('slug', $post->list('games'))->with('categories')->get()
+        $games = Game::published()->whereIn('slug', $post->list('games'))->get()
             ->sortBy(fn (Game $g) => array_search($g->slug, $post->list('games'), true))->values();
 
         return view('pages.blog.show', [

@@ -26,11 +26,9 @@ class ProfileController extends Controller
             'badges' => $user->badges()->orderBy('user_badges.awarded_at')->get(),
             'favorites' => $user->favoriteGames()->published()->orderByDesc('favorites.created_at')->limit(12)->get(),
             'recent' => $recent,
-            'stats' => [
-                'games' => UserGameStat::where('user_id', $user->id)->count(),
-                'plays' => (int) UserGameStat::where('user_id', $user->id)->sum('plays_count'),
-                'seconds' => (int) UserGameStat::where('user_id', $user->id)->sum('total_seconds'),
-            ],
+            'stats' => array_map('intval', (array) $user->gameStats()->toBase()
+                ->selectRaw('COUNT(*) AS games, COALESCE(SUM(plays_count), 0) AS plays, COALESCE(SUM(total_seconds), 0) AS seconds')
+                ->first()),
         ]);
     }
 }

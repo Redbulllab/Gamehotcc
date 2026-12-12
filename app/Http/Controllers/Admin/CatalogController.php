@@ -68,6 +68,7 @@ class CatalogController extends Controller
     public function updateTag(Request $request, Tag $tag): RedirectResponse
     {
         $tag->update($this->tagData($request, $tag));
+        $this->logAction($request, 'tag.update', $tag);
 
         return back()->with('success', 'Đã lưu tag.');
     }

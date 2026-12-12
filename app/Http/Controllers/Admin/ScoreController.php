@@ -46,8 +46,10 @@ class ScoreController extends Controller
         $old = $score->status;
 
         $score->forceFill(['status' => $data['status']])->save();
-        // Gỡ hoặc thêm điểm => dựng lại BXH của game từ MySQL cho chính xác
-        $this->boards->rebuild($score->game);
+        // Gỡ hoặc thêm điểm => dựng lại BXH của game từ MySQL cho chính xác (game đã xóa mềm thì không còn BXH)
+        if ($score->game) {
+            $this->boards->rebuild($score->game);
+        }
         $this->logAction($request, 'score.'.$data['status'], $score, ['from' => $old->value, 'score' => $score->score]);
 
         return back()->with('success', $data['status'] === 'valid' ? 'Đã duyệt điểm.' : 'Đã gỡ điểm khỏi bảng xếp hạng.');
@@ -58,7 +60,9 @@ class ScoreController extends Controller
     {
         $count = Score::where('game_id', $score->game_id)->where('user_id', $score->user_id)
             ->where('status', '!=', ScoreStatus::Removed)->update(['status' => ScoreStatus::Removed]);
-        $this->boards->rebuild($score->game);
+        if ($score->game) {
+            $this->boards->rebuild($score->game);
+        }
         $this->logAction($request, 'score.purge_user', $score->user, ['game_id' => $score->game_id, 'count' => $count]);
 
         return back()->with('success', "Đã gỡ {$count} điểm của {$score->user->username} trong game này.");
